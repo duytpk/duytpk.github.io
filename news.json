@@ -1,8 +1,233 @@
 {
-  "updatedAt": "2026-12-05T23:38:51.528Z",
+  "updatedAt": "2026-12-06T05:00:13.871Z",
   "generator": "rss",
   "feeds": {
     "cve": [
+      {
+        "title": "CVE-2026-145676 - LiteLLM before 1.83.0 Authentication Bypass via Password Hash Exposure and Pass-the-Hash",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145676",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:31.000Z",
+        "contentSnippet": "LiteLLM before 1.83.0 contains an authentication bypass vulnerability that allows authenticated users to log in as other users by replaying exposed unsalted SHA-256 password hashes. Attackers can retrieve password hashes from the /user/info, /user/update, or /spend/users endpoint",
+        "cveScore": 8.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145675 - BerriAI LiteLLM before 1.106.12 Information Disclosure via /key/info",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145675",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:31.000Z",
+        "contentSnippet": "BerriAI LiteLLM before 1.106.12, 1.108.x before 1.108.13, 1.109.x before 1.109.3, and 1.110.x before 1.110.2 contains an authorization flaw in the /key/info endpoint that lets non-admin virtual keys not assigned to a user read the stored records of other userless keys. Attackers ",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145674 - BerriAI LiteLLM 1.65.5 before 1.85.0 Reflected XSS via /sso/debug/callback",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145674",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:31.000Z",
+        "contentSnippet": "BerriAI LiteLLM from 1.65.5 before 1.85.0 contains a reflected cross-site scripting vulnerability in the unauthenticated /sso/debug/callback endpoint, which reflects identity-provider fields into an inline script block via json.dumps without HTML escaping. Attackers with an IdP a",
+        "cveScore": 7.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145673 - BerriAI LiteLLM before 1.88.6 File Read and RCE via /utils/transform_request",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145673",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:31.000Z",
+        "contentSnippet": "BerriAI LiteLLM before 1.88.6, 1.89.x before 1.89.7, 1.90.x before 1.90.7, 1.91.x before 1.91.5, 1.92.x before 1.92.2, 1.93.x before 1.93.2, and 1.94.x before 1.94.3 lets authenticated users pass Vertex AI credentials in request_body to /utils/transform_request because the reques",
+        "cveScore": 8.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145672 - BerriAI LiteLLM before 1.103.10 Unauthenticated File Read on Enterprise Proxy",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145672",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:30.000Z",
+        "contentSnippet": "BerriAI LiteLLM before 1.103.10, 1.104.x before 1.104.8, 1.105.x before 1.105.6, and 1.106.x before 1.106.5 contains an unauthenticated file read vulnerability on Enterprise-licensed proxies, where callback parameters such as gcs_path_service_account in requests to LLM routes con",
+        "cveScore": 10,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-145671 - LiteLLM before 1.106.9 Secret Exfiltration via Azure Entra Credential Parameters",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145671",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:30.000Z",
+        "contentSnippet": "BerriAI LiteLLM before 1.106.9, and later branches before 1.108.6, 1.109.1, and 1.110.0-rc.2, has an incomplete proxy request-body blocklist that omits Azure Entra ID credential parameters. An authenticated user with access to an Azure model can set client_id to an environment va",
+        "cveScore": 8.3,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145668 - pyLoad 0.5.0b3.dev1 before 0.5.0b3.dev102 Admin Password Brute-Force via getUserData",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145668",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:30.000Z",
+        "contentSnippet": "pyLoad from 0.5.0b3.dev1 before 0.5.0b3.dev102 contains an improper authorization vulnerability that allows any authenticated user to verify administrator credentials through the getUserData and get_userdata API endpoints. Attackers holding zero permission bits can brute-force th",
+        "cveScore": 8.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145667 - pyLoad before 0.5.0b3.dev102 Privilege Escalation via Tar Setuid Bit Preservation",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145667",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:30.000Z",
+        "contentSnippet": "pyLoad (pyload-ng) before 0.5.0b3.dev102 preserves setuid/setgid mode bits on extracted regular files because UnTar._safe_extractall calls tarfile.extractall without a filter argument, which defaults to fully_trusted on Python 3.9-3.13. Attackers can deliver a crafted tar downloa",
+        "cveScore": 7.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145666 - pyLoad before 0.5.0b3.dev102 SSRF Guard Bypass via SafeAiaChaser AIA Fetching",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145666",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:30.000Z",
+        "contentSnippet": "pyLoad before 0.5.0b3.dev102 contains a server-side request forgery vulnerability in SafeAiaChaser because is_global_host() validates only IPv4 addresses and never pins them. Authenticated users can submit HTTPS links whose certificate AIA CA-issuers URI uses private AAAA records",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145665 - pyLoad before 0.5.0b3.dev102 Decompression Bomb Denial of Service via ExtractArchive",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145665",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "pyLoad before 0.5.0b3.dev102 contains an improper handling of highly compressed data vulnerability that allows remote attackers to exhaust disk space through unbounded archive extraction. Attackers can trick victims into downloading small nested zip bombs that the ExtractArchive ",
+        "cveScore": 6,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145664 - pyLoad before 0.5.0b3.dev103 SSRF via XDCC DCC SEND IP",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145664",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "pyLoad before 0.5.0b3.dev103 contains a server-side request forgery vulnerability in the XDCC downloader that connects a raw TCP socket to an unvalidated IP from a DCC SEND message. An authenticated user with ADD permission can submit an xdcc:// URL to an attacker-controlled IRC ",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145663 - RabbitMQ Server 3.13.0 before 3.13.19 STOMP Pre-Authentication Frame Size Limit Bypass",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145663",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "RabbitMQ Server 3.13.0 before 3.13.19, 4.0.0 before 4.0.24, 4.1.0 before 4.1.15, 4.2.0 before 4.2.10, and 4.3.0 before 4.3.5 does not enforce the 64KB unauthenticated STOMP frame size limit, because rabbit_stomp_reader applies the 4MB limit to all connections. Unauthenticated rem",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145662 - BaaRai ARTEX before 0.7.0 Authenticated SSRF via /api/llm/models",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145662",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability that allows authenticated users to make the server fetch arbitrary URLs via caller-controlled base_url and proxy fields. Attackers can target loopback, link-local, or cloud metadata addresses through P",
+        "cveScore": 5.4,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145661 - ARTEX before 0.7.0 MITM CA Private Key Exposure via Workspace File API",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145661",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "ARTEX before 0.7.0 exposes the capture-proxy MITM CA private key because the workspace file API resolves paths under the data directory without excluding platform-internal subtrees such as traffic/_ca. Authenticated users can list, download, overwrite, or delete the CA files via ",
+        "cveScore": 8.8,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145660 - BaaRai ARTEX before 0.7.0 SSRF and Credential Leak via Legacy MCP SSE Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145660",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:29.000Z",
+        "contentSnippet": "BaaRai ARTEX before 0.7.0 contains a server-side request forgery vulnerability in the legacy MCP SSE client that accepts any absolute URL announced as the JSON-RPC endpoint. A malicious MCP SSE server can announce an attacker-controlled URL so readSSEEndpoint and legacyRoundTrip ",
+        "cveScore": 6.9,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145659 - ARTEX from 0.6.0 before 0.7.0 Target-Gate IP Pinning Bypass via Proxies",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145659",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:28.000Z",
+        "contentSnippet": "ARTEX from 0.6.0 before 0.7.0 contains an IP pinning bypass vulnerability that lets proxy-routed requests skip the target gate's approved-address check. Requests routed through the recording proxy or a per-tool proxy bypass intercept.PinnedDialer, so DNS rebinding or a misdirecti",
+        "cveScore": 9.8,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-145658 - BaaRai ARTEX before 0.7.0 Task Asset Scope Bypass via OR DSL Expression",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145658",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:28.000Z",
+        "contentSnippet": "BaaRai ARTEX before 0.7.0 contains an authorization bypass vulnerability that allows task agents or operators to read out-of-scope assets by submitting OR expressions in the asset DSL. The OR clause lacks parentheses before the per-task scope AND clause is appended in QueryDSLInS",
+        "cveScore": 7.1,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145657 - Trigger.dev before 4.7.4 Improper Token Revocation in CLI Sign-In",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145657",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:28.000Z",
+        "contentSnippet": "Trigger.dev before 4.7.4 contains an improper token revocation vulnerability in CLI sign-in that allows revoked CLI personal access tokens to be reactivated when the user signs in again. Attackers who already possess a copy of a revoked token can reuse it after reactivation to re",
+        "cveScore": 7.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145656 - Trigger.dev before 4.8.7 SSRF via Incomplete IPv6 Validation in Webhook Alerts",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145656",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:28.000Z",
+        "contentSnippet": "Trigger.dev before 4.8.7 contains a server-side request forgery vulnerability in webhook alerts that allows users to reach private services through incomplete IPv6 destination validation. Users permitted to configure webhook alerts can specify certain IPv6 destinations to make th",
+        "cveScore": 5.4,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145655 - Obot 0.15.0 before 0.28.2 Open Redirect via Trailing-Slash Handling",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145655",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:28.000Z",
+        "contentSnippet": "Obot from 0.15.0 before 0.28.2 contains an open redirect vulnerability that allows unauthenticated attackers to redirect users by abusing the UI's trailing-slash path handling. Attackers can craft links with an encoded slash, backslash, or tab at the path start to send victims to",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-145654 - Obot 0.21.1 before 0.28.2 Authorization Bypass via Anonymous Username Rename",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145654",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:27.000Z",
+        "contentSnippet": "Obot from 0.21.1 before 0.28.2 contains an authorization bypass vulnerability that allows authenticated users to skip MCP server access checks by renaming themselves to anonymous. Attackers who know a target MCP server ID can connect and call its tools, bypassing ownership, acces",
+        "cveScore": 9.6,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-145653 - Obot 0.8.0 before 0.28.2 OAuth Account Linking via MCP Server Sign-in Callback",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145653",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:27.000Z",
+        "contentSnippet": "Obot 0.8.0 before 0.28.2 does not verify that the user completing an OAuth sign-in to a remote MCP server is the user who started it, so the upstream token is stored for the initiator. An authenticated attacker can start a sign-in and send the authorization link to a signed-in Ob",
+        "cveScore": 9.3,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-145652 - Obot 0.12.0 before 0.28.2 Header Disclosure via MCP URL Template Injection",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145652",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:27.000Z",
+        "contentSnippet": "Obot from 0.12.0 before 0.28.2 contains a URL template injection vulnerability that allows authenticated users to redirect remote MCP server connections by supplying crafted template values. Attackers can inject URL syntax into host template variables to route connections to atta",
+        "cveScore": 7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145651 - Obot before 0.28.2 Cross-Site Request Forgery from Same-Site Origins",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145651",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:27.000Z",
+        "contentSnippet": "Obot before 0.28.2 contains a cross-site request forgery vulnerability that allows same-site attackers to perform actions as signed-in users by abusing session or bootstrap cookies without origin checks. Attackers on sibling subdomains can send text/plain POST requests without CO",
+        "cveScore": 7.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-145650 - pnpm from 12.0.0 before 12.10.0 Path Traversal via Global Virtual Store Version",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145650",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-06T01:18:27.000Z",
+        "contentSnippet": "pnpm from 12.0.0 before 12.10.0 contains a path traversal vulnerability that allows malicious dependencies to write files outside the store via a crafted manifest version string. When enable-global-virtual-store is enabled, fresh or resolving installs build slot paths from the un",
+        "cveScore": 10,
+        "cveSeverity": "CRITICAL"
+      },
       {
         "title": "CVE-2026-134725 - Crypt::OpenPGP versions before 1.22 for Perl die on malformed messages in verify and decrypt instead of returning an error",
         "link": "https://cvefeed.io/vuln/detail/CVE-2026-134725",
@@ -677,234 +902,16 @@
         "contentSnippet": "Improper Neutralization of Special Elements used in an Expression Language Statement ('Expression Language Injection') vulnerability in Drupal ECA Expression Language allows Code Injection. This issue affects ECA Expression Language versions: from 0.0.0 to 1.0.1, from 2.0.0 to 2.",
         "cveScore": 0,
         "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142427 - Direct Checkout by URL - Moderately critical - Improper input validation - SA-CONTRIB-2026-373",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142427",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Improper Validation of Specified Quantity in Input vulnerability in Drupal Direct Checkout by URL allows Manipulating User-Controlled Variables. This issue affects Direct Checkout by URL versions: from 0.0.0 to 1.6.0.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142426 - Allowed Formats - Moderately critical - Access bypass - SA-CONTRIB-2026-372",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142426",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Incorrect Authorization vulnerability in Drupal Allowed Formats allows Forceful Browsing. This issue affects Allowed Formats versions: from 0.0.0 to 3.0.2.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142425 - Commerce KBC Paypage - Critical - Unsupported - SA-CONTRIB-2026-371",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142425",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Vulnerability in Drupal Commerce KBC Paypage. This issue affects Commerce KBC Paypage versions: 7.x.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142424 - Webhook Receiver - Critical - Access bypass - SA-CONTRIB-2026-370",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142424",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Observable Timing Discrepancy vulnerability in Drupal Webhook Receiver allows Brute Force. This issue affects Webhook Receiver versions: from 0.0.0 to 2.0.1.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142423 - Translation Management Tool - Moderately critical - Access bypass - SA-CONTRIB-2026-369",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142423",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Missing Authorization vulnerability in Drupal Translation Management Tool allows Forceful Browsing. This issue affects Translation Management Tool versions: from 0.0.0 to 1.20.0.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142422 - Section Library - Moderately critical - Cross-site scripting - SA-CONTRIB-2026-368",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142422",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Section Library allows Stored XSS. This issue affects Section Library versions: from 0.0.0 to 1.2.4, from 2.0.0 to 2.0.3.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142421 - Search and Replace Scanner - Moderately critical - Cross-site scripting - SA-CONTRIB-2026-367",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142421",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Improper Neutralization of Input During Web Page Generation (\"Cross-site Scripting\") vulnerability in Drupal Search and Replace Scanner allows Stored XSS. This issue affects Search and Replace Scanner versions: from 0.0.0 to 2.0.3.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142420 - OpenID Connect Client - Moderately critical - Authentication bypass - SA-CONTRIB-2026-366",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142420",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:54.000Z",
-        "contentSnippet": "Authentication Bypass Using an Alternate Path or Channel vulnerability in Drupal OpenID Connect Client allows Authentication Bypass. This issue affects OpenID Connect Client versions: from 0.0.0 to 2.3.3.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-142419 - Monitoring Endpoint - Moderately critical - Information disclosure - SA-CONTRIB-2026-365",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142419",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T23:16:53.000Z",
-        "contentSnippet": "Missing Authentication for Critical Function vulnerability in Drupal Monitoring Endpoint allows Exploiting Incorrectly Configured Access Control Security Levels. This issue affects Monitoring Endpoint versions: from 0.0.0 to 1.0.2.",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-144773 - liketrek TREK Public Calendar Feed feeds.controller.ts authorization",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-144773",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:15:16.000Z",
-        "contentSnippet": "A vulnerability was found in liketrek TREK up to 3.4.1. This affects an unknown function of the file server/src/nest/feeds/feeds.controller.ts of the component Public Calendar Feed Handler. The manipulation results in missing authorization. The attack can be launched remotely. Th",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-145020 - SiYuan 3.8.7 before 3.8.11 TLS Enforcement Bypass via /check-auth Query",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145020",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:16.000Z",
-        "contentSnippet": "SiYuan from 3.8.7 before 3.8.11 contains a TLS enforcement bypass vulnerability that allows remote attackers to receive the authentication page over plaintext HTTP by adding '://' to the request query. On-path attackers can tamper with the plaintext /check-auth page to capture th",
-        "cveScore": 8.5,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145021 - Zebra before 7.1.0 Memory Exhaustion via Address Balance Requests",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145021",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:15.000Z",
-        "contentSnippet": "Zebra before 7.1.0 contains an uncontrolled resource consumption vulnerability that allows unauthenticated clients to exhaust node memory by sending concurrent transparent address balance requests. Attackers can trigger full non-finalized chain clones through getaddressbalance or",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145022 - ZITADEL 4.0.0 before 4.20.5 MFA Bypass via Login V2 Authenticator Enrollment",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145022",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:14.000Z",
-        "contentSnippet": "ZITADEL from 4.0.0 before 4.20.5 contains an MFA bypass vulnerability in Login V2 that allows attackers knowing a user's password to enroll new authenticators without verifying the enrolled second factor. Attackers can open setup pages like the passkey set page directly to regist",
-        "cveScore": 8.6,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145023 - SiYuan before 3.8.11 Information Disclosure via getBlockBreadcrumbChildren Breadcrumb Labels",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145023",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:13.000Z",
-        "contentSnippet": "SiYuan before 3.8.11 contains an information disclosure vulnerability that allows authenticated publish Readers to retrieve hidden inline memo content through breadcrumb labels. Attackers can send POST requests to /api/block/getBlockBreadcrumbChildren for publish-visible document",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145024 - SiYuan before 3.8.11 Information Disclosure via searchRefBlock newDoc Flag",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145024",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:12.000Z",
-        "contentSnippet": "SiYuan before 3.8.11 contains an information disclosure vulnerability in the /api/search/searchRefBlock endpoint that allows authenticated Reader users to detect password-gated documents by comparing newDoc values. Attackers can send exactDocTitle requests with guessed titles, si",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145025 - Grav API Plugin before 1.1.21 Password Reset Poisoning via admin_base_url",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145025",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:11.000Z",
-        "contentSnippet": "Grav API plugin before 1.1.21 validates the client-supplied admin_base_url or Origin header with PHP parse_url() but places the raw string in password reset links, so a backslash-containing URL passes the host check while browsers resolve it to an attacker host. An unauthenticate",
-        "cveScore": 9.6,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-145026 - Wasmtime before 36.0.22 WASI Filesystem Sandbox Escape on Windows via Drive-Prefixed Path",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145026",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:09.000Z",
-        "contentSnippet": "The wasmtime-wasi crate in Wasmtime before 36.0.22, 37.x through 48.x before 48.0.10, 49.x before 49.0.7, and 50.x before 50.0.3 on Windows mis-resolves drive-prefixed path components such as ./C:foo as drive-relative host paths, escaping the WASI filesystem sandbox. A guest with",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145027 - FreeRDP before 3.33.1 Use-After-Free in RDP2TCP Client copyThread",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145027",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:08.000Z",
-        "contentSnippet": "FreeRDP before 3.33.1 contains a use-after-free vulnerability in the optional RDP2TCP client channel that allows a malicious RDP server to trigger access to freed memory during disconnect. When the client enables RDP2TCP with a local helper, attackers can send channel data and cl",
-        "cveScore": 6,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145028 - WWBN AVideo before 29.9.0 Password Protection Bypass via Roku Feed",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145028",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:07.000Z",
-        "contentSnippet": "WWBN AVideo before 29.9.0 contains a missing authorization vulnerability in the public Roku feed (feed/index.php?roku=1) that allows unauthenticated attackers to bypass video password protection. Attackers can read the feed, where rowToRoku() emits direct source URLs for password",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145029 - SiYuan before 3.8.11 Resource Exhaustion via getContentWordCount BlockDOM Parsing",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145029",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:06.000Z",
-        "contentSnippet": "SiYuan before 3.8.11 contains an uncontrolled resource consumption vulnerability that allows authenticated Reader-role users to exhaust kernel parser capacity via the getContentWordCount endpoint. Attackers can send deeply nested div elements in the Content field, which ContentSt",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145030 - WWBN AVideo 29.0 before 29.9.0 XSS via YPTSocket selfURI Broadcast",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145030",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:05.000Z",
-        "contentSnippet": "WWBN AVideo 29.0 before 29.9.0 contains a cross-site scripting vulnerability in the YPTSocket plugin because the WebSocket handler copies selfURI from the connection token without validation. Unauthenticated attackers can mint a token from getWebSocket.json.php with a malicious w",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145031 - Zebra before 7.1.0 Sync Denial of Service via Forged Coinbase Height",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145031",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:03.000Z",
-        "contentSnippet": "Zebra zebrad before 7.1.0, zebra-consensus before 19.0.0, and zebra-network before 16.0.0 trust a downloaded block's coinbase height before validating it against the header-committed Merkle root or parent, treating a forged body as an already-verified duplicate without peer scori",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145032 - SiYuan before 3.8.11 Denial of Service via loginAuth Body Size",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145032",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:02.000Z",
-        "contentSnippet": "SiYuan before 3.8.11 contains a resource exhaustion vulnerability in the unauthenticated POST /api/system/loginAuth endpoint, which decodes attacker-controlled JSON without bounding the request body size. Unauthenticated attackers can send concurrent oversized JSON bodies, such a",
-        "cveScore": 6.9,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-145033 - Grav 1.7.0 before 1.7.53.11 Privilege Escalation via Flex Objects Account Save",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145033",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:01.000Z",
-        "contentSnippet": "Grav from 1.7.0 before 1.7.53.11 contains a privilege escalation vulnerability that allows non-super-admin user managers with admin.users permission to take over super-admin accounts because Flex user saves skip target authorization checks. Attackers can submit a new password or ",
-        "cveScore": 8.6,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-145034 - Zebra before 7.1.0 Sync Denial of Service via FindBlocks Responses",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-145034",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-04T16:11:00.000Z",
-        "contentSnippet": "Zebra before 7.1.0 contains a denial of service vulnerability that allows a single malicious P2P peer to halt chain sync by sending crafted FindBlocks answers. Attackers can include an already known block hash after an unknown hash, aborting every obtain_tips round, cancelling in",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
       }
     ],
     "ai": [
+      {
+        "title": "Amazon Releases Chronos-3, a 1.5B Time Series Model Steered by Text",
+        "link": "https://www.marktechpost.com/2026/12/05/amazon-chronos-3-time-series-foundation-model/",
+        "source": "MarkTechPost",
+        "isoDate": "2026-12-06T04:15:25.000Z",
+        "contentSnippet": "Amazon released Chronos-3, an Apache 2.0 time series foundation model family from 25M to 1.5B parameters. It forecasts zero-shot with 32K context and can be steered with plain-text notes about holidays or launches. The post Amazon Releases Chronos-3, a 1.5B Time Series Model Stee"
+      },
       {
         "title": "Sakana AI Introduces HilbNets, a Unified Geometric Deep Learning Framework",
         "link": "https://www.marktechpost.com/2026/12/05/sakana-ai-hilbnets-geometric-deep-learning-framework/",
@@ -1597,13 +1604,6 @@
         "source": "MarkTechPost",
         "isoDate": "2026-11-18T06:53:28.000Z",
         "contentSnippet": "Anthropic has added Code Mode to Claude Code v2.1.323. The experimental feature lets Claude write JavaScript that chains Bash, Read and Edit calls in 1 step, and keep talking while long commands run. The post Anthropic Adds Code Mode to Claude Code: Claude Now Chains Tool Calls i"
-      },
-      {
-        "title": "Managed NVIDIA Dynamo on Amazon SageMaker HyperPod Inference",
-        "link": "https://aws.amazon.com/blogs/machine-learning/managed-nvidia-dynamo-on-amazon-sagemaker-hyperpod-inference/",
-        "source": "AWS Machine Learning Blog",
-        "isoDate": "2026-11-17T23:33:26.000Z",
-        "contentSnippet": "Amazon SageMaker HyperPod Inference now supports NVIDIA Dynamo for distributed inference, with multi-node and disaggregated serving, KV-aware routing, and automatic fault recovery. Serve large models across many nodes without building the orchestration layer yourself."
       }
     ],
     "virtualization": [
