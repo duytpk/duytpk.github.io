@@ -1,8 +1,233 @@
 {
-  "updatedAt": "2026-12-12T03:52:48.401Z",
+  "updatedAt": "2026-12-12T19:07:49.037Z",
   "generator": "rss",
   "feeds": {
     "cve": [
+      {
+        "title": "CVE-2026-143856 - HTTP/2 PING acknowledgements block the client indefinitely when the server stops reading",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-143856",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:53.000Z",
+        "contentSnippet": "Missing timeout vulnerability in elixir-mint mint allows a malicious HTTP/2 server to block the calling process indefinitely, including past the timeout given to Mint.HTTP.recv/3. Mint.HTTP2 acknowledges every PING frame with a blocking send from inside stream/2 and recv/3. The t",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-144982 - Default partial_chain handler skips the hostname check when the trust store holds an end-entity certificate",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-144982",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:50.000Z",
+        "contentSnippet": "Improper certificate validation vulnerability in elixir-mint mint allows a network attacker to impersonate any host to a client whose trust store contains an end-entity certificate, and read and modify its traffic. Mint installs a default partial_chain handler that returns as the",
+        "cveScore": 9.1,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-142018 - Large HTTP/2 content-length values cost quadratic CPU when the body length doesn't match",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142018",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:45.000Z",
+        "contentSnippet": "Inefficient algorithmic complexity vulnerability in elixir-mint mint allows a malicious HTTP/2 server to consume CPU on the client host and cause a denial of service. Mint.HTTP2 accepts a content-length header with as many digits as fit in the header list limit, about 262,000 at ",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-144881 - Repeated HTTP/1 connection and transfer-encoding headers cost quadratic CPU",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-144881",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:41.000Z",
+        "contentSnippet": "Inefficient algorithmic complexity vulnerability in elixir-mint mint allows a malicious HTTP/1 server to consume CPU on the client host and cause a denial of service. Mint.HTTP1 appends the tokens of every connection header line, and the value of every transfer-encoding line, to ",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-140329 - HTTP/2 CONTINUATION fragments keep whole socket reads alive past the header-list limit, exhausting client memory",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-140329",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:38.000Z",
+        "contentSnippet": "Allocation of resources without limits vulnerability in elixir-mint mint allows a malicious HTTP/2 server to exhaust memory on the client host and cause a denial of service. Mint.HTTP2 bounds a pending header block by counting the bytes of its HEADERS and CONTINUATION fragments a",
+        "cveScore": 8.2,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-134902 - Quadratic HTTP/1 response-line reparsing results in resource exhaustion",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-134902",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:58:32.000Z",
+        "contentSnippet": "Inefficient algorithmic complexity vulnerability in elixir-mint mint allows a malicious HTTP/1 server to consume CPU on the client host and cause a denial of service. Mint.HTTP1 keeps an incomplete response line in the connection buffer and parses it again from the start each tim",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150432 - OutSystems Ultimate PDF/UltimatePDF_ExternalLogic PrintPDF_ToRest/PrintPDF_ToS3/ScreenshotPNG UrlUtils.cs IsValidHttpsUri server-side request forgery",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150432",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:45:18.000Z",
+        "contentSnippet": "A vulnerability was determined in OutSystems Ultimate PDF and UltimatePDF_ExternalLogic 3.0.1/3.1.0/4.0.0. This affects the function IsValidHttpsUri of the file src/UltimatePDF_ExternalLogic/Utils/UrlUtils.cs of the component PrintPDF_ToRest/PrintPDF_ToS3/ScreenshotPNG. Executing",
+        "cveScore": 7.5,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-150428 - ADSLR HV MB4P Firmware Upload webserver os command injection",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150428",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:30:21.000Z",
+        "contentSnippet": "A vulnerability has been found in ADSLR HV MB4P up to 20261112. The affected element is an unknown function of the file /var/html/webserver of the component Firmware Upload Handler. Such manipulation leads to os command injection. The attack may be launched remotely. The vendor w",
+        "cveScore": 9.4,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150732 - Forged refund review notice lets a customer get any charge refunded past the refund limits",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150732",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:28:37.000Z",
+        "contentSnippet": "When the Postiz support bot refused a self-service refund, it posted a notice in the ticket asking staff to approve or deny the refund with a command. To find the refund to approve, the bot also accepted any of its own messages that started like that notice. A customer's question",
+        "cveScore": 6.8,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150731 - Account linking did not confirm the Discord account, letting a member link a customer's Postiz account to their own",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150731",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:26:59.000Z",
+        "contentSnippet": "The Postiz support bot links a Discord account to a Postiz account so that support tickets and billing requests know who the customer is. A member starts the link in Discord and approves it in the browser. The bot tied the link to the Discord member who started it, not to the per",
+        "cveScore": 4.8,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150730 - Missing role check on billing dashboard sections lets operators run administrator-only Stripe actions",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150730",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:26:10.000Z",
+        "contentSnippet": "The Postiz support bot includes a billing dashboard for staff, with an administrator role and an operator role that may only read and queue actions for an administrator. The dashboard checked the role for actions sent through its billing action queue, but the actions of its indiv",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-150703 - Missing server check lets an administrator of any Discord server control the support bot and its billing actions",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150703",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:24:15.000Z",
+        "contentSnippet": "The Postiz support bot serves the Postiz community server on Discord. Its administrator commands, its web configuration panel and its billing commands decided who may use them only by asking whether the person held the Administrator permission in the server where the command was ",
+        "cveScore": 9.9,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150729 - Unverified feedback import lets anyone open a support conversation in a customer's name",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150729",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:22:30.000Z",
+        "contentSnippet": "The Postiz support bot imports feedback sent from the Postiz web app through Sentry into the support desk. Feedback reaches Sentry with a public key that every visitor's browser holds, so the sender, the email address and the account details in it are not verified. The bot nevert",
+        "cveScore": 5.1,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150727 - ssldump exposes private key passphrase through command-line arguments",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150727",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:31.000Z",
+        "contentSnippet": "ssldump is a utility for capturing and decrypting SSL/TLS traffic. When it is used to decrypt traffic protected by an encrypted private key, the key's passphrase can be supplied on the command line with the -p option. Command-line arguments are readable by other local users throu",
+        "cveScore": 4.8,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150689 - yet-another-react-lightbox from 3.4.0 before 3.33.2 DOM XSS via Download Plugin",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150689",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:31.000Z",
+        "contentSnippet": "yet-another-react-lightbox from 3.4.0 before 3.33.2 contains a DOM-based cross-site scripting vulnerability in the Download plugin's saveAs() function, which assigns slide download URLs to anchor hrefs without scheme validation. Attackers who control a slide URL can set a javascr",
+        "cveScore": 5.4,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150688 - Blinko before 1.8.9 Stored XSS via Uploaded HTML Files in /api/file",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150688",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:30.000Z",
+        "contentSnippet": "Blinko before 1.8.9 contains a stored cross-site scripting vulnerability that allows authenticated users to upload HTML files via POST /api/file/upload that are served inline. Attackers can send the GET /api/file URL of a script-bearing HTML file to a victim, including a superadm",
+        "cveScore": 5.4,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150687 - Blinko before 1.8.9 Unauthenticated SSRF via public.linkPreview and public.testHttpProxy",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150687",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:30.000Z",
+        "contentSnippet": "Blinko before 1.8.9 contains an unauthenticated server-side request forgery vulnerability in the public.linkPreview and public.testHttpProxy tRPC procedures that fetch caller-supplied URLs without destination restrictions. Attackers can supply internal, loopback, or cloud metadat",
+        "cveScore": 6.9,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150685 - Incus before 7.7.0 Improper Certificate Revocation and Trust Retention",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150685",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:30.000Z",
+        "contentSnippet": "Incus before 7.7.0 contains an improper certificate revocation vulnerability that allows revoked or removed client and cluster certificates to retain access through flawed CRL, trust store, and token handling. Attackers can use revoked certificates against non-bootstrap members o",
+        "cveScore": 7.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-150684 - Incus before 7.7.0 Privilege Escalation via core.trust_ca_certificates CA Mode",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150684",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:30.000Z",
+        "contentSnippet": "Incus before 7.7.0 contains a privilege escalation vulnerability that allows restricted CA-issued clients to bypass project restrictions when core.trust_ca_certificates is enabled. Attackers can delete or re-key their trust entry, re-encode certificate signatures, abuse metrics c",
+        "cveScore": 9.9,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150683 - Incus before 7.7.0 Authentication Bypass via Cluster Forwarded Requestor Headers",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150683",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:30.000Z",
+        "contentSnippet": "Incus before 7.7.0 contains an authentication bypass vulnerability that allows restricted TLS certificate holders to impersonate other users by supplying X-Incus-forwarded-* headers on forwarded cluster requests. Attackers can send requests targeting instances on another member w",
+        "cveScore": 9.9,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150682 - Incus 7.3.0 before 7.7.0 Authorization Bypass via Certificate Renewal Race",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150682",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:29.000Z",
+        "contentSnippet": "Incus from 7.3.0 before 7.7.0 contains an authorization bypass vulnerability in Router.isRestrictedTLS that treats client certificate fingerprints missing from the certificate cache as unrestricted. Clients holding a restricted TLS certificate can renew it through the trust API w",
+        "cveScore": 9,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150681 - Incus before 7.7.0 Project Restriction Bypass via Profile Rename Race",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150681",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:29.000Z",
+        "contentSnippet": "Incus before 7.7.0 contains a project restriction bypass vulnerability in AllowProfileUpdate and allowInstanceUpdate that allows restricted project users to store blocked configuration by exploiting a rename race. Attackers can rename a profile away and back around a PUT/PATCH to",
+        "cveScore": 9,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-150680 - OpenEMR before 8.6.0 Missing Authorization in Comlink Telehealth moduleConfig.php",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150680",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:29.000Z",
+        "contentSnippet": "OpenEMR before 8.6.0 contains a missing authorization vulnerability in the Comlink Telehealth module's moduleConfig.php that allows any authenticated user to overwrite telehealth configuration. Attackers can post a modified videoApiUri and registrationUri to redirect telehealth v",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-150679 - OpenEMR before 8.6.0 Path Traversal via Dorn Lab Module orderNumber",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150679",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:29.000Z",
+        "contentSnippet": "OpenEMR before 8.6.0 contains a path traversal vulnerability in the Dorn lab module ReceiveHl7Results::receiveSingleResults that allows attackers to write arbitrary .hl7 files by injecting ../ sequences into the orderNumber field. Attackers controlling a compromised or impersonat",
+        "cveScore": 3.1,
+        "cveSeverity": "LOW"
+      },
+      {
+        "title": "CVE-2026-150678 - Gitoxide gix before 0.91.0 Trust Bypass via ThreadSafeRepository::open_from_paths",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150678",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-12T17:19:29.000Z",
+        "contentSnippet": "Gitoxide gix before 0.91.0 contains a trust bypass vulnerability in ThreadSafeRepository::open_from_paths that keeps repository-local config at full trust after worktree-induced trust demotion. Attackers supplying a repository with a foreign or missing worktree can have filter dr",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH"
+      },
       {
         "title": "CVE-2026-8246 - XML::LibXML versions before 2.0210_11 for Perl abort on an integer overflow when joining more than 2 GiB of SAX character data",
         "link": "https://cvefeed.io/vuln/detail/CVE-2026-8246",
@@ -677,231 +902,6 @@
         "contentSnippet": "sdns is a high-performance recursive DNS resolver with DNSSEC support. Prior to 1.7.3, a recursive resolver with prefetch enabled can refresh a cached child delegation directly from the former child authoritative server after the parent has withdrawn the delegation, without confi",
         "cveScore": 8.2,
         "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149219 - D-Link DIR-820L 2.02B04 through 2.03B01 NULL Pointer Dereference via HNAP SOAPAction",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149219",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:41:55.000Z",
-        "contentSnippet": "D-Link DIR-820L rev B1 firmware 2.02B04 through 2.03B01 contains a NULL pointer dereference vulnerability in the jjhttpd HNAP handler that allows unauthenticated attackers to crash the web server. Attackers can send a request to /HNAP1/ with a malformed SOAPAction header, parsed ",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149220 - D-Link DIR-865L 1.08B01 through 1.20B01 beta01 Authorization Bypass via GetFile",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149220",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:41:54.000Z",
-        "contentSnippet": "D-Link DIR-865L rev A1 firmware 1.08B01 through 1.20B01 beta01 contains an incorrect authorization vulnerability in the SharePort WebAccess fileaccess.cgi /dws/api/GetFile service. Authenticated SharePort users restricted to one subfolder can abuse inconsistent GetFile path resol",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149221 - D-Link DCS-5030L 1.06.02 through 1.07.02 HNAP Authentication Bypass via Replay",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149221",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:41:53.000Z",
-        "contentSnippet": "D-Link DCS-5030L rev A1 firmware 1.06.02 through 1.07.02 contains an authentication bypass by capture-replay vulnerability in the HNAP interface (/HNAP1/). Attackers who capture a valid authenticated HNAP request can resend it without the account password to re-execute the camera",
-        "cveScore": 6.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149119 - PrismorSec Prismor Skill Scanner scanner.py _resolve_skill_source protection mechanism",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149119",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:30:28.000Z",
-        "contentSnippet": "A vulnerability was detected in PrismorSec Prismor up to 1.68.4. Affected by this vulnerability is the function _resolve_skill_source of the file prismor/runtime/scanner.py of the component Skill Scanner. Performing a manipulation results in protection mechanism failure. The atta",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149218 - ReportLab before 5.1.3 Inadequate Encryption Strength via 40-bit RC4 Default",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149218",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:34.000Z",
-        "contentSnippet": "ReportLab before 5.1.3 contains an inadequate encryption strength vulnerability because the encryptionStrength setting in rl_settings.py defaults to 40-bit RC4. Attackers who obtain PDFs encrypted via StandardEncryption without an explicit strength can brute-force the 40-bit key ",
-        "cveScore": 8.2,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149215 - ReportLab before 5.1.3 Denial of Service via Unbounded Shift in rl_safe_eval",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149215",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:34.000Z",
-        "contentSnippet": "ReportLab before 5.1.3 contains an excessive memory allocation vulnerability in the rl_safe_eval sandbox that leaves shift operators and integer multiplication unbounded. Attackers supplying expressions through rl_safe_eval, rl_safe_exec, or DocAssign, DocExec, DocPara and simila",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149214 - ZipGenius X Console through 10.0.2.201 Mark-of-the-Web Bypass via Archive Extraction",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149214",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:34.000Z",
-        "contentSnippet": "ZipGenius X Console through 10.0.2.201 on Windows contains a protection mechanism failure that fails to propagate the Zone.Identifier stream to extracted files. Attackers can persuade victims to extract downloaded archives with zg -extract so contained executables or scripts run ",
-        "cveScore": 4.8,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149213 - Webmin before 2.680 and Usermin before 2.580 Authentication Bypass via miniserv External Authentication Newline Injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149213",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:34.000Z",
-        "contentSnippet": "Webmin before 2.680 and Usermin before 2.580 contain a CRLF injection vulnerability in validate_external_user in miniserv-lib.pl that allows unauthenticated remote attackers to log in as other users. Attackers can send HTTP Basic passwords containing newlines to desynchronize the",
-        "cveScore": 9.2,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-149212 - Taskview Community before 1.57.0 Account Takeover via Permissive CORS null Origin",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149212",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:34.000Z",
-        "contentSnippet": "Taskview Community before 1.57.0 contains a permissive CORS vulnerability in api/src/middlewares/cors.ts that accepts the 'null' origin with credentials, allowing attackers to read refresh token responses cross-origin. Attackers can host a page with a sandboxed iframe sending cre",
-        "cveScore": 8.6,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149211 - chatery_whatsapp before 2.1.0 Missing Authentication via Socket.IO Session Subscription",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149211",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:33.000Z",
-        "contentSnippet": "chatery_whatsapp before 2.1.0 contains a missing authentication vulnerability in its Socket.IO server and WebSocket stats endpoint that lets unauthenticated attackers receive other sessions' WhatsApp events. Attackers can read session ids from /api/websocket/stats and send subscr",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149210 - Corteza before 2026.9.0 Missing Authorization via Compose Attachment Endpoints",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149210",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:33.000Z",
-        "contentSnippet": "Corteza before 2026.9.0 contains a missing authorization vulnerability in the Compose attachment Read and Delete handlers that allows any authenticated user to access attachments in unauthorized namespaces. Attackers can enumerate Sonyflake attachment ids via GET or DELETE reques",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149209 - KiwiFS 0.3.0 before 0.19.65 and 0.20.0 Missing Authentication via /raw Endpoints",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149209",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:33.000Z",
-        "contentSnippet": "KiwiFS 0.3.0 before 0.19.65 and 0.20.0 contains a missing authentication vulnerability because Server.setupRoutes applies authMiddleware only to the /api/kiwi route group, leaving /raw/*, /llms.txt and /llms-full.txt unprotected. Unauthenticated attackers can read raw page and fi",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149208 - Openship 0.6.6 before 0.7.1 SSRF via Container Registry Credential Verification",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149208",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:33.000Z",
-        "contentSnippet": "Openship 0.6.6 before 0.7.1 contains a server-side request forgery vulnerability in verifyDockerRegistry that allows organization admins to make the control plane send requests to internal destinations via caller-supplied registry hosts. Attackers can create a docker-registry cre",
-        "cveScore": 5.5,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149207 - @platformatic/mcp 1.1.0 before 2.5.3 OAuth Token Disclosure via Unvalidated redirect_uri",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149207",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:33.000Z",
-        "contentSnippet": "@platformatic/mcp 1.1.0 before 2.5.3 contains an open redirect vulnerability in its OAuth routes that allows unauthenticated attackers to steal access tokens via an unvalidated redirect_uri parameter. Attackers can lure victims to a crafted /oauth/authorize link, causing the /oau",
-        "cveScore": 8.6,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149206 - Ever Gauzy before 111.44.4 SSRF via AI Provider Credential baseUrl",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149206",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:32.000Z",
-        "contentSnippet": "Ever Gauzy before 111.44.4 contains a server-side request forgery vulnerability in the ai-chat plugin that allows authenticated users with AI_CHAT_SETTINGS permission to reach internal addresses. Attackers can set an AI-provider credential baseUrl to loopback, internal, or cloud ",
-        "cveScore": 5.4,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149205 - numcodecs 0.1.0 before 0.15.2, 0.16.0 before 0.16.6, and 0.17.0 before 0.17.1 RCE via Pickle Codec",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149205",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:32.000Z",
-        "contentSnippet": "numcodecs 0.1.0 before 0.15.2, 0.16.0 before 0.16.6, and 0.17.0 before 0.17.1 contains a deserialization of untrusted data vulnerability in Pickle.decode that passes chunk bytes directly to pickle.loads. Attackers can publish arrays whose metadata, such as a Zarr v2 .zarray file,",
-        "cveScore": 8.8,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149204 - LaraPaper before 0.46.0 Server-Side Template Injection via Blade Markup",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149204",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:32.000Z",
-        "contentSnippet": "LaraPaper before 0.46.0 contains a server-side template injection vulnerability that allows authenticated users to execute PHP code by supplying Blade markup compiled via Blade::render(). Attackers can self-register, then submit malicious markup in plugin recipes or the POST /api",
-        "cveScore": 8.8,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149203 - Vendure 3.6.0 before 3.7.4 Privilege Escalation via rotateApiKey Mutation",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149203",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:32.000Z",
-        "contentSnippet": "Vendure 3.6.0 before 3.7.4 contains a missing authorization vulnerability in the rotateApiKey Admin API mutation that allows low-privileged administrators to escalate privileges. Administrators holding only UpdateApiKey permission can rotate a higher-privileged key, such as one b",
-        "cveScore": 8.8,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149202 - nopCommerce 4.70.0 before 5.00.2 Stored XSS via Billing Email in Order List",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149202",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:32.000Z",
-        "contentSnippet": "nopCommerce 4.70.0 before 5.00.2 contains a stored cross-site scripting vulnerability in the admin order list renderColumnCustomer renderer, which inserts billing e-mail addresses without encoding. Unauthenticated attackers can place guest checkout orders with crafted quoted loca",
-        "cveScore": 6.1,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149201 - nopCommerce before 5.00.2 Incorrect Authorization via Admin CustomerController Edit",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149201",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:31.000Z",
-        "contentSnippet": "nopCommerce before 5.00.2 contains an incorrect authorization vulnerability in the CustomerController Edit and RemoveBindMFA actions that allows staff users to modify administrator accounts. Attackers holding customer edit permission can change an administrator's e-mail, clear th",
-        "cveScore": 8.6,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149047 - omec-project amf NAS security.go Decode out-of-bounds",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149047",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:31.000Z",
-        "contentSnippet": "A vulnerability was determined in omec-project amf up to 3.3.2. This affects the function Decode of the file nas/nas_security/security.go of the component NAS Handler. Executing a manipulation can lead to out-of-bounds read. It is possible to launch the attack remotely. The explo",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149046 - DAFoam dafoam_mcp_server dafoam_mcp_server.py view_cfd_convergence os command injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149046",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:31.000Z",
-        "contentSnippet": "A vulnerability was found in DAFoam dafoam_mcp_server up to 9b807a7e8e00addd3220556befcf0ac2046ec6ae. The impacted element is the function airfoil_view_flow_field/wing_view_flow_field/view_cfd_convergence of the file dafoam_mcp_server.py. Performing a manipulation of the argument",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-149045 - bifteki-crew GodotPlay godotplay-mcp index.ts godot_launch os command injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149045",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:31.000Z",
-        "contentSnippet": "A weakness has been identified in bifteki-crew GodotPlay up to 0.1.1. This affects the function godot_launch of the file src/godotplay-mcp/src/index.ts of the component godotplay-mcp. Executing a manipulation of the argument godotPath/projectPath/scene can lead to os command inje",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-147812 - OpenJPEG OpenJPIP through 2.5.4 Infinite Loop via receive_stream() on Peer EOF",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147812",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:17:30.000Z",
-        "contentSnippet": "OpenJPEG through 2.5.4 contains an infinite loop vulnerability in the OpenJPIP server's receive_stream() function in src/lib/openjpip/sock_manager.c that allows remote attackers to cause a denial of service by half-closing a TCP connection before expected data arrives. Attackers ",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-149048 - omec-project amf NAS Security Decode security.go null pointer dereference",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149048",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-10T02:15:33.000Z",
-        "contentSnippet": "A vulnerability was identified in omec-project amf up to 3.3.2. This impacts the function Decode of the file nas/nas_security/security.go of the component NAS Security Decode. The manipulation leads to null pointer dereference. The attack can be initiated remotely. The exploit is",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
       }
     ],
     "ai": [
@@ -1608,6 +1608,13 @@
     ],
     "virtualization": [
       {
+        "title": "Before You Buy More RAM for Your Home Lab, Try This",
+        "link": "https://www.virtualizationhowto.com/2026/12/before-you-buy-more-ram-for-your-home-lab-try-this/",
+        "source": "Virtualization HowTo",
+        "isoDate": "2026-12-12T12:48:00.000Z",
+        "contentSnippet": "If there ever was a piece of hardware that is now in the highest of demand and short supply to the point where it is affecting everything we are doing… The post Before You Buy More RAM for Your Home Lab, Try This appeared first on Virtualization Howto."
+      },
+      {
         "title": "7 Home Lab Projects to Try This Weekend: December 11, 2026",
         "link": "https://www.virtualizationhowto.com/2026/12/7-home-lab-projects-to-try-this-weekend-december-11-2026/",
         "source": "Virtualization HowTo",
@@ -1755,11 +1762,11 @@
         "contentSnippet": "Hey everyone, Vladan here again. I’ve been covering Veeam since the early days (version 3.0 era), and the v13 family has been one of the more significant architectural shifts we’ve seen. After the big changes in v13 and the maturity and identity-focused improvements in 13.1, Veea"
       },
       {
-        "title": "NAKIVO Backup & Replication v11.3 – The Release That Makes Leaving VMware for Proxmox Actually Practical",
+        "title": "NAKIVO Backup & Replication v11.3 - The Release That Makes Leaving VMware for Proxmox Actually Practical",
         "link": "https://www.vladan.fr/nakivo-backup-replication-v11-3-the-release-that-makes-leaving-vmware-for-proxmox-actually-practical/",
         "source": "Vladan.fr",
         "isoDate": "2026-12-01T13:41:44.000Z",
-        "contentSnippet": "If you’ve been following the blog for a long time, you already know that I’ve been writing about NAKIVO for years – ever since the early days when it was one of the few tools that stayed fast, agentless where it matters, and didn’t force you into a second mortgage for decent data"
+        "contentSnippet": "If you’ve been following the blog for a long time, you already know that I’ve been writing about NAKIVO for years - ever since the early days when it was one of the few tools that stayed fast, agentless where it matters, and didn’t force you into a second mortgage for decent data"
       },
       {
         "title": "I Replaced One Host in My Proxmox Cluster. Here’s What Broke.",
@@ -2299,16 +2306,79 @@
         "source": "Yellow Bricks",
         "isoDate": "2026-10-01T13:48:02.000Z",
         "contentSnippet": "It seems to be a regularly question, and with most recent releases things have changed once again, so I figured I would rewrite my post and point from the original to this update. So what is the question? When you create an SPBM policy you will see a screen which seem to indicate"
-      },
-      {
-        "title": "7 Linux Commands Most People Discover Too Late in Their Home Lab",
-        "link": "https://www.virtualizationhowto.com/2026/10/7-linux-commands-most-people-discover-too-late-in-their-home-lab/",
-        "source": "Virtualization HowTo",
-        "isoDate": "2026-10-01T12:29:01.000Z",
-        "contentSnippet": "One of the primary learning exercises that I think can benefit most in the home lab is getting more familiar with Linux. Linux though, has a way of letting you… The post 7 Linux Commands Most People Discover Too Late in Their Home Lab appeared first on Virtualization Howto."
       }
     ],
     "hardware": [
+      {
+        "title": "Seagate has sold out all of next year's HDD supply, keeps raising prices to test demand and still hasn't hit a price ceiling",
+        "link": "https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T19:05:00.000Z",
+        "contentSnippet": "Seagate has already committed the HDD capacity it expects to produce over the next four quarters, but it continues to offer additional production at higher prices to gauge customer demands."
+      },
+      {
+        "title": "Free Game Claimer browser extension claims free games automatically on Steam, Epic, GOG, and more",
+        "link": "https://www.tomshardware.com/video-games/pc-gaming/free-game-claimer-browser-extension-claims-free-games-automatically-on-steam-epic-gog-and-more-runs-in-chrome-and-firefox-without-asking-for-credentials",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T16:40:31.000Z",
+        "contentSnippet": "GitHub user spin311 built this tool to automatically claim free Epic Games and decided to share it with the world."
+      },
+      {
+        "title": "Microsoft admits Task Manager might misreport CPU clocks after the November Windows update",
+        "link": "https://www.tomshardware.com/software/windows/microsoft-admits-task-manager-might-misreport-cpu-clocks-after-the-november-windows-update-bug-affecting-those-who-install-kb5132057-is-merely-a-reporting-error-and-doesnt-mean-your-processor-is-being-throttled",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T16:20:00.000Z",
+        "contentSnippet": "Microsoft has admitted that the Windows preview update KB5132057 has distorted Task Manager's CPU speed reporting."
+      },
+      {
+        "title": "Read Tom's Hardware ad-free and dive into this week's Premium exclusives",
+        "link": "https://www.tomshardware.com/pc-components/ram/read-toms-hardware-ad-free-and-dive-into-this-weeks-premium-exclusives-flash-prices-drop-testing-memory-speeds-on-zen-5-ai-memory-offloading-and-qwen4-goes-local",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T16:05:00.000Z",
+        "contentSnippet": "We run through everything you might have missed on our Premium subscription service, including extensive tests around the best memory speeds for AM5 CPUs, an exploration of whether flash prices are going to get lower, and much more."
+      },
+      {
+        "title": "Intel's first gaming-optimized chip with massive L3 cache breaks cover in early Geekbench results., challenges AMD's X3D",
+        "link": "https://www.tomshardware.com/pc-components/cpus/intels-next-gen-core-ultra-9-4970k-bfc-cpu-breaks-cover-in-early-geekbench-results-unreleased-bllc-chip-leads-9950x3d2-in-single-threaded-perf-but-trails-in-multi-threaded-work",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T15:40:00.000Z",
+        "contentSnippet": "The launch of Intel's next-gen processors looms large as an unreleased Core Ultra 9 4970K BFC breaks cover in the Geekbench public benchmark database, going head-to-head with AMD's existing Ryzen 9 9950X3D2."
+      },
+      {
+        "title": "Data centers consume 50% of Dublin's power as Ireland hits Europe's highest household electricity rates",
+        "link": "https://www.tomshardware.com/tech-industry/data-centers/data-centers-consume-50-percent-of-dublins-power-as-ireland-hits-europes-highest-household-electricity-rates-thousands-march-to-protest-being-held-to-ransom-as-rates-are-28-percent-higher-than-european-median-un-calls-grid-strain-a-cautionary-example",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T14:35:00.000Z",
+        "contentSnippet": "Irish families and households are reeling from increasing electricity costs associated with demand from AI data centers. A new report says Half of Dublin’s energy and 23% of Irish supply goes to data centers."
+      },
+      {
+        "title": "Billionaire AI mogul Dario Amodei says he talks to his horse when making big decisions",
+        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/billionaire-ai-mogul-dario-amodei-says-he-talks-to-his-horse-when-making-big-decisions-you-can-just-ask-them-what-they-think-and-read-the-expression-on-their-face",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T14:19:45.000Z",
+        "contentSnippet": "Billionaire AI mogul Dario Amodei is fond of animals and “consults” his horse for big decisions when he’s in his vacation home in Italy."
+      },
+      {
+        "title": "Corsair packs $1,000 64GB memory kit in crumpled paper and leaves it in mailbox",
+        "link": "https://www.tomshardware.com/pc-components/ram/corsair-packs-usd1-000-64gb-memory-kit-in-crumpled-paper-and-leaves-it-in-mailbox-carrier-drops-ddr5-in-mailbox-despite-absolutely-required-mandatory-in-person-signature",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T14:05:00.000Z",
+        "contentSnippet": "A Redditor says a Corsair Vengeance DDR5-6000 64GB memory kit ordered directly was left in their mailbox inside a cardboard box with crumpled paper for padding."
+      },
+      {
+        "title": "Grab a new pre-built gaming PC before the holidays, starting from $1,099",
+        "link": "https://www.tomshardware.com/desktops/gaming-pcs/grab-a-new-pre-built-gaming-pc-before-the-holidays-starting-from-usd1-099-save-up-to-usd1-800-on-new-rigs-with-nvidia-and-amd-gpus-while-you-can-from-rtx-5060s-to-rtx-5090s",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T13:35:00.000Z",
+        "contentSnippet": "These are some of the best deals on pre-built gaming PCs with current-gen AMD and Nvidia graphics cards available for you to buy right now before the holidays."
+      },
+      {
+        "title": "Dad turns Raspberry Pi into 3D-printed vinyl-themed retro gaming console; games load via NFC",
+        "link": "https://www.tomshardware.com/video-games/retro-gaming/dad-turns-raspberry-pi-into-3d-printed-vinyl-themed-retro-gaming-console-games-load-via-nfc-built-using-off-the-shelf-parts-for-usd271-project-loads-nintendo-and-playstation",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-12T13:10:00.000Z",
+        "contentSnippet": "A dad has solved the \"looking for a save point\" argument with a custom gaming emulation box."
+      },
       {
         "title": "Building a Dual Intel Arc Pro B70 64GB Local AI Machine on a Budget",
         "link": "https://www.servethehome.com/building-a-dual-intel-arc-pro-b70-64gb-local-ai-machine-on-a-budget/",
@@ -2938,76 +3008,6 @@
         "source": "Tom's Hardware",
         "isoDate": "2026-12-07T12:50:00.000Z",
         "contentSnippet": "Intel marks a Hyper-Threading erratum on 12th, 13th and 14th Gen Core and some Core Ultra CPUs as “No Fix.”"
-      },
-      {
-        "title": "Dev let Claude fly a $100 sensorless drone with no floor plan to find a hidden picture",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/dev-let-claude-fly-a-usd100-sensorless-drone-with-no-floor-plan-to-find-a-hidden-picture-5-6-second-ai-thinking-time-slows-each-step-to-9-seconds",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-07T12:25:00.000Z",
-        "contentSnippet": "Developer Oleksandr Gorpynich had Anthropic’s Claude fly a Ryze Tello drone through a doorway to find a picture on a wall."
-      },
-      {
-        "title": "'Remember his face': TSMC leader puts CEOs of ASML, Lam Research, and Applied Materials on the spot for global compute shortage",
-        "link": "https://www.tomshardware.com/tech-industry/semiconductors/remember-his-face-tsmc-leader-puts-ceos-of-asml-lam-research-and-applied-materials-on-the-spot-for-global-compute-shortage-points-out-that-fab-chipmaking-tool-shortages-are-root-cause-of-maxed-out-wafer-supply",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-07T12:03:08.000Z",
-        "contentSnippet": "C.C. Wei walks into a room full of customers and tool CEOs and says, 'I have good news and bad news. The bad news is we have no extra wafers. The good news is, you are all here, so now everyone knows whose fault that is.'"
-      },
-      {
-        "title": "Save $412 on an 1080p gaming PC with a RTX 5060 and 32GB RAM, now $1,187",
-        "link": "https://www.tomshardware.com/desktops/gaming-pcs/save-usd412-on-an-1080p-gaming-pc-with-an-rtx-5060-and-32gb-ram-now-usd1-187-extra-5-percent-off-the-sale-price-on-this-budget-friendly-abs-cyclone-machine-with-a-10-core-intel-cpu-and-1tb-ssd",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-07T11:47:05.000Z",
-        "contentSnippet": "This pre-built ABS rig comes with a ten-core Intel Core i5-14400F CPU, an Nvidia GeForce RTX 5060 GPU, a 1TB SSD, and 32GB of RAM for $1,187.49."
-      },
-      {
-        "title": "Japanese researchers use AI to discover new materials for 60TB+ hard drives in just 14 experiments",
-        "link": "https://www.tomshardware.com/pc-components/hdds/japanese-researchers-use-ai-to-discover-new-materials-for-60tb-hard-drives-in-just-14-experiments-machine-learning-sifts-480-combinations-for-over-3-tbit-in2-magnetic-media",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-07T10:30:00.000Z",
-        "contentSnippet": "How AI can help to identify the right materials for next generation of hard drives."
-      },
-      {
-        "title": "AMD’s upcoming FSR Diamond might compete with DLSS 5",
-        "link": "https://www.tomshardware.com/pc-components/gpus/amds-upcoming-fsr-diamond-might-compete-with-dlss-5-amd-wants-to-give-gamers-affordable-photorealism-potentially-offering-neural-rendering-to-older-gpus",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-07T10:00:00.000Z",
-        "contentSnippet": "AMD's FSR Diamond potentially competes with DLSS 5 with neural rendering; let's hope it isn't as horrifying as DLSS 5's first impressions."
-      },
-      {
-        "title": "Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26",
-        "link": "https://www.servethehome.com/google-cloud-managed-lustre-10tbps-c4nx-node-on-display-at-sc26/",
-        "source": "ServeTheHome",
-        "isoDate": "2026-12-06T22:09:03.000Z",
-        "contentSnippet": "At SC26, we saw the nodes powering Google Cloud's wild 10TB/s managed Lustre offering and the C4NX instances The post Google Cloud Managed Lustre 10TBps C4NX Node on Display at SC26 appeared first on ServeTheHome."
-      },
-      {
-        "title": "10ZiG Validates Thin Clients, PeakOS, and RepurpOS on Nutanix Cloud Platform",
-        "link": "https://www.storagereview.com/news/10zig-nutanix-cloud-platform-validated-thin-zero-clients",
-        "source": "StorageReview",
-        "isoDate": "2026-12-06T18:52:30.000Z",
-        "contentSnippet": "10ZiG has validated its endpoint lineup with the Nutanix Cloud Platform (NCP), giving organizations a tested pairing of 10ZiG thin and zero clients with virtual desktops and applications hosted on Nutanix. The validation covers 10ZiG thin clients, zero clients, Linux-based PeakOS"
-      },
-      {
-        "title": "AMD Versal RF VR13xx Puts RF Converters and Up to 17 TOPS in a 27 x 23mm Package",
-        "link": "https://www.storagereview.com/news/amd-versal-rf-vr13xx-small-form-factor-17-tops",
-        "source": "StorageReview",
-        "isoDate": "2026-12-06T18:52:01.000Z",
-        "contentSnippet": "AMD has added three small-form-factor devices to its Versal RF Series. The VR1302, VR1352, and VR1382 combine direct RF sampling converters, hard DSP blocks, and programmable logic in a single adaptive SoC aimed at compact RF systems such as counter-drone equipment, expendable de"
-      },
-      {
-        "title": "At least 300 companies routed $108 million in Nvidia GPUs to Russia despite sanctions",
-        "link": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-06T16:06:54.000Z",
-        "contentSnippet": "Over 300 companies have sent Nvidia chips into Russia, although most of them have only exported the products once."
-      },
-      {
-        "title": "Edifier Hecate G5 Max review: Battery for weeks",
-        "link": "https://www.tomshardware.com/peripherals/gaming-headsets/edifier-hecate-g5-max-review",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-06T16:00:00.000Z",
-        "contentSnippet": "The Edifier Hecate G5 Max offers quality sound and a giant battery at a reasonable price."
       }
     ]
   }
