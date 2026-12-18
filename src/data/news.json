@@ -1,8 +1,233 @@
 {
-  "updatedAt": "2026-12-18T19:23:17.932Z",
+  "updatedAt": "2026-12-18T23:14:50.245Z",
   "generator": "rss",
   "feeds": {
     "cve": [
+      {
+        "title": "CVE-2026-155485 - The package API under `/api/v1/packages/{owner}/{t",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155485",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:13:08.000Z",
+        "contentSnippet": "The package API under `/api/v1/packages/{owner}/{type}/{name}` looked up the requested package or version before checking whether the caller may access the owner's packages, and answered 403 when it existed and 404 when it did not. A signed-in user without access could use this t",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155477 - The TOTP single-use check compared the passcode as",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155477",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:13:07.000Z",
+        "contentSnippet": "The TOTP single-use check compared the passcode as submitted, while passcode validation ignored surrounding whitespace, so an already used passcode was accepted again when whitespace was added around it. An attacker who knows a user's password and has observed a passcode that use",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154986 - When a migration or pull mirror was given an LFS e",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154986",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:13:00.000Z",
+        "contentSnippet": "When a migration or pull mirror was given an LFS endpoint that is a local path, Gitea checked whether the path exists on the server before checking whether the user may import local paths, and reported a missing path differently from an existing one. Any regular user could use th",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154985 - When a Gitea user or organization blocked a user,",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154985",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:59.000Z",
+        "contentSnippet": "When a Gitea user or organization blocked a user, the blocked user's collaborations on the blocker's repositories were removed in pages of 25, but every other page was skipped. A blocked user who had been a collaborator on more than 25 repositories of the blocking owner kept thei",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154332 - Under the Collaborator and Collaborator+Committer",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154332",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:57.000Z",
+        "contentSnippet": "Under the Collaborator and Collaborator+Committer trust models, the collaborator check was only applied to GPG signatures, so valid SSH signatures by a registered user who is not a collaborator of the repository were shown as trusted. A commit signed by such a user and pushed to ",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154316 - The package registry treated the token of a runnin",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154316",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:55.000Z",
+        "contentSnippet": "The package registry treated the token of a running Gitea Actions job as the owner of the package namespace of the built-in `gitea-actions` system user, without checking the job's token permissions. A user who can get one workflow job running, which default settings allow through",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154311 - The partial refresh of the Gitea Actions run list",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154311",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:54.000Z",
+        "contentSnippet": "The partial refresh of the Gitea Actions run list accepted any number of run IDs from the client, repeats included, and re-validated and rendered the jobs of a run once per entry. Against a public repository with a pending workflow run that has many jobs, which any user who can c",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154305 - To decide whether a push changed a pull request, G",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154305",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:52.000Z",
+        "contentSnippet": "To decide whether a push changed a pull request, Gitea used a combined diff of the new head, the old head and the merge base, which does not notice a file set back to the old head's or the merge base's version, and it treated a push whose merge base could not be determined as no ",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154288 - The npm package registry stored every key of a pub",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154288",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:51.000Z",
+        "contentSnippet": "The npm package registry stored every key of a published package's dist-tags object without a limit, and storing each tag cost more the more tags had already been stored. Any user who can publish npm packages to a namespace, such as their own, could send a small publish request w",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154282 - The package registry (/api/packages and /v2) did n",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154282",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:49.000Z",
+        "contentSnippet": "The package registry (/api/packages and /v2) did not check whether an authenticated account was deactivated or prohibited from signing in, and its site admin override skipped the access check that would otherwise refuse such accounts. A site admin account that has been disabled k",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154261 - When an administrator disables the change_full_nam",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154261",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:45.000Z",
+        "contentSnippet": "When an administrator disables the change_full_name feature through [admin] USER_DISABLED_FEATURES or EXTERNAL_USER_DISABLE_FEATURES, the profile form refuses a new full name, but the user settings API (PATCH /api/v1/user/settings) did not check this setting. Any user with a writ",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-154208 - The repository file list rendered the full first l",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154208",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:43.000Z",
+        "contentSnippet": "The repository file list rendered the full first line of the latest commit message for every file row, and the commit body was also rendered in full, without a length limit. A user who can push to a public repository, including one they create, could push a small commit with a ve",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-152618 - The Gitea Actions job view read a step's log once",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-152618",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:42.000Z",
+        "contentSnippet": "The Gitea Actions job view read a step's log once for every entry in a client-supplied list of log cursors, without limiting the list or skipping repeated steps, and kept every copy in memory until the response was written. Anyone who can read a repository's Actions unit, includi",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-152179 - The Debian package parser read every control.tar m",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-152179",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:40.000Z",
+        "contentSnippet": "The Debian package parser read every control.tar member of an uploaded package, gave each one its own decompression limit, and kept every decompressor allocated until parsing finished. A user who can upload Debian packages, which by default includes any user for their own namespa",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-151447 - The npm package registry stored a package's README",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-151447",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:38.000Z",
+        "contentSnippet": "The npm package registry stored a package's README and repository.directory without a length limit, and the package page rendered both on every view, prepending the directory to every relative link of the README. A user who can publish npm packages, such as to their own namespace",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-150502 - The NuGet v2 feed wrote a dependency group's targe",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150502",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:36.000Z",
+        "contentSnippet": "The NuGet v2 feed wrote a dependency group's target framework once for every dependency in that group, while package uploads limited only the combined size of the .nuspec, not the size of that repeated output. A user who can publish NuGet packages, such as to their own namespace,",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-149192 - The file render endpoint (/{owner}/{repo}/render/{",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-149192",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:35.000Z",
+        "contentSnippet": "The file render endpoint (/{owner}/{repo}/render/{branch|tag|commit}/{path}) passed repository files of any size to markup renderers such as the built-in Jupyter notebook renderer, without applying the [ui] MAX_DISPLAY_FILE_SIZE limit that the file view enforces. A user with push",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-142019 - Markdown rendering expanded every permalink to a f",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142019",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:33.000Z",
+        "contentSnippet": "Markdown rendering expanded every permalink to a file in a repository into a highlighted code preview, without limiting the number of previews per document or the number of bytes in each excerpt. On an instance with a public repository, an unauthenticated client could send one Ma",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-120728 - Gitea's Markdown footnote parser accepted an opene",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-120728",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:12:11.000Z",
+        "contentSnippet": "Gitea's Markdown footnote parser accepted an opener that was not followed by a bracket and then scanned the rest of the line for a closing bracket, so rendering some crafted lines took time quadratic in their length. A user who can post Markdown that others view, such as a commen",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-21390 - Gitea accepted mirror and migration addresses that",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-21390",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T22:10:20.000Z",
+        "contentSnippet": "Gitea accepted mirror and migration addresses that have a scheme but no host name, such as `http:/path`, as remote URLs, while later steps used them as local filesystem paths, although importing local paths is refused to regular users by default. On instances with the LFS server ",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155718 - A vulnerability in HPE Integrated Lights-Out 7 (iL",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155718",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T21:36:13.000Z",
+        "contentSnippet": "A vulnerability in HPE Integrated Lights-Out 7 (iLO 7) Firmware Update Manager (FUM) may allow an authenticated privileged user to cause memory corruption, potentially leading to arbitrary code execution or denial of service through a specially crafted firmware package.",
+        "cveScore": 8,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-155717 - A vulnerability in HPE Integrated Lights-Out 7 (iL",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155717",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T21:32:54.000Z",
+        "contentSnippet": "A vulnerability in HPE Integrated Lights-Out 7 (iLO 7) Firmware Update Manager (FUM) may allow an authenticated privileged user to disclose sensitive memory information through a specially crafted firmware package.",
+        "cveScore": 4.9,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-155716 - A vulnerability in HPE Integrated Lights-Out 7 (iL",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155716",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T21:28:03.000Z",
+        "contentSnippet": "A vulnerability in HPE Integrated Lights-Out 7 (iLO 7) Firmware Update Manager (FUM) may allow an authenticated privileged user to cause memory corruption, potentially leading to arbitrary code execution or denial of service through a specially crafted firmware package.",
+        "cveScore": 9.1,
+        "cveSeverity": "CRITICAL"
+      },
+      {
+        "title": "CVE-2026-155715 - A security vulnerability in HPE Integrated Lights-",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155715",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T21:24:51.000Z",
+        "contentSnippet": "A security vulnerability in HPE Integrated Lights-Out 7 (iLO 7) in webserver privilege management may allow to potentially execute code with elevated permissions.",
+        "cveScore": 8.8,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-152009 - Budibase is an open-source low-code platform. In a",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-152009",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-18T21:21:37.000Z",
+        "contentSnippet": "Budibase is an open-source low-code platform. In affected versions before 4.0.0, the datasource plugin loader in packages/server/src/utilities/fileSystem/plugin.ts uses Node.js require() to load a plugin in the main server process after upload. An authenticated builder able to in",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
       {
         "title": "CVE-2026-155806 - Instatic before 1.0.0 contains a missing authoriza",
         "link": "https://cvefeed.io/vuln/detail/CVE-2026-155806",
@@ -677,231 +902,6 @@
         "contentSnippet": "The EasyFlow .NET developed by DigiWin has an Arbitrary File Upload vulnerability. Authenticated remote attackers can upload and execute web shell backdoors, thereby enabling arbitrary code execution on the server.",
         "cveScore": 8.8,
         "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-147468 - When DNP3 is enabled, DPS Telecom NetGuardian 832A",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147468",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:50:55.000Z",
-        "contentSnippet": "When DNP3 is enabled, DPS Telecom NetGuardian 832A G5 does not authenticate incoming DNP3 requests. An unauthenticated remote attacker could submit control requests to the affected service.",
-        "cveScore": 6.5,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-147462 - DPS Telecom NetGuardian 832A G5 does not adequatel",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147462",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:49:09.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 does not adequately limit resources consumed while processing repeated web requests. An authenticated remote attacker could exhaust available resources and restart the device, resulting in a denial-of-service.",
-        "cveScore": 5.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-146852 - DPS Telecom NetGuardian 832A G5 uses non-unique SS",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-146852",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:47:24.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 uses non-unique SSH host keys across multiple devices. An on path attacker who obtains the key material could impersonate an affected device and conduct an active interception attack.",
-        "cveScore": 6.2,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-146745 - DPS Telecom NetGuardian 832A G5 firmware contains",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-146745",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:44:16.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 firmware contains a nonunique TLS private key shared across multiple devices. An attacker who obtains the key could decrypt captured HTTPS communications where the applicable TLS configuration uses RSA key exchange.",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-146742 - DPS Telecom NetGuardian 832A G5 uses reversible XO",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-146742",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:39:53.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 uses reversible XOR based obfuscation to protect stored configuration data. An attacker who obtains an affected configuration file could recover credentials and other sensitive device settings without access to a device specific secret.",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-144495 - DPS Telecom NetGuardian 832A G5 contains a stack b",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-144495",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:38:17.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 contains a stack based buffer overflow in its HTTP request processing. An unauthenticated remote attacker could submit a crafted request to corrupt stack memory and restart the device. The vulnerability may also permit alteration of program control",
-        "cveScore": 8.2,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-144494 - DPS Telecom NetGuardian 832A G5 does not adequatel",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-144494",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:36:19.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 does not adequately restrict memory access through certain management functions. An authenticated remote attacker could read unintended process memory through the diagnostic interface or cause bounded out of bounds writes through affected configura",
-        "cveScore": 6.5,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-147838 - Mis-cased paths bypass the fs accessor deny list, exposing other orgs’ filestores and password hashes",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147838",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:27:34.000Z",
-        "contentSnippet": "The fs and fs_sparse accessors need only READ_RESULTS. A deny list keeps VQL users out of /acl, /backups, /config, /orgs, /secrets and /users. That check runs on the path exactly as the user typed it, and the prefix tree is case-sensitive on every OS except Windows. When the subs",
-        "cveScore": 7.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-134911 - DPS Telecom NetGuardian832-G5 Authentication Bypass by Spoofing",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-134911",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:26:53.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 associates web administrative authorization with the apparent source network address rather than a unique authenticated session. Another client whose requests appear to originate from an authorized address, such as through a shared network address ",
-        "cveScore": 9.8,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-134906 - DPS Telecom NetGuardian832-G5 Plaintext Storage of a Password",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-134906",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:24:34.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 uses non-unique default administrative and SNMP credentials, stores and displays the administrative password in plaintext, and performs password comparisons without preserving case distinctions. An attacker could use these weaknesses to recover cre",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-134590 - DPS Telecom NetGuardian832-G5 Stack-based Buffer Overflow",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-134590",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:21:09.000Z",
-        "contentSnippet": "DPS Telecom NetGuardian 832A G5 contains stack based buffer overflows in its SSH transport and key exchange processing. An unauthenticated remote attacker could send crafted SSH traffic to corrupt stack memory, potentially causing a denial of service or altering program control f",
-        "cveScore": 7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-155182 - DrayTek Vigor2960 cvmupload mainfunction.cgi os command injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155182",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:15:26.000Z",
-        "contentSnippet": "A security flaw has been discovered in DrayTek Vigor2960 1.5.1.6. The affected element is an unknown function of the file mainfunction.cgi of the component cvmupload. The manipulation results in os command injection. The attack can be executed remotely. The exploit has been relea",
-        "cveScore": 9.9,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-142704 - collect_client(org_id) leaks another org's ACL policy into the caller's org, allowing cross-tenant privilege escalation (endpoint command execution)",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-142704",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:13:12.000Z",
-        "contentSnippet": "The VQL function collect_client() accepts org_id. When set, it calls SwitchDefaultOrg() on the query's shared ServerACLManager before any validation and never restores it. Every later permission check in the same query (artifact_set, collect_client, other CheckAccess callers) is ",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-146833 - Inductive Automation Ignition Gateway Incorrect Authorization",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-146833",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:11:19.000Z",
-        "contentSnippet": "Ignition does not correctly enforce the Legacy Database Access client permission on certain database operations. An authenticated Vision client user who lacks this permission could perform unauthorized database operations, including writes, on database connections available to th",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-97392 - Prism Coder has Unauthenticated Public MCP Tool Exposure via HTTP Bridge",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-97392",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:08:57.000Z",
-        "contentSnippet": "Prism Coder provides persistent session memory for AI coding agents. Prior to version 19.2.5, the HTTP bridge forwards network requests to the internal MCP gateway without authentication. A remote caller who can reach the bridge can read persistent project context and modify stor",
-        "cveScore": 9.4,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-97389 - Dense-Evolution has arbitrary code execution via eval() sandbox escape in QASMParser gate-parameter evaluation",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-97389",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:04:37.000Z",
-        "contentSnippet": "Dense-Evolution is a dense statevector quantum simulator. Starting in version 8.0.0 and prior to version 8.1.19, Dense-Evolution's QASMParser evaluates gate-parameter expressions as Python and treats removal of built-in names as a sandbox. An attacker who can supply QASM text to ",
-        "cveScore": 7.9,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-155046 - Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155046",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:02:14.000Z",
-        "contentSnippet": "Template::Stash::XS versions before 3.107 for Perl write below the Perl argument stack when method calls fail during a dotted variable lookup. Template::Stash::XS is the default XS implementation of the Template Toolkit variable store. When a method call made during a lookup dies",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155045 - Template::Context versions before 3.107 for Perl let a filter alias defined by one template replace the html filter in later requests",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155045",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:02:09.000Z",
-        "contentSnippet": "Template::Context versions before 3.107 for Perl let a filter alias defined by one template replace the html filter in later requests. Template::Context is the runtime context in which templates are processed. A FILTER directive with an alias, such as FILTER html = trim, stores t",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155044 - Template::VMethods versions before 3.107 for Perl expose private object members to templates via hash virtual methods",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155044",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:02:04.000Z",
-        "contentSnippet": "Template::VMethods versions before 3.107 for Perl expose private object members to templates via hash virtual methods. Template::VMethods implements the virtual methods that templates call on variables. Template Toolkit refuses template access to members whose names start with an",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155043 - Template::Document versions before 3.107 for Perl allow templates to run Perl and write files with EVAL_PERL disabled via the template variable",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155043",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:58.000Z",
-        "contentSnippet": "Template::Document versions before 3.107 for Perl allow templates to run Perl and write files with EVAL_PERL disabled via the template variable. Template::Document is the compiled template object, which templates see as the template variable. A template can call new() and write_p",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155042 - Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155042",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:53.000Z",
-        "contentSnippet": "Template::Parser versions before 3.107 for Perl allow templates to run Perl with EVAL_PERL disabled via a single-quoted string ending in a backslash. Template::Parser compiles templates into Perl code. A single-quoted string in a template is copied into the generated Perl without",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155041 - Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155041",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:48.000Z",
-        "contentSnippet": "Template::Stash versions before 3.107 for Perl allow templates to call any loaded Perl function through package-qualified method names. Template::Stash stores template variables and resolves dotted variable names, calling object methods by name. Both the Perl and the XS stash cal",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155040 - Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155040",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:39.000Z",
-        "contentSnippet": "Template::Directive versions before 3.107 for Perl allow request data to run Perl through a list value in an interpolated variable name. Template::Directive generates the Perl code for template directives. The interpolated form ${name} looks up the value of name and uses it as a ",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155039 - Template::Plugin::Image versions before 3.107 for Perl allow cross-site scripting via an unescaped image name in tag()",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155039",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:30.000Z",
-        "contentSnippet": "Template::Plugin::Image versions before 3.107 for Perl allow cross-site scripting via an unescaped image name in tag(). Template::Plugin::Image gives templates access to image sizes and builds img tags. tag() writes the image name into the src attribute without HTML escaping, whi",
-        "cveScore": 0,
-        "cveSeverity": "NA"
-      },
-      {
-        "title": "CVE-2026-155037 - Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155037",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-18T00:01:21.000Z",
-        "contentSnippet": "Template::App::ttree versions before 3.107 for Perl keep the setuid bit after a failed chown with --preserve and write through destination symlinks with --link. Template::App::ttree is the backend of the ttree command, which processes a directory tree of templates. With --preserv",
-        "cveScore": 0,
-        "cveSeverity": "NA"
       }
     ],
     "ai": [
@@ -925,6 +925,13 @@
         "source": "AWS Machine Learning Blog",
         "isoDate": "2026-12-18T18:17:12.000Z",
         "contentSnippet": "AI agents choose their execution paths at runtime, which makes their costs hard to predict. This first post in a series explores agent cost visibility in Amazon Bedrock AgentCore Observability: how to attribute estimated costs to agents, sessions, traces, and spans, set Amazon Cl"
+      },
+      {
+        "title": "Google’s 2026 year in review: Research breakthroughs for the agentic era",
+        "link": "https://blog.google/innovation-and-ai/technology/ai/2026-google-year-in-review/",
+        "source": "Google AI Blog",
+        "isoDate": "2026-12-18T16:00:00.000Z",
+        "contentSnippet": "Look back on a year of progress at Google that transformed how people work, create, and solve problems."
       },
       {
         "title": "Google DeepMind Releases EmbeddingGemma for Biomedicine Embedding Model",
@@ -1597,13 +1604,6 @@
         "source": "MarkTechPost",
         "isoDate": "2026-12-04T16:37:31.000Z",
         "contentSnippet": "Mistral AI released Crashtral, a 1.5B-parameter physics foundation model that predicts full-vehicle frontal crash deformation, stress and plastic strain. Fine-tuning needs 6.8x to 27x fewer simulations than training from scratch. Open weights arrive on Hugging Face in January. Th"
-      },
-      {
-        "title": "Monitor AWS Quick and Kiro usage and adoption across your organization",
-        "link": "https://aws.amazon.com/blogs/machine-learning/monitor-aws-quick-and-kiro-usage-and-adoption-across-your-organization/",
-        "source": "AWS Machine Learning Blog",
-        "isoDate": "2026-12-04T15:47:36.000Z",
-        "contentSnippet": "AWS Quick provides native usage datasets that record who uses Quick and Kiro, how much, and where agent hours go. This post shows how to set up the four usage datasets, ask questions about them in plain language, control who can read them, and extend them with Kiro and organizati"
       }
     ],
     "virtualization": [
@@ -2310,6 +2310,55 @@
     ],
     "hardware": [
       {
+        "title": "HP ZBook Ultra G3a 16 Review: 192GB of Unified Memory With Up to 160GB for the GPU",
+        "link": "https://www.storagereview.com/review/hp-zbook-ultra-g3a-16-review-192gb-unified-memory",
+        "source": "StorageReview",
+        "isoDate": "2026-12-18T21:34:59.000Z",
+        "contentSnippet": "The HP ZBook Ultra G3a 16 is HP’s 16-inch mobile workstation built on AMD’s Ryzen AI Max PRO 400 Series, the platform AMD developed under the code name Gorgon Halo as the follow-up to Strix Halo. It pairs up to 16 Zen 5 cores and Radeon 8065S graphics with as much as 192GB of uni"
+      },
+      {
+        "title": "15-year-old AMD GPUs get a Vulkan update thanks to a lone Valve developer",
+        "link": "https://www.tomshardware.com/pc-components/gpu-drivers/15-year-old-amd-gpus-get-a-vulkan-update-thanks-to-a-lone-valve-developer-select-radeon-hd-7000-and-rx-200-gpus-make-better-use-of-limited-vram-and-get-a-cache-sync-bug-fix",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-18T21:30:00.000Z",
+        "contentSnippet": "A Valve developer working on AMD drivers has released an update allowing old, low-VRAM GPUs to make better use of their limited resources."
+      },
+      {
+        "title": "ASUS UGen Intel Arc Pro B70 Review: B70 Cranked Up To 11",
+        "link": "https://www.servethehome.com/asus-ugen-intel-arc-pro-b70-review-b70-cranked-up-to-11/",
+        "source": "ServeTheHome",
+        "isoDate": "2026-12-18T21:00:51.000Z",
+        "contentSnippet": "Today we are taking a look at ASUS's high-end Arc Pro AI inference card for workstations, the UGen Intel Arc Pro B70. With 32GB of RAM, the card is a highly affordable way to fill out a workstation for local AI inference The post ASUS UGen Intel Arc Pro B70 Review: B70 Cranked Up"
+      },
+      {
+        "title": "Micron hits an eye-watering 86.7% gross margin after a 621% jump driven by increased memory pricing",
+        "link": "https://www.tomshardware.com/pc-components/dram/micron-hits-an-eye-watering-86-7-percent-gross-margin-after-a-621-percent-jump-driven-by-increased-memory-pricing-company-is-already-sold-out-for-2027-and-half-of-2028",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-18T21:00:00.000Z",
+        "contentSnippet": "Micron has announced its financial results, seeing revenue jump by 366 percent, but it doesn't sound like it's good news for AI buyers."
+      },
+      {
+        "title": "Supermicro Petascale 4U Server Packs in 160 NVMe SSDs",
+        "link": "https://www.storagereview.com/news/supermicro-petascale-4u-160-nvme-ssd-20pb-asg-4116s-nu160r",
+        "source": "StorageReview",
+        "isoDate": "2026-12-18T20:57:13.000Z",
+        "contentSnippet": "Supermicro announced the ASG-4116S-NU160R, a 4U Petascale all-flash server that holds 160 U.2 NVMe SSDs in top-loading drawers and is positioned to replace hard drive arrays in terms of density and power. Supermicro rates it for up to 20PB of raw capacity with 122TB drives. Seaga"
+      },
+      {
+        "title": "Nintendo patent filing details AI trick for shrinking game files without losing quality",
+        "link": "https://www.tomshardware.com/video-games/nintendo/nintendo-patent-filing-details-ai-trick-for-shrinking-game-files-without-losing-quality-tech-aims-to-skirt-cartridge-storage-and-cut-loading-times",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-18T20:30:00.000Z",
+        "contentSnippet": "Nintendo patent application US 2026/0406103 describes an AI-powered lossless compression method that can be applied to shrink future game downloads."
+      },
+      {
+        "title": "Nvidia's board tells Congress it spoke with Trump admin a day after Jensen Huang resigned",
+        "link": "https://www.tomshardware.com/tech-industry/big-tech/nvidia-reinstated-jensen-huang-because-it-was-worried-about-the-companys-future-a-letter-to-congress-shows-it-had-no-other-replacement",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-18T20:02:02.000Z",
+        "contentSnippet": "Nvidia board members started talking to the Trump administration the day after Jensen Huang resigned as CEO and had no obvious replacement in mind."
+      },
+      {
         "title": "For the first time in 7 years, research teams unlock new superconductivity record",
         "link": "https://www.tomshardware.com/tech-industry/superconductors/for-the-first-time-in-7-years-research-teams-unlock-new-superconductivity-record-exotic-material-shows-onset-of-superconductivity-at-temps-exceeding-26-6-degrees-fahrenheit",
         "source": "Tom's Hardware",
@@ -2959,55 +3008,6 @@
         "source": "Tom's Hardware",
         "isoDate": "2026-12-13T14:00:00.000Z",
         "contentSnippet": "A video from Airshow China 2026 captures a simulated assault on a strategic Chinese facility by a 400-strong drone swarm being countered by a throng of 610 interceptor drones."
-      },
-      {
-        "title": "Co-founder of China's leading chipmaker says the country is now five or six years behind TSMC",
-        "link": "https://www.tomshardware.com/tech-industry/semiconductors/co-founder-of-chinas-leading-chipmaker-says-country-is-now-five-or-six-years-behind-tsmc-collapsing-from-one-year-at-its-best-smic-blames-us-restrictions-on-chipmaking-equipment",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-13T13:30:00.000Z",
-        "contentSnippet": "SMIC co-founder Xie Zhifeng says China has fallen five or six years behind TSMC in chipmaking, up from one year at its best."
-      },
-      {
-        "title": "Huawei to detail new 64-channel, 4,096-bit custom HBM at trade show",
-        "link": "https://www.tomshardware.com/pc-components/dram/huawei-to-detail-new-64-channel-4-096-bit-custom-hbm-at-trade-show-5-layer-hybrid-bonded-design-doubles-hbm4-width-to-bypass-chinas-process-limits",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-13T13:05:00.000Z",
-        "contentSnippet": "Huawei set to detail its custom high-bandwidth memory with a 4,096 interface at the ISSCC 2027."
-      },
-      {
-        "title": "TSMC's employee-only shop lists five chip fab and HQ Lego sets until Christmas Eve",
-        "link": "https://www.tomshardware.com/tech-industry/semiconductors/tsmcs-employee-only-shop-lists-five-chip-fab-and-hq-lego-sets-until-christmas-eve-resellers-already-ask-a-steep-premium-despite-no-profiteering-warnings-desirable-brick-building-kits-join-recent-additions-like-rice-cookers-sneakers-handbags-and-more",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-13T12:35:00.000Z",
-        "contentSnippet": "Five TSMC Lego sets are up for pre-order on the official employee store."
-      },
-      {
-        "title": "Deleted GitHub bug report posts suggest Baidu trained AI models on 6,144 banned Nvidia B300 GPUs",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/deleted-github-bug-report-posts-suggest-baidu-trained-ai-models-on-6-144-banned-nvidia-b300-gpus-disguised-b30z-cluster-packs-3x-the-chips-deepseek-used-for-v3",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-13T12:05:00.000Z",
-        "contentSnippet": "Deleted lines in GitHub posts say Baidu trained ERNIE-5.5-Omni-Flash on 768 nodes of Nvidia B300-class B30Z GPUs."
-      },
-      {
-        "title": "Dynatron J23 2U AMD SP7 Cooler Quick Look",
-        "link": "https://www.servethehome.com/dynatron-j23-2u-amd-sp7-cooler-quick-look/",
-        "source": "ServeTheHome",
-        "isoDate": "2026-12-12T23:33:09.000Z",
-        "contentSnippet": "We found an AMD Socket SP7 2U cooler, the Dynatron J23, at an incredible price so we bought one to take a look The post Dynatron J23 2U AMD SP7 Cooler Quick Look appeared first on ServeTheHome."
-      },
-      {
-        "title": "FAA drone noise complaints triple as residents build devices to track obnoxious 'flying leaf blower' delivery drones",
-        "link": "https://www.tomshardware.com/tech-industry/drones/faa-drone-noise-complaints-triple-as-residents-build-devices-to-track-obnoxious-flying-leaf-blower-delivery-drones-347-droneaware-nodes-log-63-000-detections-posted-to-publicly-available-live-maps",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-12T21:05:00.000Z",
-        "contentSnippet": "As more delivery drones get deployed, more noise complaints are being filed, and people are building their own drone trackers showing how often the drones pass by their homes."
-      },
-      {
-        "title": "Two-thirds of planned Texas data centers don’t have customers yet as 'phantom' AI projects increase",
-        "link": "https://www.tomshardware.com/tech-industry/data-centers/two-thirds-of-planned-texas-data-centers-dont-have-customers-yet-as-phantom-ai-projects-increase-power-requests-risk-driving-homeowners-utility-prices-much-higher",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-12T20:05:00.000Z",
-        "contentSnippet": "The ERCOT audit revealed that only 143 out of the 429 large load applicants have an actual customer lined up to use their facilities."
       }
     ]
   }
