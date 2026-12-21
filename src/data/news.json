@@ -1,8 +1,233 @@
 {
-  "updatedAt": "2026-12-21T08:09:54.337Z",
+  "updatedAt": "2026-12-21T18:26:46.469Z",
   "generator": "rss",
   "feeds": {
     "cve": [
+      {
+        "title": "CVE-2026-75073 - MMGIS through 5.5.5 Cross-File Object-Level Authorization Bypass via Draw Merge Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75073",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:40.000Z",
+        "contentSnippet": "MMGIS through 5.5.5 contains an authorization bypass vulnerability in the POST /api/draw/merge endpoint, which checks that the caller may edit the destination Draw file but does not check that the polygon features being merged belong to that file. An authenticated user can merge ",
+        "cveScore": 7.1,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-75072 - MMGIS before 5.5.5 Missing Authorization via Draw File Keyword Bulk Update Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75072",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:40.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains a missing authorization vulnerability in the POST /api/files/modifykeyword endpoint, which renames or removes a tag, folder or elevated folder token in the file_description of every Draw file containing it, with no owner or permission condition on the ",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-75071 - MMGIS before 5.5.5 Insecure Direct Object Reference via Draw File History Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75071",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:40.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an insecure direct object reference vulnerability in the POST /api/files/gethistory endpoint, which looks up a Draw file's edit history by file_id without checking whether the caller may view that file. An authenticated user can request the history of ",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-75070 - MMGIS before 5.5.5 Mixed-ID Authorization Bypass via Draw Aggregations Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75070",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:39.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an authorization bypass vulnerability in the POST /api/draw/aggregations endpoint, where a request with a list of Draw file IDs is authorized if at least one of the files is readable by the caller, after which property statistics are computed over ever",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-75069 - MMGIS before 5.5.5 Mixed-ID Authorization Bypass via Draw File Read Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75069",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:39.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an authorization bypass vulnerability in the POST /api/files/getfile endpoint, where a request with an array of Draw file IDs is authorized if at least one of the files is readable by the caller, after which the features of every listed file are return",
+        "cveScore": 7.1,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-75068 - MMGIS before 5.5.5 Privilege Boundary Violation via Mission Destruction Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75068",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:39.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an incorrect authorization vulnerability in the POST /api/configure/destroy endpoint, which checks only mission-level permission instead of requiring SuperAdmin. A mission-scoped Admin (permission 110) can delete a mission they manage, removing every s",
+        "cveScore": 7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-75067 - MMGIS before 5.5.5 Account Takeover via Unguarded Password Reset Token Generation",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75067",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:39.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an improper privilege management vulnerability in the POST /api/accounts/generateResetPasswordLink endpoint, which lets any Admin generate a password reset token for any user ID and returns the token in the response. A mission-scoped Admin (permission ",
+        "cveScore": 8.6,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-75066 - MMGIS before 5.5.5 Privilege Escalation via missions_managing Self-Assignment in Account Update Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75066",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:39.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an improper privilege management vulnerability in the POST /api/accounts/update endpoint, which accepts changes to an account's missions_managing list from any Admin without requiring SuperAdmin. Because missions_managing is the field the Configure bac",
+        "cveScore": 7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-75065 - MMGIS before 5.5.5 Privilege Boundary Violation via Global Options Update Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75065",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:38.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an incorrect authorization vulnerability in the POST /api/configure/updateGeneralOptions endpoint, which is protected only by the generic Admin check rather than a SuperAdmin check. A mission-scoped Admin (permission 110) can overwrite the instance-wid",
+        "cveScore": 5.1,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-75064 - MMGIS before 5.5.5 Privilege Boundary Violation via Mission Clone Endpoint",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-75064",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:38.000Z",
+        "contentSnippet": "MMGIS before 5.5.5 contains an incorrect authorization vulnerability in the POST /api/configure/clone endpoint, which calls the mission creation logic directly without the SuperAdmin-only check applied to /api/configure/add and without checking mission-level permission on the sou",
+        "cveScore": 5.1,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-156671 - Cursor through 3.35.11 executes command: URIs from attacker-controlled Git commit metadata rendered in trusted Markdown hovers (1-click RCE)",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156671",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:37.000Z",
+        "contentSnippet": "Cursor renders Git commit metadata (author name, author email and commit message) into Markdown hovers for the blame, timeline and source-control graph views with the MarkdownString marked isTrusted=true. The author fields are appended without neutralizing Markdown link syntax, s",
+        "cveScore": 8.8,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-156670 - Elysia before 1.4.30 fails open on Standard Schema validation in dynamic mode (aot:false), letting invalid request data reach route handlers",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156670",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:37.000Z",
+        "contentSnippet": "In Elysia instantiated with aot:false, request and response validation decides failure by comparing the validator result to boolean false. Standard Schema validators (Zod, Valibot and others) do not return false on failure; they return an object carrying an issues array (or a Pro",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-156669 - Elysia 1.4.22 before 1.4.31 skips lifecycle hooks for mount()-registered routes in dynamic mode (aot:false), bypassing onBeforeHandle guards",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156669",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:37.000Z",
+        "contentSnippet": "mount() registers a catch-all route. When aot is false, the dynamic handler answers a mounted route through an early return that runs before the lifecycle, so onBeforeHandle, derive, resolve, onTransform and onAfterHandle never execute for mounted routes. An application that prot",
+        "cveScore": 8.8,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-156668 - AppArmor libapparmor before 6.0.0-alpha3 writes one byte past a heap buffer in aa_query_link_path_len() (off-by-one)",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156668",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:37.000Z",
+        "contentSnippet": "aa_query_link_path_len() in libraries/libapparmor/src/kernel.c builds a query of the form \\0 \\0 but computes the allocation size without the one-byte AA_CLASS_FILE class marker it then writes. The allocation is one byte short, so the final byte of target is written one byte past ",
+        "cveScore": 4.8,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-156667 - Elysia 1.4.0 before 1.4.28 does not merge app-level cookie config into per-route cookie validators, dropping the signing secret and HttpOnly/Secure attributes",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156667",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:37.000Z",
+        "contentSnippet": "In composeHandler, the per-route cookie validator config was merged with itself (mergeCookie(validator.cookie.config, validator.cookie?.config ?? {})) instead of with the application-level cookie config. As a result, a route that declares a cookie schema does not inherit the app-",
+        "cveScore": 8.3,
+        "cveSeverity": "HIGH"
+      },
+      {
+        "title": "CVE-2026-155210 - Devolutions Server Improper Access Control Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155210",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:33.000Z",
+        "contentSnippet": "Improper access control in the support diagnostic feature in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user with the support diagnostic permission to read the content and passwords of entries that their entry permissions ",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155209 - Devolutions Server Improper Authorization Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155209",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Missing authorization in the PAM computer test and dependency lookup features in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user to make the server authenticate to an arbitrary host with a domain PAM provider's service acc",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155208 - Devolutions Server Improper Access Control Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155208",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Improper access control in the entry retrieval feature in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user denied the Password history permission to read the previous passwords of an entry via the entry read or a copy of th",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155207 - Devolutions Server Improper Authorization Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155207",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Improper authorization in the folder duplication feature in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user without the Edit security permission to set the permissions of a copied folder and its entries via a crafted dupli",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-155197 - Devolutions Server Documentation Feature Missing Authorization",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-155197",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Missing authorization in the documentation feature in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user to read the documentation pages of a shared template they are not allowed to view via the template's identifier.",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-152566 - WordPress Search in Place plugin < 1.5.9 - Content Injection vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-152566",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Improper Neutralization of Script-Related HTML Tags in a Web Page (Basic XSS) vulnerability in codepeople Search in Place search-in-place allows Code Injection.This issue affects Search in Place: from n/a before 1.5.9.",
+        "cveScore": 5.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-152294 - Quarto CLI Shiny preview control service listens on all network interfaces",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-152294",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Binding to an unrestricted IP address in the Shiny preview control service in Posit Software, PBC Quarto CLI 1.8.24 through 1.11.9 allows remote unauthenticated attackers to read files in the previewed document's folder, stop the preview and make it re-render the document, via re",
+        "cveScore": 6.3,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-150587 - Devolutions Server Improper Access Control Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-150587",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:32.000Z",
+        "contentSnippet": "Improper access control in the connection variable expansion feature in Devolutions Server 2027.1.4.0 through 2027.1.6.0 and 2026.3.19.0 and earlier allows an authenticated user to retrieve the password of a contact they are not allowed to view via an entry linked to that contact",
+        "cveScore": 0,
+        "cveSeverity": "NA"
+      },
+      {
+        "title": "CVE-2026-147598 - TrendAI Vision One Service Gateway SSH Host Key Impersonation Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147598",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:31.000Z",
+        "contentSnippet": "TrendAI Vision One Service Gateway appliances running the same firmware version use identical SSH host keys by default. This could allow an attacker positioned between an administrator and an affected appliance to impersonate the appliance and intercept administrator credentials.",
+        "cveScore": 4.8,
+        "cveSeverity": "MEDIUM"
+      },
+      {
+        "title": "CVE-2026-147597 - TrendAI Vision One Service Gateway Hardcoded Credential Vulnerability",
+        "link": "https://cvefeed.io/vuln/detail/CVE-2026-147597",
+        "source": "cvefeed.io",
+        "isoDate": "2026-12-21T16:18:31.000Z",
+        "contentSnippet": "A vulnerability in TrendAI Vision One Service Gateway involving a shared, pre-installed support access key could allow an attacker who has obtained that key to gain privileged access to an affected appliance. The key is a component of a TrendAI support feature and is not publicly",
+        "cveScore": 7.5,
+        "cveSeverity": "HIGH"
+      },
       {
         "title": "CVE-2026-156343 - RT-Thread ivshmem.c ivshmem_pci_probe out-of-bounds write",
         "link": "https://cvefeed.io/vuln/detail/CVE-2026-156343",
@@ -677,231 +902,6 @@
         "contentSnippet": "A flaw has been found in Netis NC63 3.0.0.3327. The affected element is the function FUN_00402f84 of the file netis.cgi. This manipulation causes stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit has been published and may be used.",
         "cveScore": 10,
         "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-154918 - Eclipse iceoryx-gateway-dds Out-of-Bounds Read Vulnerability",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-154918",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:53:55.000Z",
-        "contentSnippet": "In the Eclipse iceoryx-gateway-dds repository (main), DDS->iceoryx data readers access the 4-element [EndianessString[]](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/dds/iox_chunk_datagram_header.hpp#L37)",
-        "cveScore": 8.8,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156221 - code-projects Shoes Store In PHP storeClass.php getInfoById sql injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156221",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:45:11.000Z",
-        "contentSnippet": "A vulnerability was found in code-projects Shoes Store In PHP 1.0. Affected is the function getInfoById of the file storeClass.php. The manipulation of the argument storeId results in sql injection. The attack may be performed from remote. The exploit has been made public and cou",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156220 - Linksys WRT320N httpd find_proto null pointer dereference",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156220",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:30:11.000Z",
-        "contentSnippet": "A vulnerability has been found in Linksys WRT320N 1.0.05.002. This impacts the function find_proto of the component httpd. The manipulation leads to null pointer dereference. The attack is possible to be carried out remotely. The exploit has been disclosed to the public and may b",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-89291 - Eclipse Iceoryx DDS Gateway Denial of Service Vulnerability",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-89291",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:16:40.000Z",
-        "contentSnippet": "In the Eclipse iceoryx dds gateway (iceoryx-gateway-dds: main, iceoryx: release_2.0), [DDS2IceoryxGateway::forward()](https://github.com/eclipse-iceoryx/iceoryx-gateway-dds/blob/27fea32e4f412678e217919d546371d4c9ccb2ad/include/iceoryx_dds/internal/gateway/dds_to_iox.inl#L61) cons",
-        "cveScore": 6,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156219 - Linksys WRT320N Single Port Forwarding Validator apply.cgi validate_forward_single buffer overflow",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156219",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:15:12.000Z",
-        "contentSnippet": "A flaw has been found in Linksys WRT320N 1.0.05.002. This affects the function validate_forward_single of the file apply.cgi of the component Single Port Forwarding Validator. Executing a manipulation of the argument enable can lead to buffer overflow. The attack can be executed ",
-        "cveScore": 9.4,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-156218 - Linksys WRT320N httpd get_merge_ipaddr stack-based overflow",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156218",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T17:00:13.000Z",
-        "contentSnippet": "A vulnerability was detected in Linksys WRT320N 1.0.05.002. The impacted element is the function get_merge_ipaddr of the component httpd. Performing a manipulation results in stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is now public and",
-        "cveScore": 9.9,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-156217 - D-Link DAP-2310 ATP CGI redirect_htm stack-based overflow",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156217",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:45:18.000Z",
-        "contentSnippet": "A security vulnerability has been detected in D-Link DAP-2310 1.00. The affected element is the function redirect_htm of the component ATP CGI Handler. Such manipulation of the argument SetPath leads to stack-based buffer overflow. The attack may be launched remotely. The exploit",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156216 - D-Link DAP-2310 Web Backend atp ExeShell os command injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156216",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:30:10.000Z",
-        "contentSnippet": "A weakness has been identified in D-Link DAP-2310 1.00_o772. Impacted is the function ExeShell of the file /sbin/atp of the component Web Backend. This manipulation of the argument exeshell causes os command injection. The attack may be initiated remotely. The exploit has been ma",
-        "cveScore": 9.9,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-156215 - D-Link DIR-1260 anweb action_traceroute os command injection",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156215",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:15:11.000Z",
-        "contentSnippet": "A security flaw has been discovered in D-Link DIR-1260 up to 4.5.2. This issue affects the function action_ping/action_traceroute of the component anweb. The manipulation of the argument I/s results in os command injection. The attack can be launched remotely. The exploit has bee",
-        "cveScore": 9.9,
-        "cveSeverity": "CRITICAL"
-      },
-      {
-        "title": "CVE-2026-156124 - Laminar before 0.3.5 Authorization Bypass via Cross-Project Trace Sharing",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156124",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:15:00.000Z",
-        "contentSnippet": "Laminar before 0.3.5 contains an authorization bypass vulnerability that allows authenticated users to share private traces from other projects by supplying arbitrary trace UUIDs to the trace visibility endpoint. Attackers who know a victim trace UUID can create a shared_traces m",
-        "cveScore": 6,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156142 - Laminar before 0.3.5 Incorrect Authorization via Shared Evaluation SQL Fragments",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156142",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:58.000Z",
-        "contentSnippet": "Laminar before 0.3.5 contains an incorrect authorization vulnerability that allows unauthenticated attackers to run client-supplied SQL fragments through the public shared evaluation endpoints. Attackers holding a share link can inject SQL via columns[].sql, filterSql, or sortSql",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156182 - GNOME libxml2 through 2.15.4 NULL Pointer Dereference in xmlRegExecPushStringInternal()",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156182",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:57.000Z",
-        "contentSnippet": "GNOME libxml2 through 2.15.4 contains a NULL pointer dereference vulnerability in xmlRegExecPushStringInternal() in xmlregexp.c that reads exec->inputStack before it is allocated. Attackers who supply a pattern like a negated Unicode property class with fixed count to xmlRegexpCo",
-        "cveScore": 6.8,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156183 - pypdf through 7.4.2 Memory Exhaustion via Retained Decoded Streams",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156183",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:56.000Z",
-        "contentSnippet": "pypdf through 7.4.2 contains an allocation without limits vulnerability that allows attackers to exhaust memory by caching decoded object streams, /ToUnicode CMaps and Type1 font programs in decoded_self. Attackers can supply a small crafted PDF with many highly compressed stream",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156184 - Unstract before 0.207.0 Cross-Tenant Access via Default INTERNAL_SERVICE_API_KEY",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156184",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:55.000Z",
-        "contentSnippet": "Unstract before 0.207.0 uses a default INTERNAL_SERVICE_API_KEY that allows unauthenticated attackers to bypass authentication on internal API paths. Attackers can send the default bearer token with any X-Organization-ID header to internal views like /internal/v1/api-deployments/",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156185 - VoidAuth before 1.19.4 Account Enumeration via send_password_reset Endpoint",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156185",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:54.000Z",
-        "contentSnippet": "VoidAuth before 1.19.4 contains an observable response discrepancy vulnerability in the POST /api/public/send_password_reset handler that allows unauthenticated attackers to enumerate accounts. Attackers can submit candidate usernames or emails and distinguish HTTP 404 from HTTP ",
-        "cveScore": 6.9,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156186 - Kirby before 4.9.6 and 5.6.0 Missing Authorization in Files, Pages and Users Fields",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156186",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:53.000Z",
-        "contentSnippet": "Kirby before 4.9.6 and 5.6.0 contains a missing authorization vulnerability in the files, pages and users Panel field value resolvers, which skip the isListable() access check. Authenticated Panel users with update permission can write arbitrary model IDs into these fields to rea",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156187 - Yaronf httpsign before 0.7.1 Content-Digest Validation Bypass via key and tr Parameters",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156187",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:52.000Z",
-        "contentSnippet": "Yaronf httpsign before 0.7.1 contains an integrity check validation bypass in WrapHandler and Client that skips Content-Digest body verification when components carry key or tr parameters. Attackers positioned between signer and verifier can replace the message body while forward",
-        "cveScore": 8.2,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156188 - Dispatcharr 0.29.0 before 0.34.0 SSRF via DNS Rebinding in Image Proxy",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156188",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:51.000Z",
-        "contentSnippet": "Dispatcharr 0.29.0 before 0.34.0 contains a server-side request forgery vulnerability in _fetch_remote_image because validate_outbound_http_url resolves hostnames separately from requests.get. Attackers controlling DNS for artwork URLs supplied via M3U or Xtream Codes providers c",
-        "cveScore": 6.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156189 - ComfyUI-Manager 2.48.1 before 3.43.2 and 4.0 before 4.4.2 Missing Authentication via Credential Routes",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156189",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:50.000Z",
-        "contentSnippet": "ComfyUI-Manager 2.48.1 before 3.43.2 and 4.0 before 4.4.2 contains a missing authentication vulnerability in share_3rdparty.py routes that return saved sharing credentials. Unauthenticated attackers reaching an exposed ComfyUI server can request get_matrix_auth, youml/settings, g",
-        "cveScore": 8.7,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156291 - Webclaw 0.4.0 before 0.7.4 Permissive CORS Policy in webclaw-server Open Mode",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156291",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:49.000Z",
-        "contentSnippet": "Webclaw 0.4.0 before 0.7.4 contains a permissive cross-origin policy vulnerability in webclaw-server that allows any origin to access its local API in open mode without validating Origin or Host headers. Attackers can lure operators to malicious pages that call local /v1/* routes",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH"
-      },
-      {
-        "title": "CVE-2026-156292 - Pinry before 2.1.14 Authorization Bypass via image_by_id in Pin Creation",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156292",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:47.000Z",
-        "contentSnippet": "Pinry before 2.1.14 contains an authorization bypass vulnerability that allows authenticated attackers to reference other users' images by supplying their IDs in the image_by_id field of the pin creation API. Attackers can create and then delete such pins to cascade-delete victim",
-        "cveScore": 5.4,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156293 - LLDAP before 0.6.4 Improper Authentication via Retained Authorization After Failed Bind",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156293",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:46.000Z",
-        "contentSnippet": "LLDAP before 0.6.4 contains an improper authentication vulnerability in LdapHandler::do_bind that retains prior authorization when a later bind on the same connection fails. Attackers whose failed login is processed by applications reusing a privileged LDAP connection can have su",
-        "cveScore": 6.3,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156294 - WebThings Gateway before 2.1.0 Incorrect Authorization via Per-Thing OAuth Scope",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156294",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:45.000Z",
-        "contentSnippet": "WebThings Gateway before 2.1.0 contains an incorrect authorization vulnerability in scopeAllowsRequest in src/jwt-middleware.ts that accepts /things collection writes from any token scoped under /things. Attackers holding a readwrite OAuth token scoped to a single thing can send ",
-        "cveScore": 5.4,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156295 - ProxMenux Monitor 1.2.1.1 before 1.2.9 Missing Authorization via snippets-storage",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156295",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:44.000Z",
-        "contentSnippet": "ProxMenux Monitor 1.2.1.1 before 1.2.9 contains a missing authorization vulnerability in the GET /api/proxmenux/snippets-storage route that lacks the require_auth decorator. Unauthenticated attackers reaching port 8008, or luring a user's browser to the URL, can trigger a root pv",
-        "cveScore": 6.9,
-        "cveSeverity": "MEDIUM"
-      },
-      {
-        "title": "CVE-2026-156296 - Tunarr before 2026.11.2 Server-Side Request Forgery via Channel Watermark URL",
-        "link": "https://cvefeed.io/vuln/detail/CVE-2026-156296",
-        "source": "cvefeed.io",
-        "isoDate": "2026-12-20T16:14:43.000Z",
-        "contentSnippet": "Tunarr before 2026.11.2 contains a server-side request forgery vulnerability that allows unauthenticated attackers to make the server fetch internal URLs by supplying a crafted channel watermark URL. Attackers can create or update a channel with a watermark URL targeting loopback",
-        "cveScore": 6.9,
-        "cveSeverity": "MEDIUM"
       }
     ],
     "ai": [
@@ -1608,11 +1608,39 @@
     ],
     "virtualization": [
       {
+        "title": "LibreVDDK: The Free Open-Source Drop-in for VMware VixDiskLib That Powers Reliable VMware Backups and V2V Tools",
+        "link": "https://www.vladan.fr/librevddk-the-free-open-source-drop-in-for-vmware-vixdisklib-that-powers-reliable-vmware-backups-and-v2v-tools/",
+        "source": "Vladan.fr",
+        "isoDate": "2026-12-21T15:39:16.000Z",
+        "contentSnippet": "If you’ve been following my coverage of AltaStor Backup & Replication, you’ll know the product stands out as a genuine zero-cost, open-source option for protecting VMware (and now Hyper-V) environments. I wrote about the VMware-focused capabilities here: AltaStor: Free, Open-Sour"
+      },
+      {
+        "title": "Is This the Ultimate VMFS Alternative for Proxmox?",
+        "link": "https://www.virtualizationhowto.com/2026/12/is-this-the-ultimate-vmfs-alternative-for-proxmox/",
+        "source": "Virtualization HowTo",
+        "isoDate": "2026-12-21T12:45:00.000Z",
+        "contentSnippet": "Back in October, I wrote about two open-source projects that are bringing VMware VMFS-like storage to Proxmox. One of the projects that really caught my attention when looking for a… The post Is This the Ultimate VMFS Alternative for Proxmox? appeared first on Virtualization Howt"
+      },
+      {
+        "title": "#133 – VCF 9.1 now supports Compression, Encryption, and RAID-5 for SAP HANA!",
+        "link": "https://www.yellow-bricks.com/2026/12/21/133-vcf-9-1-now-supports-compression-encryption-and-raid-5-for-sap-hana/",
+        "source": "Yellow Bricks",
+        "isoDate": "2026-12-21T09:15:41.000Z",
+        "contentSnippet": "Not long ago Erik Rieger asked me to review his blogpost on SAP HANA support for VCF 9.1. The result surpised really surprised me. Where in the past there were some challenges with double encryption, RAID-5, and compression, vSAN ESA now easily reaches all the required KPIs. Erik"
+      },
+      {
         "title": "Can You Build a High-Speed Proxmox Cluster Without a Network Switch?",
         "link": "https://www.virtualizationhowto.com/2026/12/can-you-build-a-high-speed-proxmox-cluster-without-a-network-switch/",
         "source": "Virtualization HowTo",
         "isoDate": "2026-12-20T12:45:00.000Z",
         "contentSnippet": "I had an interesting comment recently from a reader on my recent video about the Minisforum MS-01s and using the USB-4 interfaces for the Ceph cluster network instead of using… The post Can You Build a High-Speed Proxmox Cluster Without a Network Switch? appeared first on Virtual"
+      },
+      {
+        "title": "VMware Workstation Pro 26H2 Released – Windows 11 26H2 Support, Security Fixes & Stability Improvements",
+        "link": "https://www.vladan.fr/vmware-workstation-pro-26h2-released-windows-11-26h2-support-security-fixes-stability-improvements/",
+        "source": "Vladan.fr",
+        "isoDate": "2026-12-19T13:15:10.000Z",
+        "contentSnippet": "I’ve been using VMware Workstation for years as my primary desktop hypervisor. On my current setup it remains the tool I reach for first when I need multiple platforms side-by-side without dedicating physical hardware — nested labs, testing new OS builds, development environments"
       },
       {
         "title": "5 Predictions for Home Lab Tech in 2027",
@@ -2278,37 +2306,86 @@
         "source": "Yellow Bricks",
         "isoDate": "2026-10-15T04:24:08.000Z",
         "contentSnippet": "I was invited to present a session at ITQon last month, and I decided to bring my portable podcast recording gear to record a few clips with various people from ITQ. As most of the attendees work with VMware solutions and services on a daily basis, I wanted to talk about things t"
-      },
-      {
-        "title": "Using the VCF CLI with CCI context to create Native Object Storage",
-        "link": "https://cormachogan.com/2026/10/14/using-the-vcf-cli-with-cci-context-to-create-native-object-storage/",
-        "source": "Cormac Hogan",
-        "isoDate": "2026-10-14T13:00:50.000Z",
-        "contentSnippet": "In a recent post, I demonstrated how you could use the VCF CLI with CCI context to manage VCFA provisioned databases integrated with VMware Data Services Manager. I thought it might be interesting to demonstrate a similar set of steps, but with the objective of creating a Native "
-      },
-      {
-        "title": "UniFi Network 11 Is Here: I Migrated My Home Lab to the New UniFi OS Server",
-        "link": "https://www.virtualizationhowto.com/2026/10/unifi-network-11-is-here-i-migrated-my-home-lab-to-the-new-unifi-os-server/",
-        "source": "Virtualization HowTo",
-        "isoDate": "2026-10-14T12:24:53.000Z",
-        "contentSnippet": "Are you one that self-hosts your Unifi network controller? I know I have done this for years now and started out in a virtual machine with it. Then I quickly… The post UniFi Network 11 Is Here: I Migrated My Home Lab to the New UniFi OS Server appeared first on Virtualization How"
-      },
-      {
-        "title": "I’m Using My Hermes AI Agent to Build My Home Lab Inventory in NetBox",
-        "link": "https://www.virtualizationhowto.com/2026/10/im-using-my-hermes-ai-agent-to-build-my-home-lab-inventory-in-netbox/",
-        "source": "Virtualization HowTo",
-        "isoDate": "2026-10-13T12:39:09.000Z",
-        "contentSnippet": "If you have been following my home lab adventures lately, you will know that I have been playing around with a lot of different technologies and solutions. But as of… The post I’m Using My Hermes AI Agent to Build My Home Lab Inventory in NetBox appeared first on Virtualization H"
-      },
-      {
-        "title": "Tiny11 Builder WinUI 0.1.1 is out – and it finally has a proper modern UI",
-        "link": "https://www.vladan.fr/tiny11-builder-winui-0-1-1-is-out-and-it-finally-has-a-proper-modern-ui/",
-        "source": "Vladan.fr",
-        "isoDate": "2026-10-13T12:01:26.000Z",
-        "contentSnippet": "Hey folks, Vladan here from ESX Virtualization. If you’ve been reading the blog for a while you already know I’m always on the lookout for ways to keep Windows VMs small, in the lab. Back in November 2023 I wrote about the original Tiny11 project and how useful a stripped-down Wi"
       }
     ],
     "hardware": [
+      {
+        "title": "Acemagic’s new Retro 5 mini PC is already $200 off at Amazon — 17% off on solid performance in a nostalgic shell",
+        "link": "https://www.tomshardware.com/desktops/mini-pcs/acemagics-new-retro-5-mini-pc-is-already-usd200-off-at-amazon-solid-performance-in-a-nostalgic-shell",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T17:30:00.000Z",
+        "contentSnippet": "Acemagic's Retro X5 mini PC is a nostalgic nod to the NES, but with some very capable hardware inside."
+      },
+      {
+        "title": "OpenAI's 'dynamic weird machine programming' shows how GPT-6 Cyber can rework and adjust memory corruption exploit code on the fly — shaves time-to-RCE down even further",
+        "link": "https://www.tomshardware.com/tech-industry/cyber-security/openais-dynamic-weird-machine-programming-shows-how-gpt-6-cyber-can-rework-and-adjust-memory-corruption-exploit-code-on-the-fly-shaves-time-to-rce-down-even-further",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T17:02:09.000Z",
+        "contentSnippet": "OpenAI has detailed how AI agents can run complex chains of exploit tests in a single agentic run on its GPT-6 Cyber AI model."
+      },
+      {
+        "title": "Our First Look at AMD EYPC 9006 Venice in SP8 with the ASUS RS720A-E14B-R32U",
+        "link": "https://www.servethehome.com/our-first-look-at-amd-eypc-9006-venice-in-sp8-with-the-asus-rs720a-e14b-r32u/",
+        "source": "ServeTheHome",
+        "isoDate": "2026-12-21T16:39:37.000Z",
+        "contentSnippet": "In one of the most eye-opening pieces we have been working on, we got to take the ASUS RS720A-E14B-R32U for a spin. ASUS’ strategy with the AMD EPYC 9006 “Venice” series has been to focus on the SP8 socket first because for many organizations, the power requirements of the larger"
+      },
+      {
+        "title": "Renegade modder unlocks an NVIDIA A30X to double the GPU core count using a $5 Raspberry Pi — hacked GA100 jumps from 56 to 112 SMs, out-speccing a stock A100",
+        "link": "https://www.tomshardware.com/pc-components/gpus/renegade-modder-unlocks-an-nvidia-a30x-to-double-the-gpu-core-count-using-a-usd5-raspberry-pi-hacked-ga100-jumps-from-56-to-112-sms-out-speccing-a-stock-a100",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T16:30:00.000Z",
+        "contentSnippet": "Modder Greg Sky bypassed factory fusing to enable 50 extra SMs on the Ampere-based card, though its 230W power limit still keeps full performance in check."
+      },
+      {
+        "title": "China warns of retaliation if Trump signs new export controls into law — legislation bundles an 18-month Blackwell-class ban, smuggling detection, and allied chipmaking fab tool restrictions",
+        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/china-warns-of-retaliation-if-trump-signs-new-export-controls-into-law-legislation-bundles-an-18-month-blackwell-class-ban-smuggling-detection-and-allied-chipmaking-fab-tool-restrictions",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T16:00:16.000Z",
+        "contentSnippet": "China's government condemns U.S. National Defense Authorization Act (NDAA) for fiscal 2027 that impose license requirements for remote access to AI accelerators, introduce measures that prevent smuggling of advanced AI hardware to China, and prohibit selling of sophisticated lith"
+      },
+      {
+        "title": "Indie dev quits game development after $11 ChatGPT clone copies half-decade labor of love in 20 minutes",
+        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/indie-dev-quits-game-development-after-usd11-chatgpt-clone-copies-half-decade-labor-of-love-in-20-minutes-rozz-games-also-complains-of-abuse-and-threats-from-the-vibe-coding-community",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T15:17:49.000Z",
+        "contentSnippet": "Indie Developer decides to throw in the towel after a vibe coding enthusiast ripped off and shared a clone of the game they had spent five years developing and refining."
+      },
+      {
+        "title": "Open-source AI engine squeezes DeepSeek’s massive 552-billion-parameter AI onto a 12GB RTX 3060 by streaming 80% of it from an SSD",
+        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/open-source-ai-engine-squeezes-deepseeks-massive-552-billion-parameter-ai-onto-a-12gb-rtx-3060-by-streaming-80-percent-of-it-from-an-ssd-claims-6-tokens-per-second-with-just-32gb-of-ram",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T15:10:00.000Z",
+        "contentSnippet": "Magnitude runs a 249GB DeepSeek V4.1 Flash on an RTX 3060 with 12GB of VRAM and 32GB of RAM by reading most of it from an SSD."
+      },
+      {
+        "title": "AMD’s latest Radeon driver reportedly breaks video playback on RX 7000 and some RX 6000 GPUs",
+        "link": "https://www.tomshardware.com/pc-components/gpu-drivers/amds-latest-radeon-driver-reportedly-breaks-video-playback-on-rx-7000-and-some-rx-6000-gpus-a-forum-user-found-the-looping-bug-in-a-test-build-days-before-launch",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T14:40:00.000Z",
+        "contentSnippet": "AMD’s Adrenalin 26.12.1 driver reportedly makes hardware-accelerated video stutter and loop on Radeon RX 7000 and some RX 6000 cards."
+      },
+      {
+        "title": "Micron says it holds zero strategic agreements with Chinese firms",
+        "link": "https://www.tomshardware.com/tech-industry/semiconductors/micron-says-it-holds-zero-strategic-agreements-with-chinese-firms-company-says-china-expected-to-account-for-less-than-10-percent-of-2027-revenue",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T14:30:00.000Z",
+        "contentSnippet": "Company chairperson and CEO Sanjay Mehrotra says that Micron only expects a single-digit percentage of its revenue to come from China."
+      },
+      {
+        "title": "Beyond GPUs in the Zettascale Era — AI-assisted software, CPUs, and specialized accelerators challenge Nvidia's dominance",
+        "link": "https://www.tomshardware.com/pc-components/gpus/beyond-gpus-in-the-zettascale-era-ai-assisted-software-cpus-and-specialized-accelerators-challenge-nvidias-dominance",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T14:05:00.000Z",
+        "contentSnippet": "As CPUs get AI-specific accelerators, custom accelerators are gaining market share, and AI-assisted programming eases migration to different architectures, can positions of traditional AI and HPC GPUs weaken?"
+      },
+      {
+        "title": "Kioxia to buy Toshiba's Philippine enterprise SSD assembly business for an estimated $186 million+",
+        "link": "https://www.tomshardware.com/pc-components/ssds/kioxia-to-buy-the-toshiba-business-that-assembles-its-data-center-ssds-as-ai-demand-grows-toshiba-keeps-hard-drives-and-aims-to-nearly-double-production-capacity",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-21T14:00:00.000Z",
+        "contentSnippet": "Kioxia will acquire the Toshiba business in the Philippines that assembles its data center and enterprise SSDs."
+      },
       {
         "title": "TP-Link Systems Inc. is Now Arqorem",
         "link": "https://www.servethehome.com/tp-link-systems-inc-is-now-arqorem/",
@@ -2931,83 +3008,6 @@
         "source": "Tom's Hardware",
         "isoDate": "2026-12-16T15:50:06.000Z",
         "contentSnippet": "Micron sells billions worth of LPDDR5X memory made on outdated process technology for Apple's modems, other devices."
-      },
-      {
-        "title": "Mexico exports feed US AI data center boom",
-        "link": "https://www.tomshardware.com/tech-industry/manufacturing/mexico-exports-feed-us-ai-data-center-boom-27-percent-of-the-companys-exports-are-now-electronics-including-servers-country-just-behind-taiwan-for-us-server-exports",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T15:38:57.000Z",
-        "contentSnippet": "27.5% of Mexican exports to the U.S. are now made up 'automatic data processing machines' — essentially servers and other electronics that could be used in AI data centers."
-      },
-      {
-        "title": "Nvidia Shield 2 running Android 16 with 4GB of RAM leaked in open-source YouTube code",
-        "link": "https://www.tomshardware.com/tech-industry/nvidia-shield-2-running-android-16-with-4gb-of-ram-leaked-in-open-source-youtube-code-github-commit-suggests-developers-are-already-testing-the-product",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T15:26:57.000Z",
-        "contentSnippet": "A GitHub pull request in the official YouTube Cobalt project mentions an Nvidia Shield 2 explicitly, including a new darcy_nova codename."
-      },
-      {
-        "title": "Developers build an open-source OS that runs AI agents inside an Nvidia GPU",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/developers-build-an-open-source-os-that-runs-ai-agents-inside-an-nvidia-gpu-gcpu-ditches-cpu-round-trips-to-run-bash-git-and-python-in-vram-claims-sandboxes-130x-faster-than-on-a-cpu",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T15:00:00.000Z",
-        "contentSnippet": "Generated Computers’ open-source GCPU runs AI agents, their tools, and their files inside an Nvidia GPU instead of on the CPU."
-      },
-      {
-        "title": "OpenAI’s GPT-6.3 Astra model can guess a smartphone password by watching secret video input",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/openais-gpt-6-3-astra-model-can-guess-a-smartphone-password-by-watching-secret-video-input-successful-guess-achieved-in-four-out-of-five-tests-filmed-from-a-macbook-webcam",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T14:15:56.000Z",
-        "contentSnippet": "The GPT-6.3 Astra model is guessing passwords and reassembling sensitive shredded documents just one week after its launch. Viral videos from researchers and hobbyists have raised concerns about 6.3 Astra's improved vision and audio capabilities, which appear to have unlocked use"
-      },
-      {
-        "title": "SK Hynix eyes up to $3.1 billion for its first Japanese chip packaging plant and R&D hub",
-        "link": "https://www.tomshardware.com/tech-industry/semiconductors/sk-hynix-eyes-up-to-usd3-1-billion-for-its-first-japanese-chip-packaging-plant-and-r-and-d-hub-memory-giant-passed-on-a-full-wafer-fab-over-tech-transfer-concerns",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T13:10:00.000Z",
-        "contentSnippet": "SK hynix reportedly intends to build a back-end plant in Japan, perhaps to develop next-generation advanced memory packaging technologies."
-      },
-      {
-        "title": "Stormcraft PC releases its latest Aether range of gaming PCs with a floating glass panoramic case",
-        "link": "https://www.tomshardware.com/desktops/gaming-pcs/stormcraft-pc-releases-its-latest-aether-range-of-gaming-pcs-with-a-floating-glass-panoramic-case-intel-and-amd-variants-available-with-nvidia-or-radeon-gpus",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-16T13:09:07.000Z",
-        "contentSnippet": "Stormcraft PC's latest range of Aether PCs features a panoramic floating glass case."
-      },
-      {
-        "title": "Phison Pascari X201P 15.36TB U.2 NVMe SSD Review",
-        "link": "https://www.servethehome.com/phison-pascari-x201p-15-36tb-u-2-nvme-ssd-review/",
-        "source": "ServeTheHome",
-        "isoDate": "2026-12-15T23:00:35.000Z",
-        "contentSnippet": "Today, we are taking a look at Phison's latest-generation data center drive, the Pascari X201P. Based around Phison's X2 controller and SK hynix's V9 NAND, the drive delivers tremendous mixed-workload performance. The post Phison Pascari X201P 15.36TB U.2 NVMe SSD Review appeared"
-      },
-      {
-        "title": "The state of CXL in 2026: What’s in production, and what isn’t",
-        "link": "https://www.tomshardware.com/pc-components/dram/the-cxl-state-of-play-in-2026-ddr4-returns-to-servers-no-certified-switches-yet-and-memory-pooling-limited-to-one-confirmed-deployment",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-15T22:11:52.000Z",
-        "contentSnippet": "CXL memory expansion is in production at Meta and in preview at Microsoft, while Alibaba Cloud’s pooled memory is in limited release."
-      },
-      {
-        "title": "Superheat touts prototype AI server that creates home hot water by generating inference tokens with two RTX 4090s",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/superheat-touts-prototype-ai-server-that-creates-home-hot-water-by-generating-inference-tokens-with-two-rtx-4090s-subscribers-pay-usd799-monthly-fee-offset-by-selling-tokens-through-companys-software-platform",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-15T20:03:56.000Z",
-        "contentSnippet": "Superheat's I2C appliance uses waste heat generated from AI inference on two RTX 4090s to help create hot water for your home."
-      },
-      {
-        "title": "AI agents at Anthropic now outnumber employees 8 to 1",
-        "link": "https://www.tomshardware.com/tech-industry/artificial-intelligence/ai-agents-at-anthropic-now-outnumber-employees-8-to-1-companys-43-000-agent-workforce-finishes-multi-year-projects-in-months-and-generates-99-percent-of-internal-messages",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-15T17:05:00.000Z",
-        "contentSnippet": "Improvements in AI performance and a new understanding of how AI agents work in groups have greatly improved the speed and accuracy of Anthropic's internal agent workforce, which now dominates the company's 5,300-person team by a factor of 8 to 1. It puts the progress of 2026 int"
-      },
-      {
-        "title": "Baseus Spacemate RD1 Plus 14-port USB-C dock review: Sleek design with dual HDMI ports, GbE, and a 1.5-inch status screen",
-        "link": "https://www.tomshardware.com/peripherals/docking-stations-hubs/baseus-spacemate-rd1-plus-14-port-usb-c-dock-review",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-15T16:00:00.000Z",
-        "contentSnippet": "The Spacemate RD1 Plus impresses with a solid design and a wealth of ports, including two HDMI ports."
       }
     ]
   }
