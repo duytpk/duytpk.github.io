@@ -104,7 +104,6 @@ function renderTime(iso) {
 function storyParts(item) {
   var cve   = currentTab === 'cve' ? splitCVETitle(item.title) : null;
   var title = cve ? cve.title : item.title;
-  var cta   = 'Read on ' + (item.source || 'the source site');
   var link  = 'href="' + esc(item.link) + '" target="_blank" rel="noreferrer"';
   return {
     label: '<div class="label meta">' + (cve
@@ -115,7 +114,7 @@ function storyParts(item) {
     title: '<h2><a ' + link + '>' + esc(title) + '</a></h2>',
     text:  '<p class="snippet">' + esc(snippet(item.contentSnippet)) + '</p>' +
       /* aria-label adds the headline, so 100 links do not all read the same */
-      '<a class="read-on" ' + link + ' aria-label="' + esc(cta + ': ' + title) + '">' + esc(cta) + '</a>',
+      '<a class="read-on" ' + link + ' aria-label="' + esc('Read more: ' + title) + '">Read more…</a>',
     time:  renderTime(item.isoDate),
   };
 }
@@ -136,8 +135,8 @@ function renderRow(item) {
   var p = storyParts(item);
   /* Only the small copies made at deploy time: originals run to several MB */
   var thumb = item.thumb ? '<img src="' + esc(item.thumb) + '" alt="" loading="lazy" />' : '';
-  return '<article class="story row">' + p.label +
-    '<div class="body"><div class="text">' + p.title + p.text + '</div>' + thumb + '</div>' + p.time + '</article>';
+  return '<article class="story row' + (currentTab === 'cve' ? ' row-cve' : '') + '">' + p.label + thumb +
+    '<div class="body">' + p.title + p.text + '</div>' + p.time + '</article>';
 }
 
 function visibleItems() {

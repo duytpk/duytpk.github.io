@@ -171,29 +171,32 @@ select.field { cursor: pointer; }
 .feed { border-top: 1px solid var(--ink); }
 .row {
   display: grid; gap: 6px 16px; padding: 20px 0;
-  grid-template: "label time" auto "body body" auto / 1fr auto;
+  grid-template: "time label" auto "body body" auto / auto minmax(0, 1fr);
   border-bottom: 1px solid var(--line);
 }
 .row .label { grid-area: label; }
-.row .body  { grid-area: body; display: flex; align-items: flex-start; gap: 16px; }
-.row .text  { flex: 1; min-width: 0; }
-.row img    { flex: none; width: 96px; aspect-ratio: 3 / 2; margin-top: 5px; object-fit: cover; background: var(--line); }
+.row .body  { grid-area: body; min-width: 0; }
+.row img    { grid-area: img; width: 100%; aspect-ratio: 3 / 2; margin-top: 5px; object-fit: cover; background: var(--line); }
+/* The picture leads the row; on phones the text takes its space when there is none */
+.row:has(> img) { grid-template: "time label" auto "img body" auto / 96px minmax(0, 1fr); }
+.row-cve { grid-template: "label time" auto "body body" auto / 1fr auto; }
 .row h2 { margin-top: 0; }
 .row .snippet {
   display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
 }
 .row time   { grid-area: time; }
 .label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.row:not(.row-cve) .label { justify-content: flex-end; text-align: right; }
 
 @media (min-width: 768px) {
-  .row { grid-template: "label body time" auto / 170px minmax(0, 1fr) 80px; gap: 32px; }
-  .row .label { flex-direction: column; }
+  /* The picture column stays even when empty, so all headlines line up. Time on top, source at the bottom. */
+  .row, .row:has(> img) { grid-template: "img body time" auto "img body label" 1fr / 170px minmax(0, 1fr) 140px; gap: 0 32px; }
   .row time { text-align: right; }
-  .row img { width: 120px; }
+  .row:not(.row-cve) .label { align-self: end; }
+  .row-cve { grid-template: "label body time" auto / 170px minmax(0, 1fr) 80px; }
+  .row-cve .label { flex-direction: column; }
 }
 @media (min-width: 900px) {
-  .row .body { gap: 28px; }
-  .row img { width: 160px; }
   .front.has-side { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .front.has-side .lead { padding-right: 32px; }
   .front-side { padding-left: 32px; margin-block: 24px; border-left: 1px solid var(--line); }

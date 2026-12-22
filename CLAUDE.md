@@ -45,11 +45,13 @@ Light theme only. Colours are CSS variables in `assets/theme.css :root`.
   `-webkit-text-stroke`, never bold. EB Garamond for everything else; it runs small, keep text at
   16px or larger. IBM Plex Mono only for CVE IDs (`.cve-id`). Sentence case, no all-caps labels.
 - **News layout**: `.front` (lead + secondary stories), then `.feed` with one `.row` per story.
-  Headlines are always links; lead and feed stories also get a "Read on <source>" link (`.read-on`).
+  Headlines are always links; lead and feed stories also get a "Read more…" link (`.read-on`).
   Secondary stories stay headline-only so that column roughly matches the lead's height
   (`SIDE_COUNT`, or `SIDE_COUNT_IMAGE` when the lead has a picture).
 - **Pictures**: the lead and the feed rows show one; the secondary stories and the CVE tab do not. Rows only
-  use `thumb`, the small copy made at deploy time, never the original (some are over 4 MB).
+  use `thumb`, the small copy made at deploy time, never the original (some are over 4 MB). In a row the picture
+  sits on the left, the time top right and the source bottom right. Rows without a picture keep the empty column,
+  so headlines line up; on phones the text takes that space.
 - **Tabs** are underlined, styled from `aria-selected` — JS only sets the attribute, never classes.
 
 ---
