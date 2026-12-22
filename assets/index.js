@@ -1,513 +1,213 @@
-/* ── CVE / News Dashboard ─────────────────────────────────────────────────── */
+/* ── News page ──────────────────────────────────────────────────────────────── */
 
 (function () {
 
-var TABS = [
-  {
-    key: 'cve', label: 'CVE', icon: 'security',
-    activeClass:  'text-secondary border-secondary hover-glitch',
-    badge: 'Live threat', status: 'Active threat',
-    textClass:   'text-primary',
-    accentClass: 'neon-text-cyan',
-  },
-  {
-    key: 'ai', label: 'AI', icon: 'smart_toy',
-    activeClass:  'text-secondary border-secondary hover-glitch',
-    badge: 'AI update', status: 'Stable',
-    textClass:   'text-primary',
-    accentClass: 'neon-text-cyan',
-  },
-  {
-    key: 'virtualization', label: 'VIRT', icon: 'dns',
-    activeClass:  'text-secondary border-secondary hover-glitch',
-    badge: 'Virt update', status: 'Stable',
-    textClass:   'text-primary',
-    accentClass: 'neon-text-cyan',
-  },
-  {
-    key: 'hardware', label: 'HW', icon: 'memory',
-    activeClass:  'text-secondary border-secondary hover-glitch',
-    badge: 'Hardware update', status: 'Stable',
-    textClass:   'text-primary',
-    accentClass: 'neon-text-cyan',
-  },
-];
+var MS_HOUR     = 3600000;
+var REFRESH_MS  = 5 * 60 * 1000;
+var SNIPPET_MAX = 280;   // same as SNIPPET_MAX_CHARS in scripts/fetch-news.js
+var SIDE_COUNT  = 3;     // headline-only stories beside the lead
 
-var INACTIVE_TAB = 'text-primary border-transparent hover:border-primary/40 hover-glitch';
-
-/* Time constants */
-var MS_HOUR       = 3600000;
-var MS_DAY        = 86400000;
-var MS_WEEK       = 604800000;
-var REFRESH_MS    = 5 * 60 * 1000;
-var CARD_DELAY_MS = 60;
-
-/* Shared select class for sort/filter dropdowns */
-var SELECT_CLS = 'appearance-none font-label-caps text-[10px] text-primary bg-surface-container border border-outline-variant pl-2 pr-8 py-1 min-w-[140px] tracking-widest hover:border-primary/60 focus:outline-none focus:border-secondary focus:text-secondary transition-all duration-150 cursor-pointer';
-
-/* Seed data — rendered if /news.json fetch fails (e.g. file:// protocol). */
-var SEED = {
-  updatedAt: '2026-05-20T14:41:22.179Z',
-  generator: 'seed',
-  feeds: {
-    cve: [
-      {
-        title: 'CVE-2025-29927 - Next.js Middleware Authorization Bypass via x-middleware-subrequest Header',
-        link: 'https://cvefeed.io/vuln/detail/CVE-2025-29927',
-        source: 'cvefeed.io',
-        isoDate: '2025-03-22T10:00:00.000Z',
-        contentSnippet: 'A critical vulnerability in Next.js allows attackers to bypass middleware-based authorization checks by manipulating the x-middleware-subrequest header, potentially granting unauthorized access to protected routes.',
-        cveScore: 9.1,
-        cveSeverity: 'CRITICAL',
-      },
-      {
-        title: 'CVE-2024-3400 - PAN-OS GlobalProtect Gateway Command Injection',
-        link: 'https://cvefeed.io/vuln/detail/CVE-2024-3400',
-        source: 'cvefeed.io',
-        isoDate: '2024-04-12T00:00:00.000Z',
-        contentSnippet: 'A command injection vulnerability in the GlobalProtect feature of Palo Alto Networks PAN-OS allows an unauthenticated attacker to execute arbitrary code with root privileges on the firewall.',
-        cveScore: 10.0,
-        cveSeverity: 'CRITICAL',
-      },
-      {
-        title: 'CVE-2024-6387 - OpenSSH regreSSHion Remote Code Execution via Signal Handler Race Condition',
-        link: 'https://cvefeed.io/vuln/detail/CVE-2024-6387',
-        source: 'cvefeed.io',
-        isoDate: '2024-07-01T00:00:00.000Z',
-        contentSnippet: 'A race condition in the OpenSSH server (sshd) on glibc-based Linux systems allows an unauthenticated attacker to achieve remote code execution as root. Affects default configurations of sshd.',
-        cveScore: 8.1,
-        cveSeverity: 'HIGH',
-      },
-    ],
-    ai: [
-      {
-        title: 'Gemini 2.5 Pro Preview: Our most intelligent model',
-        link: 'https://blog.google/technology/ai/gemini-2-5-pro-preview/',
-        source: 'Google AI Blog',
-        isoDate: '2026-05-14T00:00:00.000Z',
-        contentSnippet: 'Gemini 2.5 Pro Preview delivers state-of-the-art performance on coding, math, and science benchmarks, with a 1M token context window.',
-      },
-      {
-        title: 'Amazon Bedrock now supports cross-region inference',
-        link: 'https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-cross-region-inference/',
-        source: 'AWS Machine Learning Blog',
-        isoDate: '2026-05-13T00:00:00.000Z',
-        contentSnippet: 'Cross-region inference lets you route model requests to the AWS region with available capacity, improving resilience and throughput.',
-      },
-      {
-        title: 'Llama 3 is now available in Amazon SageMaker JumpStart',
-        link: 'https://aws.amazon.com/blogs/machine-learning/llama-3-sagemaker-jumpstart/',
-        source: 'AWS Machine Learning Blog',
-        isoDate: '2026-05-12T00:00:00.000Z',
-        contentSnippet: "Meta's Llama 3 models are now available for one-click deployment via SageMaker JumpStart, enabling fine-tuning and inference at scale.",
-      },
-    ],
-    hardware: [
-      {
-        title: 'Intel Xeon 6 P-core vs E-core: Which Should You Choose?',
-        link: 'https://www.servethehome.com/',
-        source: 'ServeTheHome',
-        isoDate: '2026-05-20T00:00:00.000Z',
-        contentSnippet: 'A deep dive into Intel Xeon 6 P-core and E-core SKUs, comparing performance, power efficiency, and workload suitability for homelab and enterprise deployments.',
-      },
-      {
-        title: 'AMD EPYC 9654 Review: 96 Cores of Server Dominance',
-        link: 'https://www.servethehome.com/',
-        source: 'ServeTheHome',
-        isoDate: '2026-05-18T00:00:00.000Z',
-        contentSnippet: 'The AMD EPYC 9654 brings 96 Zen 4 cores to the server platform. We benchmark it across compute, memory bandwidth, and virtualization workloads.',
-      },
-      {
-        title: 'NVIDIA ConnectX-7 25GbE NIC Review',
-        link: 'https://www.servethehome.com/',
-        source: 'ServeTheHome',
-        isoDate: '2026-05-15T00:00:00.000Z',
-        contentSnippet: 'NVIDIA ConnectX-7 offers 25GbE with RDMA and SR-IOV support. We test latency, throughput, and CPU offload across Linux and Windows environments.',
-      },
-    ],
-    virtualization: [
-      {
-        title: 'VMware vSphere 8 Update 3: What\'s New and Improved',
-        link: 'https://www.virtualizationhowto.com/',
-        source: 'Virtualization HowTo',
-        isoDate: '2026-05-20T00:00:00.000Z',
-        contentSnippet: 'VMware vSphere 8 Update 3 introduces new lifecycle management features, improved DRS algorithms, and enhanced security hardening options for enterprise environments.',
-      },
-      {
-        title: 'Proxmox VE 8.2 Released: New Features Overview',
-        link: 'https://www.virtualizationhowto.com/',
-        source: 'Virtualization HowTo',
-        isoDate: '2026-05-18T00:00:00.000Z',
-        contentSnippet: 'Proxmox VE 8.2 ships with kernel 6.8, improved SDN integration, and updated Ceph Reef support, making it an even stronger open-source alternative.',
-      },
-      {
-        title: 'Kubernetes on VMware: Best Practices for Tanzu Deployment',
-        link: 'https://www.virtualizationhowto.com/',
-        source: 'Virtualization HowTo',
-        isoDate: '2026-05-15T00:00:00.000Z',
-        contentSnippet: 'Step-by-step guide to deploying VMware Tanzu Kubernetes Grid on vSphere, covering namespace isolation, storage policies, and workload cluster lifecycle.',
-      },
-    ],
-  },
+var SEVERITY = {
+  CRITICAL: { cls: 'sev-critical', label: 'Critical' },
+  HIGH:     { cls: 'sev-high',     label: 'High' },
+  MEDIUM:   { cls: 'sev-medium',   label: 'Medium' },
+  LOW:      { cls: 'sev-low',      label: 'Low' },
 };
 
 /* ── State ──────────────────────────────────────────────────────────────────── */
-var newsData        = null;
-var currentTab      = 'cve';
-var cveSortBy       = 'date';   // 'date' | 'score'
-var aiFilterSource  = 'all';
-var virtFilterSource = 'all';
-var hwFilterSource   = 'all';
+var news         = null;     // parsed news.json
+var currentTab   = 'cve';
+var cveSortBy    = 'date';   // 'date' | 'score'
+var sourceFilter = {};       // tab key → selected source; missing = 'all'
+
+var listEl    = document.getElementById('news-list');
+var controlEl = document.getElementById('control-bar');
+var statusEl  = document.getElementById('status-line');
+var syncBtn   = document.getElementById('sync-btn');
+var tabEls    = document.querySelectorAll('.tab');
 
 /* ── Helpers ────────────────────────────────────────────────────────────────── */
+function esc(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
 function fmtDate(iso) {
-  try { return new Date(iso).toISOString().slice(0, 16).replace('T', ' ') + ' UTC'; }
-  catch (_) { return iso || '—'; }
+  return new Date(iso).toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
 function timeAgo(iso) {
-  try {
-    var diff = Date.now() - new Date(iso).getTime();
-    var h = Math.floor(diff / MS_HOUR);
-    if (h < 1)  return 'JUST NOW';
-    if (h < 24) return h + 'H AGO';
-    var d = Math.floor(h / 24);
-    if (d < 7)  return d + 'D AGO';
-    return Math.floor(d / 7) + 'W AGO';
-  } catch (_) { return '—'; }
+  var h = Math.floor((Date.now() - new Date(iso)) / MS_HOUR);
+  if (h < 1)  return 'Just now';
+  if (h < 24) return h + 'h ago';
+  var d = Math.floor(h / 24);
+  return d < 7 ? d + 'd ago' : Math.floor(d / 7) + 'w ago';
 }
 
-function setStatus(msg) {
-  var el = document.getElementById('status-line');
-  if (el) el.textContent = msg;
+/* fetch-news.js hard-cuts snippets at SNIPPET_MAX; drop the broken last word */
+function snippet(text) {
+  text = text || '';
+  return text.length < SNIPPET_MAX ? text : text.replace(/\s+\S*$/, '') + '…';
 }
 
-function setLastUpdateTime(iso) {
-  var el = document.getElementById('last-update-time');
-  if (el) el.textContent = fmtDate(iso);
+/* "CVE-2026-1234 - Some title" → { id, title } so the headline reads like a headline */
+function splitCVETitle(title) {
+  var m = /^(CVE-\d+-\d+)\s*[-–—:]\s*(.+)$/.exec(title || '');
+  return m ? { id: m[1], title: m[2] } : { id: '', title: title };
 }
 
-function setSyncState(loading) {
-  var sb = document.getElementById('sync-btn');
-  if (sb) sb.textContent = loading ? 'SYNCING...' : 'Force sync';
+function itemsOf(tab) { return (news && news.feeds && news.feeds[tab]) || []; }
+
+/* ── Story rendering ────────────────────────────────────────────────────────── */
+function severityLabel(item) {
+  var sev = SEVERITY[item.cveSeverity];
+  if (!sev) return '<span class="sev sev-none">Not scored</span>';
+  var score = item.cveScore > 0 ? ' ' + item.cveScore.toFixed(1) : '';
+  return '<span class="sev ' + sev.cls + '">' + sev.label + score + '</span>';
+}
+
+function renderTime(iso) {
+  if (!iso || isNaN(new Date(iso))) return '<time class="meta">Undated</time>';
+  return '<time class="meta" datetime="' + esc(iso) + '" title="' + fmtDate(iso) + '">' + timeAgo(iso) + '</time>';
+}
+
+function storyParts(item) {
+  var cve   = currentTab === 'cve' ? splitCVETitle(item.title) : null;
+  var title = cve ? cve.title : item.title;
+  var cta   = 'Read on ' + (item.source || 'the source site');
+  var link  = 'href="' + esc(item.link) + '" target="_blank" rel="noreferrer"';
+  return {
+    label: '<div class="label meta">' + (cve
+      ? '<span class="cve-id">' + esc(cve.id) + '</span>' + severityLabel(item)
+      : '<span>' + esc(item.source) + '</span>') + '</div>',
+    title: '<h2><a ' + link + '>' + esc(title) + '</a></h2>',
+    text:  '<p class="snippet">' + esc(snippet(item.contentSnippet)) + '</p>' +
+      /* aria-label adds the headline, so 100 links do not all read the same */
+      '<a class="read-on" ' + link + ' aria-label="' + esc(cta + ': ' + title) + '">' + esc(cta) + '</a>',
+    time:  renderTime(item.isoDate),
+  };
+}
+
+function renderLead(item) {
+  var p = storyParts(item);
+  return '<article class="story lead">' + p.label + p.title + p.text + p.time + '</article>';
+}
+
+function renderSide(item) {
+  var p = storyParts(item);
+  return '<article class="story">' + p.label + p.title + p.time + '</article>';
+}
+
+function renderRow(item) {
+  var p = storyParts(item);
+  return '<article class="story row">' + p.label + '<div class="body">' + p.title + p.text + '</div>' + p.time + '</article>';
+}
+
+function visibleItems() {
+  var items = itemsOf(currentTab);   // newest first, sorted by fetch-news.js
+  if (currentTab === 'cve') {
+    return cveSortBy === 'date' ? items
+      : items.slice().sort(function(a, b) { return (b.cveScore || 0) - (a.cveScore || 0); });
+  }
+  var source = sourceFilter[currentTab];
+  return source ? items.filter(function(item) { return item.source === source; }) : items;
+}
+
+function renderList() {
+  var items = visibleItems();
+  if (!items.length) {
+    listEl.innerHTML = '<p class="message">No stories here right now.</p>';
+    return;
+  }
+  var side = items.slice(1, 1 + SIDE_COUNT);
+  var rest = items.slice(1 + SIDE_COUNT);
+  listEl.innerHTML =
+    '<div class="front' + (side.length ? ' has-side' : '') + '">' + renderLead(items[0]) +
+      (side.length ? '<div class="front-side">' + side.map(renderSide).join('') + '</div>' : '') +
+    '</div>' +
+    (rest.length ? '<div class="feed">' + rest.map(renderRow).join('') + '</div>' : '');
+}
+
+/* ── Sort / source control ──────────────────────────────────────────────────── */
+function renderControl() {
+  var isCVE = currentTab === 'cve';
+  var options, selected;
+
+  if (isCVE) {
+    options  = [['date', 'Newest first'], ['score', 'Highest CVSS']];
+    selected = cveSortBy;
+  } else {
+    var sources = new Set(itemsOf(currentTab).map(function(item) { return item.source; }));
+    selected = sourceFilter[currentTab] || '';
+    if (!sources.has(selected)) selected = sourceFilter[currentTab] = '';   // source left the feed
+    options = [['', 'All sources']].concat(Array.from(sources, function(s) { return [s, s]; }));
+  }
+
+  controlEl.innerHTML =
+    '<label for="control-select">' + (isCVE ? 'Sort' : 'Source') + '</label>' +
+    '<select id="control-select" class="select">' +
+    options.map(function(o) {
+      return '<option value="' + esc(o[0]) + '"' + (o[0] === selected ? ' selected' : '') + '>' + esc(o[1]) + '</option>';
+    }).join('') +
+    '</select>';
+}
+
+function renderNews() {
+  renderControl();
+  renderList();
 }
 
 /* ── Fetch ──────────────────────────────────────────────────────────────────── */
 function loadNews() {
-  setSyncState(true);
-  setStatus(' Synchronising feeds…');
+  syncBtn.textContent = 'Refreshing…';
 
-  fetch('news.json?t=' + Date.now(), { cache: 'no-store' })
+  /* no-cache = revalidate: an unchanged feed costs a 304, not a full download */
+  fetch('news.json', { cache: 'no-cache' })
     .then(function(res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       return res.json();
     })
     .then(function(json) {
-      newsData = json;
-      setStatus(json.generator === 'seed' ? 'Seed data loaded' : 'Live RSS data');
-      setLastUpdateTime(json.updatedAt);
-      setSyncState(false);
-      renderCards();
+      statusEl.textContent = 'Updated ' + fmtDate(json.updatedAt);
+      if (news && news.updatedAt === json.updatedAt) return;   // nothing new, keep the page as is
+      news = json;
+      tabEls.forEach(function(btn) {
+        btn.querySelector('.tab-count').textContent = itemsOf(btn.dataset.tab).length;
+      });
+      renderNews();
     })
     .catch(function() {
-      if (!newsData) newsData = SEED;
-      setStatus(' Offline — showing cached / seed data');
-      setLastUpdateTime(newsData.updatedAt);
-      setSyncState(false);
-      renderCards();
-    });
-}
-
-/* ── CVE severity helpers ───────────────────────────────────────────────────── */
-function severityMeta(level) {
-  switch ((level || '').toUpperCase()) {
-    case 'CRITICAL': return { text: 'text-error',      border: 'border-error/50',        bg: 'bg-error/10' };
-    case 'HIGH':     return { text: 'text-orange-400', border: 'border-orange-400/50',   bg: 'bg-orange-400/10' };
-    case 'MEDIUM':   return { text: 'text-yellow-400', border: 'border-yellow-400/50',   bg: 'bg-yellow-400/10' };
-    case 'LOW':      return { text: 'text-green-400',  border: 'border-green-400/50',    bg: 'bg-green-400/10' };
-    default:         return { text: 'text-on-tertiary-container', border: 'border-outline-variant', bg: 'bg-surface-container-low' };
-  }
-}
-
-/* ── Shared card sections ───────────────────────────────────────────────────── */
-function _cardBody(item) {
-  return [
-    '<div class="px-5 py-4 flex-grow flex flex-col gap-3">',
-      '<a href="' + esc(item.link) + '" target="_blank" rel="noreferrer" class="block group/title">',
-        '<h3 class="font-headline-md text-[17px] text-primary neon-text-cyan leading-tight group-hover/title:opacity-80 transition-opacity">',
-          esc(item.title),
-        '</h3>',
-      '</a>',
-      '<p class="font-body-md text-sm text-on-surface-variant leading-relaxed opacity-90 line-clamp-4">',
-        esc(item.contentSnippet || '—'),
-      '</p>',
-    '</div>',
-  ].join('');
-}
-
-function _cardFooter(item) {
-  return [
-    '<div class="border-t border-outline-variant/50"></div>',
-    '<div class="px-5 py-3 flex justify-between items-center text-[9px] font-label-caps text-on-surface-variant/60 uppercase">',
-      '<span>' + timeAgo(item.isoDate) + '</span>',
-      '<span>' + fmtDate(item.isoDate) + '</span>',
-    '</div>',
-  ].join('');
-}
-
-/* ── Card renderers ─────────────────────────────────────────────────────────── */
-function renderCVECard(item, i) {
-  var sev       = severityMeta(item.cveSeverity);
-  var score     = (item.cveScore != null && item.cveScore > 0) ? item.cveScore.toFixed(1) : '—';
-  var cardBorder = (item.cveSeverity === 'CRITICAL' || item.cveSeverity === 'HIGH')
-    ? sev.border : 'border-outline-variant';
-
-  return [
-    '<article class="flex flex-col bg-surface-container border ' + cardBorder + ' card-neon',
-    ' group hover:bg-surface-container-high transition-all duration-300 relative"',
-    ' style="animation:cardIn 0.35s ease both;animation-delay:' + (i * CARD_DELAY_MS) + 'ms">',
-
-    '<div class="px-5 py-3 flex justify-between items-center">',
-      '<span class="font-label-caps text-[11px] font-bold ' + sev.text + '">CVSS ' + score + '</span>',
-      '<span class="px-2 py-0.5 text-[11px] font-label-caps font-bold ' + sev.text + ' ' + sev.bg + '">',
-        esc(item.cveSeverity || 'NA'),
-      '</span>',
-    '</div>',
-
-    '<div class="border-t border-outline-variant/50"></div>',
-
-    _cardBody(item),
-    _cardFooter(item),
-
-    '</article>',
-  ].join('');
-}
-
-function renderFeedCard(item, i, meta) {
-  return [
-    '<article class="flex flex-col bg-surface-container border border-primary card-neon',
-    ' group hover:bg-surface-container-high transition-all duration-300 relative"',
-    ' style="animation:cardIn 0.35s ease both;animation-delay:' + (i * CARD_DELAY_MS) + 'ms">',
-
-    '<div class="px-5 py-3 flex justify-between items-center">',
-      '<span class="material-symbols-outlined text-primary text-xl" style="font-variation-settings:\'FILL\' 1;">' + meta.icon + '</span>',
-      '<span class="font-label-caps text-[10px] text-on-tertiary-container tracking-widest truncate max-w-[60%] text-right">' + esc(item.source || '') + '</span>',
-    '</div>',
-    '<div class="border-t border-outline-variant/50"></div>',
-
-    _cardBody(item),
-    _cardFooter(item),
-
-    '</article>',
-  ].join('');
-}
-
-/* ── Sort / filter bars ─────────────────────────────────────────────────────── */
-function renderSortBar() {
-  var bar = document.getElementById('cve-sort-bar');
-  if (!bar) return;
-  bar.className = 'mb-4 flex items-center justify-end gap-2';
-  bar.innerHTML =
-    '<label for="cve-sort-select" class="font-label-caps text-[9px] text-on-tertiary-container tracking-widest">Sort:</label>' +
-    '<div class="relative">' +
-    '<select id="cve-sort-select" class="' + SELECT_CLS + '">' +
-    '<option value="date"'  + (cveSortBy === 'date'  ? ' selected' : '') + '>Date</option>' +
-    '<option value="score"' + (cveSortBy === 'score' ? ' selected' : '') + '>CVSS Score</option>' +
-    '</select>' +
-    '<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-primary select-none" style="font-size:14px">expand_more</span>' +
-    '</div>';
-
-  var sel = bar.querySelector('#cve-sort-select');
-  if (sel) sel.addEventListener('change', function() { cveSortBy = this.value; renderCards(); });
-}
-
-function renderFilterBar() {
-  var bar = document.getElementById('ai-filter-bar');
-  if (!bar) return;
-  var feeds = (newsData && newsData.feeds) || {};
-  var sources = ['all'];
-  (feeds['ai'] || []).forEach(function(item) {
-    if (item.source && sources.indexOf(item.source) === -1) sources.push(item.source);
-  });
-  bar.className = 'mb-4 flex items-center justify-end gap-2';
-  bar.innerHTML =
-    '<label for="ai-filter-select" class="font-label-caps text-[9px] text-on-tertiary-container tracking-widest">Source:</label>' +
-    '<div class="relative">' +
-    '<select id="ai-filter-select" class="' + SELECT_CLS + '">' +
-    sources.map(function(s) {
-      return '<option value="' + esc(s) + '"' + (aiFilterSource === s ? ' selected' : '') + '>' + esc(s === 'all' ? 'All' : s) + '</option>';
-    }).join('') +
-    '</select>' +
-    '<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-primary select-none" style="font-size:14px">expand_more</span>' +
-    '</div>';
-
-  var sel = bar.querySelector('#ai-filter-select');
-  if (sel) sel.addEventListener('change', function() { aiFilterSource = this.value; renderCards(); });
-}
-
-function renderVirtFilterBar() {
-  var bar = document.getElementById('virt-filter-bar');
-  if (!bar) return;
-  var feeds = (newsData && newsData.feeds) || {};
-  var sources = ['all'];
-  (feeds['virtualization'] || []).forEach(function(item) {
-    if (item.source && sources.indexOf(item.source) === -1) sources.push(item.source);
-  });
-  bar.className = 'mb-4 flex items-center justify-end gap-2';
-  bar.innerHTML =
-    '<label for="virt-filter-select" class="font-label-caps text-[9px] text-on-tertiary-container tracking-widest">Source:</label>' +
-    '<div class="relative">' +
-    '<select id="virt-filter-select" class="' + SELECT_CLS + '">' +
-    sources.map(function(s) {
-      return '<option value="' + esc(s) + '"' + (virtFilterSource === s ? ' selected' : '') + '>' + esc(s === 'all' ? 'All' : s) + '</option>';
-    }).join('') +
-    '</select>' +
-    '<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-primary select-none" style="font-size:14px">expand_more</span>' +
-    '</div>';
-
-  var sel = bar.querySelector('#virt-filter-select');
-  if (sel) sel.addEventListener('change', function() { virtFilterSource = this.value; renderCards(); });
-}
-
-function renderHwFilterBar() {
-  var bar = document.getElementById('hw-filter-bar');
-  if (!bar) return;
-  var feeds = (newsData && newsData.feeds) || {};
-  var sources = ['all'];
-  (feeds['hardware'] || []).forEach(function(item) {
-    if (item.source && sources.indexOf(item.source) === -1) sources.push(item.source);
-  });
-  bar.className = 'mb-4 flex items-center justify-end gap-2';
-  bar.innerHTML =
-    '<label for="hw-filter-select" class="font-label-caps text-[9px] text-on-tertiary-container tracking-widest">Source:</label>' +
-    '<div class="relative">' +
-    '<select id="hw-filter-select" class="' + SELECT_CLS + '">' +
-    sources.map(function(s) {
-      return '<option value="' + esc(s) + '"' + (hwFilterSource === s ? ' selected' : '') + '>' + esc(s === 'all' ? 'All' : s) + '</option>';
-    }).join('') +
-    '</select>' +
-    '<span class="material-symbols-outlined pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2 text-primary select-none" style="font-size:14px">expand_more</span>' +
-    '</div>';
-
-  var sel = bar.querySelector('#hw-filter-select');
-  if (sel) sel.addEventListener('change', function() { hwFilterSource = this.value; renderCards(); });
-}
-
-/* ── Card render ────────────────────────────────────────────────────────────── */
-function renderTabCounts() {
-  var feeds = (newsData && newsData.feeds) || {};
-  TABS.forEach(function(t) {
-    var el = document.getElementById('tab-count-' + t.key);
-    if (el) el.textContent = '[' + (feeds[t.key] || []).length + ']';
-  });
-}
-
-function sortCVEItems(items) {
-  var copy = items.slice();
-  if (cveSortBy === 'score') {
-    copy.sort(function(a, b) { return (b.cveScore || 0) - (a.cveScore || 0); });
-  } else {
-    copy.sort(function(a, b) { return new Date(b.isoDate) - new Date(a.isoDate); });
-  }
-  return copy;
-}
-
-function filterAIItems(items) {
-  if (aiFilterSource === 'all') return items;
-  return items.filter(function(item) { return item.source === aiFilterSource; });
-}
-
-function filterVirtItems(items) {
-  if (virtFilterSource === 'all') return items;
-  return items.filter(function(item) { return item.source === virtFilterSource; });
-}
-
-function filterHwItems(items) {
-  if (hwFilterSource === 'all') return items;
-  return items.filter(function(item) { return item.source === hwFilterSource; });
-}
-
-function renderCards() {
-  var grid = document.getElementById('news-grid');
-  if (!grid) return;
-  renderTabCounts();
-
-  var sortBar       = document.getElementById('cve-sort-bar');
-  var filterBar     = document.getElementById('ai-filter-bar');
-  var virtFilterBar = document.getElementById('virt-filter-bar');
-  var hwFilterBar   = document.getElementById('hw-filter-bar');
-
-  var allBars = [filterBar, virtFilterBar, hwFilterBar];
-  function hideBars(except) {
-    allBars.forEach(function(b) { if (b && b !== except) b.className = 'hidden'; });
-  }
-
-  if (currentTab === 'cve') {
-    renderSortBar();
-    hideBars(null);
-  } else if (currentTab === 'ai') {
-    if (sortBar) sortBar.className = 'hidden';
-    hideBars(filterBar);
-    renderFilterBar();
-  } else if (currentTab === 'virtualization') {
-    if (sortBar) sortBar.className = 'hidden';
-    hideBars(virtFilterBar);
-    renderVirtFilterBar();
-  } else {
-    if (sortBar) sortBar.className = 'hidden';
-    hideBars(hwFilterBar);
-    renderHwFilterBar();
-  }
-
-  var feeds = (newsData && newsData.feeds) || {};
-  var items = feeds[currentTab] || [];
-  var meta  = TABS.find(function(t) { return t.key === currentTab; }) || TABS[1];
-
-  if (items.length === 0) {
-    grid.innerHTML = '<p class="font-body-md text-muted col-span-full py-16 text-center">// NO SIGNAL — feed is empty.</p>';
-    return;
-  }
-
-  var displayItems;
-  if (currentTab === 'cve')               displayItems = sortCVEItems(items);
-  else if (currentTab === 'ai')           displayItems = filterAIItems(items);
-  else if (currentTab === 'virtualization') displayItems = filterVirtItems(items);
-  else                                    displayItems = filterHwItems(items);
-
-  grid.innerHTML = displayItems.map(function(item, i) {
-    if (currentTab === 'cve') return renderCVECard(item, i);
-    return renderFeedCard(item, i, meta);
-  }).join('');
-}
-
-/* ── Tab switching ──────────────────────────────────────────────────────────── */
-function switchTab(key) {
-  if (key === currentTab) return;
-  currentTab = key;
-
-  document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn) {
-    var tab = TABS.find(function(t) { return t.key === btn.dataset.tab; });
-    var isActive = btn.dataset.tab === key;
-    btn.className = 'tab-btn px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border-b-2 transition-all duration-150 -mb-px ';
-    btn.className += isActive ? tab.activeClass : INACTIVE_TAB;
-    btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  });
-
-  renderCards();
+      if (news) {
+        statusEl.textContent = 'Could not refresh, showing stories from ' + fmtDate(news.updatedAt);
+      } else {
+        statusEl.textContent = 'Could not load the news.';
+        listEl.innerHTML = '<p class="message">The news feed is not reachable. Press Refresh to try again.</p>';
+      }
+    })
+    .finally(function() { syncBtn.textContent = 'Refresh'; });
 }
 
 /* ── Init ───────────────────────────────────────────────────────────────────── */
-document.addEventListener('DOMContentLoaded', function() {
-  document.querySelectorAll('.tab-btn[data-tab]').forEach(function(btn) {
-    btn.addEventListener('click', function() { switchTab(btn.dataset.tab); });
+tabEls.forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    if (btn.dataset.tab === currentTab) return;
+    currentTab = btn.dataset.tab;
+    tabEls.forEach(function(el) { el.setAttribute('aria-selected', String(el === btn)); });
+    if (news) renderNews();
   });
-
-  var syncBtn = document.getElementById('sync-btn');
-  if (syncBtn) syncBtn.addEventListener('click', loadNews);
-
-  loadNews();
-  var _refreshTimer = setInterval(loadNews, REFRESH_MS);
-  window.addEventListener('beforeunload', function() { clearInterval(_refreshTimer); });
 });
+
+controlEl.addEventListener('change', function(e) {
+  if (currentTab === 'cve') cveSortBy = e.target.value;
+  else sourceFilter[currentTab] = e.target.value;
+  renderList();
+});
+
+syncBtn.addEventListener('click', loadNews);
+
+loadNews();
+var refreshTimer = setInterval(loadNews, REFRESH_MS);
+window.addEventListener('beforeunload', function() { clearInterval(refreshTimer); });
 
 }());

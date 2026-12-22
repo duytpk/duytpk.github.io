@@ -1,99 +1,54 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0e0e10" />
-  <meta name="description" content="DuyTPK's hub — real-time CVE monitoring." />
+  <meta name="theme-color" content="#fdfbf0" />
+  <meta name="description" content="DuyTPK's hub — the latest CVEs plus AI, virtualization and hardware news." />
   <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
   <title>DuyTPK's hub</title>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/cyber-neon.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..600&family=IBM+Plex+Mono&family=Prata&display=swap" />
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
-<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-x-hidden selection:bg-primary-container selection:text-on-primary-container">
+<body>
 
-<!-- CRT scanline overlay -->
-<div class="scanline-overlay"></div>
+<header class="masthead">
+  <div class="wrap"><a href="index.html" class="logo">DuyTPK's hub</a></div>
+</header>
 
-<script src="assets/topbar.js"></script>
+<main class="wrap">
 
-<!-- ── Main Content ─────────────────────────────────────────────────────────── -->
-<main class="pt-24 px-margin pb-16 min-h-screen">
-  <div class="max-w-container-max mx-auto">
-
-    <!-- Section header -->
-    <header class="mb-10 text-center">
-      <div class="mb-4">
-        <h1 class="font-headline-lg text-headline-lg text-primary uppercase tracking-[0.2em] neon-text-cyan">
-          CVE MONITORING
-        </h1>
-      </div>
-      <p class="font-body-md text-on-surface-variant max-w-2xl mx-auto opacity-80">
-        <span id="status-line">Establishing uplink to RSS feeds…</span>
-        <span class="inline-block w-2 h-2 rounded-full bg-secondary animate-ping align-middle ml-1"></span>
-      </p>
-    </header>
-
-    <!-- Tabs + last-update row -->
-    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 border-b border-outline-variant pb-0">
-      <div class="flex gap-2 flex-wrap" role="tablist">
-        <button data-tab="cve" type="button" role="tab" aria-selected="true"
-          class="tab-btn px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border-b-2 transition-all duration-150 -mb-px hover-glitch
-                 text-secondary border-secondary">
-          CVE <span id="tab-count-cve" class="opacity-60 ml-1">[0]</span>
-        </button>
-        <button data-tab="ai" type="button" role="tab" aria-selected="false"
-          class="tab-btn px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border-b-2 transition-all duration-150 -mb-px hover-glitch
-                 text-primary border-transparent hover:border-primary/40">
-          AI <span id="tab-count-ai" class="opacity-60 ml-1">[0]</span>
-        </button>
-        <button data-tab="virtualization" type="button" role="tab" aria-selected="false"
-          class="tab-btn px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border-b-2 transition-all duration-150 -mb-px hover-glitch
-                 text-primary border-transparent hover:border-primary/40">
-          VIRT <span id="tab-count-virtualization" class="opacity-60 ml-1">[0]</span>
-        </button>
-        <button data-tab="hardware" type="button" role="tab" aria-selected="false"
-          class="tab-btn px-4 py-2 font-label-caps text-label-caps uppercase tracking-widest border-b-2 transition-all duration-150 -mb-px hover-glitch
-                 text-primary border-transparent hover:border-primary/40">
-          HW <span id="tab-count-hardware" class="opacity-60 ml-1">[0]</span>
-        </button>
-      </div>
-      <!-- Last update widget -->
-      <div class="bg-surface-container px-3 py-1.5 border border-outline-variant flex items-center gap-3 flex-shrink-0 mb-px">
-        <div class="text-right">
-          <div class="text-label-caps text-[9px] text-primary">Last update</div>
-          <div class="text-label-caps text-[10px] text-primary" id="last-update-time">——</div>
-        </div>
-        <div class="w-px h-6 bg-outline-variant"></div>
-        <button id="sync-btn" type="button"
-          class="font-label-caps text-[10px] text-primary border border-primary/20 bg-primary/5 px-2 py-1 hover:bg-secondary/10 hover:border-secondary hover:text-secondary hover:shadow-[0_0_20px_rgba(255,171,243,0.45)] transition-all duration-300 uppercase tracking-widest">
-          Sync
-        </button>
-      </div>
+  <header class="page-head">
+    <div>
+      <h1>Security &amp; tech news</h1>
+      <p id="status-line">Loading the latest stories…</p>
     </div>
+    <button id="sync-btn" type="button" class="btn">Refresh</button>
+  </header>
 
-    <!-- Tab control bars (populated by index.js) -->
-    <div id="cve-sort-bar" class="hidden mb-4"></div>
-    <div id="ai-filter-bar" class="hidden mb-4"></div>
-    <div id="virt-filter-bar" class="hidden mb-4"></div>
-    <div id="hw-filter-bar" class="hidden mb-4"></div>
-
-    <!-- Card grid (populated by index.js) -->
-    <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-gutter">
-      <p class="font-body-md text-muted col-span-full py-16 text-center">
-        Loading — Establishing uplink…
-      </p>
+  <!-- Section tabs (left) + sort / source control (right, populated by index.js) -->
+  <div class="toolbar">
+    <div class="tabs" role="tablist" aria-label="News sections">
+      <button data-tab="cve" type="button" role="tab" aria-selected="true" class="tab">CVE <span class="tab-count"></span></button>
+      <button data-tab="ai" type="button" role="tab" aria-selected="false" class="tab">AI <span class="tab-count"></span></button>
+      <button data-tab="virtualization" type="button" role="tab" aria-selected="false" class="tab">Virtualization <span class="tab-count"></span></button>
+      <button data-tab="hardware" type="button" role="tab" aria-selected="false" class="tab">Hardware <span class="tab-count"></span></button>
     </div>
-
+    <div id="control-bar"></div>
   </div>
+
+  <!-- Lead, secondary column and feed (populated by index.js) -->
+  <div id="news-list"><p class="message">Loading…</p></div>
+
 </main>
 
-<script src="assets/app.js"></script>
+<footer class="footer">
+  <div class="wrap">&#169; <script>document.write(new Date().getFullYear())</script> DuyTPK's hub</div>
+</footer>
+
 <script src="assets/index.js"></script>
-<script src="assets/footer.js"></script>
 </body>
 </html>

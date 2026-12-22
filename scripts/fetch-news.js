@@ -2,16 +2,16 @@
 /**
  * fetch-news.js — standalone news aggregator.
  *
- * Pulls items from several RSS feeds grouped into three categories
- * (security/CVE, virtualization/cloud, linux/system), merges all sources of a
- * category into one list (deduped by link, newest first), and overwrites
+ * Pulls items from the RSS feeds in SOURCES, merges all sources of a category
+ * into one list (deduped by link, newest first), and overwrites
  * `src/data/news.json`. Runs locally (`npm run fetch-news`) and in CI
  * (.github/workflows/update-news.yml).
  *
  * Resilient by design:
  *  - a single failing feed is skipped, the others still aggregate;
  *  - if every source in a category fails, the previously stored items for that
- *    category are kept instead of wiping the tab.
+ *    category are kept instead of wiping the tab;
+ *  - if every source everywhere fails, nothing is written and the run exits 1.
  */
 import Parser from 'rss-parser'
 import { writeFile, readFile, mkdir } from 'node:fs/promises'
@@ -21,7 +21,7 @@ import { dirname, resolve } from 'node:path'
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const OUT = resolve(__dirname, '../src/data/news.json')
 
-// Tab order in the dashboard. Each key must match a tab in src/pages/Dashboard.jsx.
+// Each key must match a data-tab in index.html.
 const CATEGORIES = ['cve', 'ai', 'virtualization', 'hardware']
 
 // Reputable sources per category. Add/remove freely; just keep `category` as
@@ -46,17 +46,11 @@ const SOURCES = [
   { category: 'hardware', name: 'ServeTheHome',   url: 'https://www.servethehome.com/feed/',      limit: 10 },
   { category: 'hardware', name: "Tom's Hardware",  url: 'https://www.tomshardware.com/feeds.xml',  limit: 10 },
   { category: 'hardware', name: 'StorageReview',   url: 'https://www.storagereview.com/feed',      limit: 10 },
-
 ]
 
-const CAT_LIMIT = SOURCES.reduce((acc, src) => {
-  acc[src.category] = (acc[src.category] || 0) + (src.limit || 10)
-  return acc
-}, {})
-
-// Categories with a rolling cache: new items are merged with previously stored ones,
-// keeping the N most recent. Oldest items are evicted only when the cap is reached.
-const ROLLING_MAX = { cve: 100, ai: 100, virtualization: 100, hardware: 100 }
+// Rolling history: new items are merged with the stored ones and only the
+// MAX_ITEMS most recent of each category are kept.
+const MAX_ITEMS = 100
 
 const parser = new Parser({
   timeout: 20000,
@@ -110,10 +104,10 @@ function clean(value, max = SNIPPET_MAX_CHARS) {
 /** Fetch one feed and normalise its top items. */
 async function fetchFeed(src) {
   const feed = await parser.parseURL(src.url)
-  return (feed.items || []).slice(0, src.limit || 10).map((item) => {
+  return (feed.items || []).slice(0, src.limit).map((item) => {
     const base = {
       title: clean(item.title, TITLE_MAX_CHARS) || 'Untitled',
-      link: item.link || '#',
+      link: /^https?:\/\//i.test(item.link) ? item.link : '#', // feeds are untrusted: no javascript: URLs
       source: src.name,
       isoDate: item.isoDate || item.pubDate || null,
       contentSnippet: clean(item.contentSnippet || item.summary || item.content),
@@ -126,8 +120,8 @@ async function fetchFeed(src) {
   })
 }
 
-/** Dedupe by link, sort newest first, cap length. */
-function mergeItems(items, limit) {
+/** Dedupe by link, sort newest first, keep the newest MAX_ITEMS. */
+function mergeItems(items) {
   const seen = new Set()
   const unique = []
   for (const it of items) {
@@ -141,7 +135,7 @@ function mergeItems(items, limit) {
     if (!b.isoDate) return -1
     return new Date(b.isoDate) - new Date(a.isoDate)
   })
-  return unique.slice(0, limit)
+  return unique.slice(0, MAX_ITEMS)
 }
 
 async function loadPrevious() {
@@ -154,6 +148,7 @@ async function loadPrevious() {
 
 async function main() {
   const previous = await loadPrevious()
+  let succeeded = 0
   const collected = Object.fromEntries(CATEGORIES.map((c) => [c, []]))
 
   // Fetch every source; merge per category as we go.
@@ -162,6 +157,7 @@ async function main() {
       try {
         const items = await fetchFeed(src)
         collected[src.category].push(...items)
+        succeeded++
         console.log(`  ✓ [${src.category}] ${src.name}: ${items.length} items`)
       } catch (err) {
         console.error(`  ✗ [${src.category}] ${src.name} failed: ${err.message}`)
@@ -169,18 +165,12 @@ async function main() {
     }),
   )
 
+  if (!succeeded) throw new Error('every feed failed, keeping the previous news.json')
+
   const feeds = {}
   for (const cat of CATEGORIES) {
-    const rollingMax = ROLLING_MAX[cat]
-    const pool = rollingMax
-      ? [...collected[cat], ...(previous.feeds?.[cat] || [])]  // merge with history
-      : collected[cat]
-    const limit  = rollingMax ?? (CAT_LIMIT[cat] ?? 10)
-    const merged = mergeItems(pool, limit)
-    // If a whole category failed, keep what we had rather than emptying the tab.
-    feeds[cat] = merged.length ? merged : previous.feeds?.[cat] || []
-    const cacheNote = rollingMax ? ` (rolling, max ${rollingMax})` : ''
-    console.log(`→ ${cat}: ${feeds[cat].length} items${cacheNote}`)
+    feeds[cat] = mergeItems([...collected[cat], ...(previous.feeds?.[cat] || [])])
+    console.log(`→ ${cat}: ${feeds[cat].length} items`)
   }
 
   const output = { updatedAt: new Date().toISOString(), generator: 'rss', feeds }

@@ -1,61 +1,35 @@
 <!DOCTYPE html>
-<html class="dark" lang="en">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <!-- 404 is served for any path depth, so resolve assets from the site root -->
+  <base href="/" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0e0e10" />
+  <meta name="theme-color" content="#fdfbf0" />
   <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
-  <title>DuyTPK's hub — 404</title>
+  <title>Page not found | DuyTPK's hub</title>
 
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script src="assets/tailwind-config.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/cyber-neon.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..600&family=Prata&display=swap" />
+  <link rel="stylesheet" href="assets/theme.css" />
 </head>
-<body class="bg-surface-container-lowest text-on-surface font-body-md overflow-x-hidden">
+<body>
 
-<div class="scanline-overlay"></div>
+<header class="masthead">
+  <div class="wrap"><a href="index.html" class="logo">DuyTPK's hub</a></div>
+</header>
 
-<script src="assets/topbar.js"></script>
-
-<!-- SideNav -->
-<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-64 border-r border-outline-variant bg-surface-container-low hidden md:flex flex-col z-40">
-  <div class="p-6 flex flex-col gap-1 border-b border-outline-variant">
-    <div class="w-12 h-12 bg-surface-container-highest border border-outline-variant flex items-center justify-center mb-2">
-      <span class="material-symbols-outlined text-primary" style="font-variation-settings:'FILL' 1;">account_circle</span>
-    </div>
-    <span class="font-headline-md text-headline-md text-primary">OPERATOR_01</span>
-    <span class="font-label-caps text-label-caps opacity-60">SEC_LEVEL: ALPHA</span>
-  </div>
-  <nav class="flex-1 py-4">
-    <a href="index.html"   class="flex items-center gap-gutter text-on-surface-variant px-4 py-3 opacity-70 hover:bg-surface-container-highest hover:opacity-100 transition-all">
-      <span class="material-symbols-outlined">rss_feed</span><span class="font-body-md">CVE_FEED</span>
-    </a>
-    <a href="roadmap.html" class="flex items-center gap-gutter text-on-surface-variant px-4 py-3 opacity-70 hover:bg-surface-container-highest hover:opacity-100 transition-all">
-      <span class="material-symbols-outlined">route</span><span class="font-body-md">ROADMAP</span>
-    </a>
-  </nav>
-</aside>
-
-<!-- Main -->
-<main class="md:ml-64 pt-16 min-h-screen flex items-center justify-center px-margin">
-  <div class="text-center">
-    <div class="font-display-lg font-extrabold text-[clamp(6rem,18vw,9rem)] leading-none text-secondary neon-title-magenta">
-      404
-    </div>
-    <div class="font-label-caps text-label-caps text-muted mt-4 mb-6">
-      // NODE_NOT_FOUND — requested path does not exist in this sector.
-    </div>
-    <a href="index.html"
-       class="inline-flex items-center gap-2 border border-primary-fixed-dim text-primary-fixed-dim px-6 py-2 font-label-caps text-label-caps hover:bg-primary/10 transition-all uppercase tracking-widest neon-text-glow">
-      <span class="material-symbols-outlined text-sm">arrow_back</span>
-      RETURN TO BASE
-    </a>
-  </div>
+<main class="wrap not-found">
+  <p class="meta">Error 404</p>
+  <h1>This page doesn't exist</h1>
+  <p>The link may be old, or the address may have a typo.</p>
+  <a href="index.html" class="btn">Back to the news</a>
 </main>
 
-<script src="assets/app.js"></script>
-<script src="assets/footer.js"></script>
+<footer class="footer">
+  <div class="wrap">&#169; <script>document.write(new Date().getFullYear())</script> DuyTPK's hub</div>
+</footer>
+
 </body>
 </html>
