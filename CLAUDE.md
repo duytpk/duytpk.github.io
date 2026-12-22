@@ -5,7 +5,7 @@ Guidance for working in this repository.
 ## Project
 
 **DuyTPK's hub** — a light, newspaper-style static news page (green ink on cream) with tabs
-**CVE**, **AI**, **Virtualization**, **Hardware**. It fetches `news.json` at runtime and
+**CVE**, **Security**, **AI**, **Virtualization**, **Hardware**. It fetches `news.json` at runtime and
 refreshes every 5 min. Deployed to **GitHub Pages** (Actions source) on **duytpk.me**.
 
 The browser side has no dependencies and no build step: plain HTML, one stylesheet, one script,
@@ -18,13 +18,14 @@ index.html                # News page
 404.html                  # Uses <base href="/">, because Pages serves it at any path depth
 news.json                 # What the browser fetches; copy of src/data/news.json
 assets/theme.css          # All styles
-assets/index.js           # Fetch, tabs, sort/filter, story rendering
+assets/index.js           # Fetch, tabs, search, filters, story rendering
 public/                   # favicon.svg, CNAME, .nojekyll
 src/data/news.json        # Authoritative feed; the workflow writes here first
-scripts/fetch-news.js     # RSS aggregator (Node 20+, run by CI, only dependency: rss-parser)
+scripts/fetch-news.js     # Builds the feed from RSS, NVD and CISA KEV (Node 20+, only dependency: rss-parser)
+scripts/build-images.js   # Deploy only: WebP copies of story pictures (uses sharp)
 .github/workflows/
   update-news.yml         # Scheduled: fetch-news → commit both news.json files → dispatch deploy
-  deploy.yml              # Assembles _site/ from static files → Pages
+  deploy.yml              # Assembles _site/ from static files, resizes pictures → Pages
 ```
 
 The masthead, footer and `<head>` are duplicated in the two HTML pages on purpose: sharing them
@@ -38,13 +39,17 @@ Light theme only. Colours are CSS variables in `assets/theme.css :root`.
 
 - **Structure comes from thin rules and whitespace.** No filled cards, rounded corners, pills or shadows.
 - **Colours**: `--page` `#fdfbf0`, `--ink` `#1f3a2c`, `--ink-soft` `#456050`, `--line` `#d8dcc6`, `--accent` `#2c6a41`.
-  Non-green colours carry meaning only: `--sev-*` for severity text.
+  Non-green colours carry meaning only: `--sev-*` for severity text, `--bar-*` for the severity bar
+  (one hue from dark to light, because severity is ordered).
 - **Type**: Prata for headlines, logo and page titles. It has one weight, so it is thickened with
   `-webkit-text-stroke`, never bold. EB Garamond for everything else; it runs small, keep text at
   16px or larger. IBM Plex Mono only for CVE IDs (`.cve-id`). Sentence case, no all-caps labels.
-- **News layout**: `.front` (lead + `SIDE_COUNT` secondary stories), then `.feed` with one `.row` per story.
+- **News layout**: `.front` (lead + secondary stories), then `.feed` with one `.row` per story.
   Headlines are always links; lead and feed stories also get a "Read on <source>" link (`.read-on`).
-  Secondary stories stay headline-only so that column matches the lead's height.
+  Secondary stories stay headline-only so that column roughly matches the lead's height
+  (`SIDE_COUNT`, or `SIDE_COUNT_IMAGE` when the lead has a picture).
+- **Pictures**: the lead and the feed rows show one; the secondary stories and the CVE tab do not. Rows only
+  use `thumb`, the small copy made at deploy time, never the original (some are over 4 MB).
 - **Tabs** are underlined, styled from `aria-selected` — JS only sets the attribute, never classes.
 
 ---
@@ -53,23 +58,26 @@ Light theme only. Colours are CSS variables in `assets/theme.css :root`.
 
 - `scripts/fetch-news.js` writes `src/data/news.json`; `update-news.yml` copies it to the root
   `news.json` and commits both; `deploy.yml` copies it into `_site/`.
-- To change RSS sources, edit `SOURCES` in the script. Each entry needs `{ category, name, url, limit }`.
+- To change RSS sources, edit `SOURCES`. Each entry needs `{ category, name, url, keep }`; `keep` caps the
+  stories held per source so one busy site cannot fill a tab. Removing a source also drops its stored stories.
   A new category also needs an entry in `CATEGORIES` and a `data-tab` button in `index.html`.
-- Each category keeps its newest `MAX_ITEMS` stories. The browser relies on that newest-first order.
-- One failing feed is skipped. If every feed fails, nothing is written and the run exits 1.
+- RSS items: `{ title, link, source, isoDate, contentSnippet, image, added }`, newest first, at most
+  `MAX_AGE_DAYS` old. A missing image or summary is read once from the story page (`og:` tags).
+- `added` is when the site first listed an item. The browser compares it with the previous visit
+  (`localStorage` key `duytpk-hub:visit`) to mark stories as new.
+- A failing source keeps its stored stories. If everything fails, nothing is written and the run exits 1.
 - The script forces `process.exit(0)` at the end — keep this; `rss-parser` leaves keep-alive
   sockets open which would hang CI.
 
-### CVE feed specifics
+### CVEs
 
-- The `cve` category uses a **single source**: `https://cvefeed.io/rssfeed/latest.xml` with `limit: 50`.
-- CVE items carry two extra fields beyond the standard schema:
-  - `cveScore` — CVSS as a float (e.g. `9.8`), or `null` if not yet scored.
-  - `cveSeverity` — severity string: `CRITICAL` / `HIGH` / `MEDIUM` / `LOW` / `NA`.
-- `parseCVEFields()` in `fetch-news.js` uses a primary regex + fallback pattern + CVSS threshold
-  derivation to extract these fields. If none match, it logs a debug sample to stdout so CI can
-  diagnose format changes from cvefeed.io.
-- Items without a publish date get `isoDate: null` and sort to the bottom (not the top).
+- New CVEs come from the **NVD API**, queried over the last `CVE_WINDOW_DAYS`, so late workflow runs miss nothing.
+  Exploited ones come from **CISA KEV** (last `KEV_WINDOW_DAYS`); their date is the day CISA listed them.
+- NVD has no titles: they come from KEV or the cve.org record, and are reused from the stored feed on later runs.
+- Stored order is by notability: exploited, Critical, High, capped at `CVE_MAX`. Medium and Low CVEs are
+  only counted, in `cveStats`.
+- Extra fields: `cveScore` (float or `null`), `cveSeverity` (`CRITICAL`…`LOW`, `NA`), `exploited`.
+- EPSS was tried and left out: new CVEs all score about the same.
 
 ### CVE severity (browser)
 
@@ -83,6 +91,10 @@ Light theme only. Colours are CSS variables in `assets/theme.css :root`.
 - `update-news.yml` is scheduled hourly, but GitHub delays or skips many runs (gaps of several hours are normal).
 - `deploy.yml` copies `*.html`, `assets/`, `public/`, `CNAME` and the feed into `_site/`. New HTML pages
   at the repo root need no workflow change.
+- Pictures: `deploy.yml` runs `build-images.js` on `_site/`. It writes `_site/images/` and changes `image` and `thumb`
+  in `_site/news.json` only, so the committed feed keeps the original URLs and a local preview has no row thumbnails.
+  The folder is kept in the Actions cache, never in git. `sharp` is installed and pinned in `deploy.yml`, not in
+  `package.json`. If the step fails, the site deploys without thumbnails.
 - One-time setup: **Settings → Pages → Source = GitHub Actions**. No extra secrets needed.
 
 ## Git workflow
@@ -102,6 +114,6 @@ git fetch origin && git rebase origin/main
 - Feed content is untrusted: pass every value through `esc()` before it goes into `innerHTML`.
   The feed script only lets `http(s)` links through.
 - Any `setInterval` must be stored and cleared on `beforeunload`.
-- `renderList()` redraws stories only; `renderNews()` also redraws the sort/source control. A refresh
+- `renderList()` redraws stories only; `renderNews()` also redraws the filters and CVE numbers. A refresh
   that brings the same `updatedAt` does not touch the page.
-- Named constants for magic numbers: `MS_HOUR`, `REFRESH_MS`, `SNIPPET_MAX`, `SIDE_COUNT`.
+- Named constants for magic numbers: see the top of `assets/index.js` and `scripts/fetch-news.js`.

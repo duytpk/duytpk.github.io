@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fdfbf0" />
-  <meta name="description" content="DuyTPK's hub — the latest CVEs plus AI, virtualization and hardware news." />
+  <meta name="description" content="DuyTPK's hub — notable CVEs plus security, AI, virtualization and hardware news." />
   <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
   <title>DuyTPK's hub</title>
 
@@ -29,16 +29,22 @@
     <button id="sync-btn" type="button" class="btn">Refresh</button>
   </header>
 
-  <!-- Section tabs (left) + sort / source control (right, populated by index.js) -->
+  <div class="tabs" role="tablist" aria-label="News sections">
+    <button data-tab="cve" type="button" role="tab" aria-selected="true" class="tab">CVE <span class="tab-count"></span></button>
+    <button data-tab="security" type="button" role="tab" aria-selected="false" class="tab">Security <span class="tab-count"></span></button>
+    <button data-tab="ai" type="button" role="tab" aria-selected="false" class="tab">AI <span class="tab-count"></span></button>
+    <button data-tab="virtualization" type="button" role="tab" aria-selected="false" class="tab">Virtualization <span class="tab-count"></span></button>
+    <button data-tab="hardware" type="button" role="tab" aria-selected="false" class="tab">Hardware <span class="tab-count"></span></button>
+  </div>
+
+  <!-- Search (left) + filters for the current tab (right, populated by index.js) -->
   <div class="toolbar">
-    <div class="tabs" role="tablist" aria-label="News sections">
-      <button data-tab="cve" type="button" role="tab" aria-selected="true" class="tab">CVE <span class="tab-count"></span></button>
-      <button data-tab="ai" type="button" role="tab" aria-selected="false" class="tab">AI <span class="tab-count"></span></button>
-      <button data-tab="virtualization" type="button" role="tab" aria-selected="false" class="tab">Virtualization <span class="tab-count"></span></button>
-      <button data-tab="hardware" type="button" role="tab" aria-selected="false" class="tab">Hardware <span class="tab-count"></span></button>
-    </div>
+    <input id="search" type="search" class="field" placeholder="Search this section" aria-label="Search this section" autocomplete="off" />
     <div id="control-bar"></div>
   </div>
+
+  <!-- CVE numbers for the last 24 hours (populated by index.js, CVE tab only) -->
+  <section id="cve-stats" aria-label="New CVEs in the last 24 hours" hidden></section>
 
   <!-- Lead, secondary column and feed (populated by index.js) -->
   <div id="news-list"><p class="message">Loading…</p></div>

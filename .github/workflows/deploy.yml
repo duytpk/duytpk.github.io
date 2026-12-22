@@ -26,6 +26,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
       # Assemble the static site into _site/ so we deploy only what's needed.
       - name: Prepare static site
         run: |
@@ -46,6 +51,22 @@ jobs:
           # GitHub Pages config files
           cp public/CNAME  _site/CNAME
           touch _site/.nojekyll
+
+      # Resized pictures from earlier deploys, so only new ones are downloaded
+      - name: Restore pictures
+        uses: actions/cache@v4
+        with:
+          path: _site/images
+          key: images-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: images-
+
+      # If this fails the site still deploys, without feed thumbnails
+      - name: Resize story pictures
+        continue-on-error: true
+        timeout-minutes: 6
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts --omit=dev sharp@0.35.6
+          node scripts/build-images.js _site
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
