@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-24T16:56:43.368Z",
+  "updatedAt": "2026-12-24T21:47:49.968Z",
   "cveStats": {
-    "total": 480,
+    "total": 366,
     "exploited": 44,
     "exploitedDays": 14,
-    "CRITICAL": 27,
-    "HIGH": 164,
-    "MEDIUM": 221,
-    "LOW": 16,
-    "NA": 52
+    "CRITICAL": 21,
+    "HIGH": 102,
+    "MEDIUM": 199,
+    "LOW": 17,
+    "NA": 27
   },
   "feeds": {
     "cve": [
@@ -495,6 +495,26 @@
         "cveSeverity": "CRITICAL",
         "exploited": true,
         "added": "2026-12-22T09:03:21.548Z"
+      },
+      {
+        "title": "CVE-2026-159564 - Argo CD 2.1.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 RCE via Kustomize Helm releaseName",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159564",
+        "source": "NVD",
+        "isoDate": "2026-12-24T21:18:05.987Z",
+        "contentSnippet": "Argo CD from 2.1.0 before 3.4.19, 3.5.13, and 3.6.7 contains an argument injection vulnerability that allows authenticated users with applications,get permission to execute commands in repo-server via a Kustomize helmCharts releaseName. Attackers can upload a Kustomization throug",
+        "cveScore": 9.9,
+        "cveSeverity": "CRITICAL",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159562 - Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 RCE via Symlinks into .git",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159562",
+        "source": "NVD",
+        "isoDate": "2026-12-24T21:18:05.800Z",
+        "contentSnippet": "Argo CD 1.8.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 lets the repo-server, and the commit-server when the Source Hydrator is enabled, follow committed symbolic links into their clone's .git directory because the symlink check does not reject links into .git. A",
+        "cveScore": 9.9,
+        "cveSeverity": "CRITICAL",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
         "title": "CVE-2026-159443 - facileManager before 6.0.11 Unauthenticated SQL Injection via admin-servers.php",
@@ -2137,144 +2157,204 @@
         "added": "2026-12-22T09:03:21.548Z"
       },
       {
-        "title": "CVE-2026-87751 - WooCommerce Live Preview < 3.0.0 - Unauthenticated Arbitrary File Upload",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-87751",
+        "title": "CVE-2026-159580 - Argo CD 2.8.0 before 2.10.0 Secret Exfiltration via ApplicationSet Pull Request Generator",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159580",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:19:11.540Z",
-        "contentSnippet": "The WooCommerce Live Preview WordPress plugin before 3.0.0 does not validate the type or extension of uploaded files before writing them to a publicly accessible directory, allowing unauthenticated users to upload arbitrary files, including PHP ones, and run code on the server. O",
-        "cveScore": 9.8,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T08:16:02.095Z"
+        "isoDate": "2026-12-24T21:18:09.010Z",
+        "contentSnippet": "Argo CD from 2.8.0 before 2.10.0 fails to enforce the --allowed-scm-providers allowlist for Bitbucket Cloud and Azure DevOps pull request generators. Non-admin users who can manage ApplicationSets can point generators at attacker-controlled hosts with a tokenRef to leak secrets l",
+        "cveScore": 8.5,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-86704 - PasswordFree < 1.1.8 - Unauthenticated Authentication Bypass via 'userId' Parameter",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-86704",
+        "title": "CVE-2026-159579 - Argo CD 2.4.0 before 3.3.19, 3.4.0 before 3.4.13, 3.5.0 before 3.5.7, and 3.6.0 pre-releases Credential Exposure via ApplicationSet Cluster Generator",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159579",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:19:11.207Z",
-        "contentSnippet": "The PasswordFree WordPress plugin before 1.1.8 does not correctly verify the login code on one of its REST routes, allowing unauthenticated attackers to obtain a session for any user of the site, including administrators.",
-        "cveScore": 9.8,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T08:16:02.095Z"
+        "isoDate": "2026-12-24T21:18:08.827Z",
+        "contentSnippet": "Argo CD 2.4.0 and later 2.x versions, 3.x before 3.3.19, 3.4.x before 3.4.13, 3.5.x before 3.5.7, and 3.6.0 pre-releases expose cluster credentials because the ApplicationSet cluster generator passes the kubectl.kubernetes.io/last-applied-configuration annotation of cluster Secre",
+        "cveScore": 7.7,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-85269 - Remote Code Execution in Dataproc Metastore via Unsafe Kryo Deserialization",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-85269",
+        "title": "CVE-2026-159577 - Argo CD 0.4.0 before 3.1.0 Unauthenticated DoS via /api/webhook",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159577",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:19:11.063Z",
-        "contentSnippet": "A Deserialization of Untrusted Data vulnerability in the Thrift metastore expression processing component in Google Cloud Dataproc Metastore (2.3.6 and 3.1.2) prior to 2026-11-26 and Cloud Dataproc (2.3) image versions prior to 2.3.42 on Google Cloud Platform allows an unauthenti",
-        "cveScore": 9.3,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:08.470Z",
+        "contentSnippet": "Argo CD from 0.4.0 before 3.1.0 contains an improper array index validation in getURLRegex in util/webhook, which indexes past the end of an empty string when a webhook push event's repository URL has no path. Unauthenticated attackers can send a single unsigned push event to /ap",
+        "cveScore": 7.5,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-156489 - Message template injection in the MCP integration",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156489",
+        "title": "CVE-2026-159576 - Argo CD 2.8.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 ApplicationSet Delete API Namespace Restriction Bypass",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159576",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:18:58.950Z",
-        "contentSnippet": "When an application instrumented with logfire.instrument_mcp() from the Logfire Python SDK calls a tool of an MCP server, the name of the tool is used as part of the message template of the created span. As this name is provided by the MCP server, the message template used by Log",
-        "cveScore": 9.2,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:08.280Z",
+        "contentSnippet": "Argo CD 2.8.0 before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 contains an authorization bypass because the API server's ApplicationSet delete endpoint skips the allowed-namespace check that the other ApplicationSet endpoints enforce. Authenticated users with application",
+        "cveScore": 7.1,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-156488 - Message template injection in the logging, Loguru and structlog integrations",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156488",
+        "title": "CVE-2026-159572 - Argo CD 2.4.0 before 3.3.16, 3.4.0 before 3.4.11, 3.5.0 before 3.5.5, and 3.6.0-rc1 before 3.6.0-rc3 Path Traversal via Symlinks in Tar Extraction",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159572",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:18:58.757Z",
-        "contentSnippet": "When an application logs a user-controlled mapping through the LogfireLoggingHandler of the Logfire Python SDK, as in logger.info('signup from %(username)s', json_body), the keys of the mapping can overwrite the attributes the handler uses internally. As a result, the message tem",
-        "cveScore": 9.2,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:07.510Z",
+        "contentSnippet": "Argo CD 2.4.0 and later 2.x releases, 3.x before 3.3.16, 3.4.x before 3.4.11, 3.5.x before 3.5.5, and 3.6.0-rc1 and 3.6.0-rc2 contain a path traversal in tar extraction because entry paths are checked textually without resolving symlinks created by earlier entries. Authenticated ",
+        "cveScore": 8.5,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-155815 - mcp-python-interpreter through 1.2.5 Unauthenticated Remote Code Execution via HTTP Transport",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155815",
+        "title": "CVE-2026-159571 - Argo CD 2.9.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 Header Spoofing via Proxy Extensions",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159571",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:18:57.693Z",
-        "contentSnippet": "mcp-python-interpreter versions 1.2.4 through 1.2.5 contain a missing authentication vulnerability in the streamable-http and sse transports, which bind to 0.0.0.0:8000 by default and expose the run_python_code tool without any authentication. The run_python_code tool passes call",
-        "cveScore": 9.8,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:07.323Z",
+        "contentSnippet": "Argo CD from 2.9.0 before 3.4.19, 3.5.13, and 3.6.7 forwards client-supplied identity and target cluster headers to proxy extension backends when it lacks its own values. Authenticated users, including local accounts without groups, can forge Argocd-User-Groups or Argocd-Target-C",
+        "cveScore": 8.2,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-150277 - Reitti has Stored XSS via Shared Map Style Names Leads to Admin Takeover and Data Destruction",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-150277",
+        "title": "CVE-2026-159570 - Argo CD 2.14.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 Authorization Bypass via Repository Create Upsert",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159570",
         "source": "NVD",
-        "isoDate": "2026-12-21T19:18:53.797Z",
-        "contentSnippet": "Reitti is a personal location tracking and analysis application. Reitti allows users to create custom map styles. Prior to version 5.8.0, two independent flaws combine into a complete attack chain. First, missing authorization check on the `shared` parameter.`MapStylesSettingsCon",
-        "cveScore": 9,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:07.140Z",
+        "contentSnippet": "Argo CD 2.x from 2.14.0, 3.x before 3.4.15, 3.5.x before 3.5.9, and 3.6.x before 3.6.3 contain an authorization flaw where a repository or write repository create request with the upsert option overwrites an existing repository while checking only the create permission, not updat",
+        "cveScore": 7.7,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-156789 - Interceptor before 2.1.2 Missing WebSocket Origin Validation via Daemon Control Port",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156789",
+        "title": "CVE-2026-159568 - Argo CD 1.2.0 before 3.4.19, 3.5.0 before 3.5.13, and 3.6.0 before 3.6.7 Stored XSS via /api/badge",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159568",
         "source": "NVD",
-        "isoDate": "2026-12-21T18:20:27.737Z",
-        "contentSnippet": "Interceptor before 2.1.2 contains a missing origin validation vulnerability in startWsServer that allows remote attackers to control the browser extension by connecting to daemon WebSocket port 19222 without Origin checks or credentials. Attackers can lure users to a malicious we",
-        "cveScore": 9.3,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:06.773Z",
+        "contentSnippet": "Argo CD from 1.2.0 before 3.4.19, 3.5.x before 3.5.13, and 3.6.x before 3.6.7 contains a stored cross-site scripting vulnerability in the unauthenticated /api/badge endpoint, which inserts Application health status, sync status, and revision fields into the badge SVG without esca",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-155390 - Fireshare: Authenticated SSRF via app/server/fireshare/api/games",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155390",
+        "title": "CVE-2026-159566 - Argo CD 0.5.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 Unauthenticated DoS via Repository API",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159566",
         "source": "NVD",
-        "isoDate": "2026-12-21T18:19:58.233Z",
-        "contentSnippet": "Fireshare facilitates self-hosted media and link sharing. Prior to version 1.7.9, an SSRF vulnerability where logged-in people can direct the server to send GET requests to arbitrary IP addresses or websites and even obtain the info downloaded through a separate API call, causing",
-        "cveScore": 9.1,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T21:18:06.407Z",
+        "contentSnippet": "Argo CD from 0.5.0 before 3.4.15, 3.5.0 before 3.5.9, and 3.6.0 before 3.6.3 contains a nil pointer dereference in argocd-server's pre-authentication repository URL rewriting, allowing unauthenticated attackers to crash the process via repository API requests missing the reposito",
+        "cveScore": 7.5,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-155389 - Fireshare: Unauthenticated LDAP Injection in app/server/fireshare/auth.py",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155389",
+        "title": "CVE-2026-159594 - Bluez: bluez: heap buffer overflow in `encode_pdu()` via integer overflow",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159594",
         "source": "NVD",
-        "isoDate": "2026-12-21T18:19:58.050Z",
-        "contentSnippet": "Fireshare facilitates self-hosted media and link sharing. Prior to version 1.7.8, an unauthenticated LDAP Injection in app/server/fireshare/auth.py for the username field, allowing authentication bypass and directory enumeration. This issue has been patched in version 1.7.8.",
-        "cveScore": 9.8,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T20:19:30.677Z",
+        "contentSnippet": "A flaw was found in bluez. An integer overflow exists in encode_pdu() within src/shared/att.c when calculating the outgoing Attribute Protocol (ATT) PDU size for signed writes. When processing a large payload length, the uint16_t accumulator wraps, causing memory allocation based",
+        "cveScore": 7.4,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-154685 - Joomla Extension - joomcoder.com - Privilege escalation through user group selection in Register field in JoomCCK extension 1.0-6.4.4",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154685",
+        "title": "CVE-2026-159283 - Canner WrenAI GenBI Classic wren-ui projectResolver.ts saveDataSource missing authentication",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159283",
         "source": "NVD",
-        "isoDate": "2026-12-21T17:18:15.467Z",
-        "contentSnippet": "Joomla Extension - joomcoder.com - Privilege escalation through user group selection in Register field in JoomCCK extension 1.0-6.4.4 - The Register field of the Extended version accepted the user group of a new account from the request, allowing unauthenticated users to register",
-        "cveScore": 9.3,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T20:19:30.393Z",
+        "contentSnippet": "A vulnerability was identified in Canner WrenAI GenBI Classic up to 0.29.2. Affected by this vulnerability is the function saveDataSource of the file wren-ui/src/apollo/server/resolvers/projectResolver.ts of the component wren-ui. The manipulation leads to missing authentication.",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-154684 - Joomla Extension - joomcoder.com - Unauthenticated SQL injection in Multi-level select and Geo fields in JoomCCK extension 1.0-6.4.4",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154684",
+        "title": "CVE-2026-124757 - Needrestart: needrestart: local privilege escalation",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-124757",
         "source": "NVD",
-        "isoDate": "2026-12-21T17:18:15.337Z",
-        "contentSnippet": "Joomla Extension - joomcoder.com - Unauthenticated SQL injection in Multi-level select and Geo fields in JoomCCK extension 1.0-6.4.4 - Methods of the Multi-level select field and the Geo field of the Extended version could be called through the field AJAX endpoints without a perm",
-        "cveScore": 9.3,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T20:19:24.250Z",
+        "contentSnippet": "A flaw was found in needrestart. An unprivileged local attacker can exploit this vulnerability to achieve privilege escalation and execute arbitrary commands with root privileges. The issue stems from unanchored control group (cgroup) path matching, which allows a local user to s",
+        "cveScore": 7.8,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-154683 - Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154683",
+        "title": "CVE-2026-159274 - alldatacenter alldata data-dts DatasourceQueryServiceImpl.java getColumnNames sql injection",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159274",
         "source": "NVD",
-        "isoDate": "2026-12-21T17:18:15.157Z",
-        "contentSnippet": "Joomla Extension - joomcoder.com - Unauthenticated OS command injection in Audio field in JoomCCK extension 1.0-6.4.4 - The file conversion method of the Audio field could be called through the field AJAX endpoints without a permission check and passed a file name to the shell wi",
-        "cveScore": 9.3,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T19:18:25.660Z",
+        "contentSnippet": "A flaw has been found in alldatacenter alldata up to 0.7.1. The impacted element is the function getColumnsByQuerySql/getColumnNames of the file DatasourceQueryServiceImpl.java of the component data-dts. This manipulation of the argument querySql/tableName causes sql injection. T",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
-        "title": "CVE-2026-154392 - Nexus Repository 3 - Bearer Tokens Not Revoked on User Deletion",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154392",
+        "title": "CVE-2026-159552 - In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, unauthenticated clients can cause a service outage related to a loop",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159552",
         "source": "NVD",
-        "isoDate": "2026-12-21T17:18:12.727Z",
-        "contentSnippet": "Nexus Repository 3 does not properly invalidate format-specific bearer tokens when a local user account is deleted. If an account with the same user ID is created later, a token issued for the deleted account can authenticate as the new account and gain its privileges.",
-        "cveScore": 9.1,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T18:19:06.917Z",
+        "contentSnippet": "In ProFTPD through 1.3.9g and 1.3.10rc1 through 1.3.10rc7, unauthenticated clients can cause a service outage related to a loop. mod_ban (contrib/mod_ban.c) does not detect that its ban list or ban event list (512 entries each) is full: ban_list_add() and ban_event_list_add() com",
+        "cveScore": 7.5,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159548 - Ptp-operator: ptp-operator: potential privilege escalation due to olmv0 rbac role aggregation",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159548",
+        "source": "NVD",
+        "isoDate": "2026-12-24T18:19:06.377Z",
+        "contentSnippet": "A flaw was found in the OpenShift PTP Operator. When OLMv0 role aggregation is enabled, a user with namespace edit or admin can create or update PTP custom resources that the operator reconciles with elevated privileges. On affected OpenShift 4.12 through 4.15 streams, those reso",
+        "cveScore": 8.8,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159272 - bensonarts GalleryCMS Session Authentication config.php hard-coded key",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159272",
+        "source": "NVD",
+        "isoDate": "2026-12-24T18:19:06.060Z",
+        "contentSnippet": "A security vulnerability has been detected in bensonarts GalleryCMS 2.0. Impacted is an unknown function of the file application/config/config.php of the component Session Authentication. The manipulation leads to use of hard-coded cryptographic key . It is possible to initiate t",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159537 - Argo CD 2.8.0 before 3.4.15, 3.5.0 before 3.5.9 and 3.6.0 before 3.6.3 Stored XSS via Helm Chart Home URL",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159537",
+        "source": "NVD",
+        "isoDate": "2026-12-24T17:18:06.523Z",
+        "contentSnippet": "Argo CD 2.8.0 before 3.4.15, 3.5.0 before 3.5.9 and 3.6.0 before 3.6.3 contains a stored cross-site scripting vulnerability because the web UI opens the Chart.yaml home URL without scheme validation. Attackers controlling an allowed Helm chart repository can set home to a javascr",
+        "cveScore": 8.1,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159271 - the-book-group_admin edu_mall_java_api edu-mall_orderField-sql-injection_EN.md sql injection",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159271",
+        "source": "NVD",
+        "isoDate": "2026-12-24T17:18:06.073Z",
+        "contentSnippet": "A weakness has been identified in the-book-group_admin edu_mall_java_api up to 20261211. This issue affects some unknown processing of the file edu-mall_orderField-sql-injection_EN.md. Executing a manipulation of the argument orderField can lead to sql injection. The attack may b",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159270 - alldatacenter alldata service-data-dts JobInfoController.java execute os command injection",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159270",
+        "source": "NVD",
+        "isoDate": "2026-12-24T17:18:05.780Z",
+        "contentSnippet": "A security flaw has been discovered in alldatacenter alldata up to 0.7.1. This vulnerability affects the function add/execute of the file JobInfoController.java of the component service-data-dts. Performing a manipulation of the argument glueType/glueSource results in os command ",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "CVE-2026-159269 - SepineTam mcp-for-stata stata_do do.py _execute_windows_with_monitors os command injection",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159269",
+        "source": "NVD",
+        "isoDate": "2026-12-24T17:18:05.483Z",
+        "contentSnippet": "A vulnerability was identified in SepineTam mcp-for-stata up to 1.22.0. This affects the function _execute_windows/_execute_windows_with_monitors of the file src/stata_mcp/stata/stata_do/do.py of the component stata_do. Such manipulation of the argument dofile_path leads to os co",
+        "cveScore": 7.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T21:47:49.968Z"
       },
       {
         "title": "CVE-2026-159511 - Rebacklogs before 4.3.5 Missing Authorization in Ticket, Sprint, Status Controllers",
@@ -2975,89 +3055,18 @@
         "cveScore": 8.3,
         "cveSeverity": "HIGH",
         "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-159139 - Dagu before 2.29.0 OS Command Injection via params and preconditions eval",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159139",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:17.737Z",
-        "contentSnippet": "Dagu before 2.29.0 contains an OS command injection vulnerability in internal/cmn/value/pipeline.go that allows operator-role attackers to execute commands by supplying command substitutions in expanded values. Attackers can pass backticks or $(...) in DAG parameters or step outp",
-        "cveScore": 8.8,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-159134 - pdf-reader through 2.17.0 Denial of Service via Nested Form XObject Fan-Out",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159134",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:16.607Z",
-        "contentSnippet": "pdf-reader through 2.17.0 contains an inefficient algorithmic complexity vulnerability in text extraction that allows attackers to exhaust CPU by supplying nested form XObjects. Attackers can craft a small PDF where each form XObject draws the next twice, making Page#text perform",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-159133 - GoClaw 3.15.0-beta.44 through 3.15.0-beta.362 Privilege Escalation via Browser Pairing",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159133",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:16.423Z",
-        "contentSnippet": "GoClaw 3.15.0-beta.44 through 3.15.0-beta.362 contains an improper privilege management vulnerability in RoleFromTenantRole() that maps tenant owners to deployment-wide RoleOwner. Attackers owning one tenant can log in through a paired browser to gain deployment owner privileges,",
-        "cveScore": 8.1,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-159132 - GoClaw 3.15.0-beta.44 through 3.15.0-beta.362 Authorization Bypass via Paired Browser Reconnect",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159132",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:16.240Z",
-        "contentSnippet": "GoClaw 3.15.0-beta.44 through 3.15.0-beta.362 contains an authorization bypass vulnerability that allows paired browser holders to impersonate users by supplying arbitrary user IDs. Attackers can send a known user_id on WebSocket reconnect or the X-GoClaw-User-Id header to act wi",
-        "cveScore": 8.1,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-159131 - Reva 2.40.0 before 2.46.9 and 2.47.0 before 2.52.0 Unauthenticated SSRF via /sciencemesh/discover",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159131",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:15.980Z",
-        "contentSnippet": "Reva 2.40.0 before 2.46.9 and 2.47.0 before 2.52.0 contains an unauthenticated server-side request forgery vulnerability in wayfHandler.DiscoverProvider() via the domain field of POST /sciencemesh/discover requests. Attackers can force requests to loopback, private or link-local ",
-        "cveScore": 7.2,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-154691 - Open WebUI: A crafted chat link can run script in a signed-in user's session via a prompt input variable",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154691",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:13.093Z",
-        "contentSnippet": "Open WebUI is a self-hosted artificial intelligence platform designed to operate entirely offline. Starting in version 0.6.16 and prior to version 0.12.4, the chat Input Variables form assigns arbitrary prompt-variable properties to browser form inputs, allowing script execution ",
-        "cveScore": 8.1,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-108393 - dd-plist: Excessive memory allocation and integer overflow in binary property list parser",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-108393",
-        "source": "NVD",
-        "isoDate": "2026-12-24T00:19:11.520Z",
-        "contentSnippet": "dd-plist is a java library providing support for ASCII, XML and binary property lists. In versions before 1.30, Applications that parse untrusted binary property lists with dd-plist can suffer denial of service because the parser trusts declared element counts and data lengths wh",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
-      },
-      {
-        "title": "CVE-2026-55560 - WsgiDAV: Intermediate-symlink escape bypasses FilesystemProvider containment",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-55560",
-        "source": "NVD",
-        "isoDate": "2026-12-23T22:19:21.340Z",
-        "contentSnippet": "WsgiDAV is a generic and extendable WebDAV server based on WSGI. Prior to 4.3.5, FilesystemProvider in wsgidav/fs_dav_provider.py performs a lexical root-containment check with os.path.abspath and, when follow_symlinks is false, checks only whether the leaf path component is a sy",
-        "cveScore": 7.4,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-24T02:05:54.055Z"
       }
     ],
     "security": [
+      {
+        "title": "Singapore healthcare data breach impacts 1.1 million people",
+        "link": "https://www.bleepingcomputer.com/news/security/singapore-healthcare-data-breach-impacts-11-million-people/",
+        "source": "BleepingComputer",
+        "isoDate": "2026-12-24T20:35:45.000Z",
+        "contentSnippet": "Singapore's NHG Health has disclosed a data breach affecting approximately 1.1 million people, with the country's health minister indicating that threat actors may have used AI tools in the attack. [...]",
+        "added": "2026-12-24T21:47:49.968Z",
+        "image": "https://www.bleepstatic.com/content/hl-images/2022/08/22/healthcare-cyber.jpg"
+      },
       {
         "title": "KFC Japan warns of data breach affecting up to 17.45 million customers",
         "link": "https://www.bleepingcomputer.com/news/security/kfc-japan-warns-of-data-breach-affecting-up-to-1745-million-customers/",
@@ -3736,6 +3745,15 @@
     ],
     "ai": [
       {
+        "title": "The Death of Human Code Review? — Greptile CEO Daksh Gupta",
+        "link": "https://latent.space/p/greptile/",
+        "source": "Latent Space",
+        "isoDate": "2026-12-24T19:22:22.000Z",
+        "contentSnippet": "Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong. If you can, watch the annotated episode on YouTube to...",
+        "image": "https://i.ytimg.com/vi/-qR0XiuQCDo/maxresdefault.jpg",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
         "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
         "link": "https://latent.space/p/ainews-agent-oversight/",
         "source": "Latent Space",
@@ -4375,15 +4393,6 @@
         "added": "2026-12-22T09:03:21.548Z"
       },
       {
-        "title": "[AINews] GPT-6.3 Unshreds Paper and Shreds Minds",
-        "link": "https://latent.space/p/ainews-template-substack-style-bd107cc9b44bc123/",
-        "source": "Latent Space",
-        "isoDate": "2026-12-16T05:10:37.000Z",
-        "contentSnippet": "December 15, 2026 — Four documents in 20 minutes. What happens if you leave a few pieces out?",
-        "added": "2026-12-22T09:03:21.548Z",
-        "image": "https://latent.space/og/card/post/ainews-template-substack-style-bd107cc9b44bc123/5bad35fa05860a34526bfdc067eef2c8d4c512513bba81283835bc69c04a77bc.png"
-      },
-      {
         "title": "How Deutsche Telekom turns conversation into connection",
         "link": "https://openai.com/business/customer-stories/deutsche-telekom-iaw",
         "source": "OpenAI",
@@ -4637,6 +4646,15 @@
       }
     ],
     "virtualization": [
+      {
+        "title": "How to build your own DBaaS",
+        "link": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas/",
+        "source": "CNCF",
+        "isoDate": "2026-12-24T20:24:41.000Z",
+        "contentSnippet": "First of all, we need to understand why users decide to use fully managed databases delivered by hyperscalers or managed service providers. There are a lot of perks, including reduced operational overhead, automated backups, built-in high...",
+        "added": "2026-12-24T21:47:49.968Z",
+        "image": "https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-17.jpg"
+      },
       {
         "title": "5 Popular Self-Hosted Apps People Are Replacing In Home Labs in 2027",
         "link": "https://www.virtualizationhowto.com/2026/12/5-popular-self-hosted-apps-people-are-replacing-in-home-labs-in-2027/",
@@ -4969,15 +4987,6 @@
         "contentSnippet": "Security fixes for the Xen hypervisor and the dom0 kernel, including a critical one on AMD hosts, plus fixes and improvements all across the platform, from storage to XAPI and XO Lite.",
         "image": "https://images.unsplash.com/photo-1605100673524-394e344c5c5b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDR8fGZyb3N0JTIwb24lMjB3aW5kb3d8ZW58MHx8fHwxNzk3MzU4NzIzfDA&ixlib=rb-4.1.0&q=80&w=2000",
         "added": "2026-12-22T09:03:21.548Z"
-      },
-      {
-        "title": "What’s on the agenda in Barcelona? The KubeCon + CloudNativeCon Europe 2027 schedule is live",
-        "link": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live/",
-        "source": "CNCF",
-        "isoDate": "2026-12-15T16:27:28.000Z",
-        "contentSnippet": "What happens when AI agents become another workload that platform teams need to manage? How do we balance the growing demand for compute with the realities of infrastructure costs? And how do we maintain trust and...",
-        "added": "2026-12-22T09:03:21.548Z",
-        "image": "https://www.cncf.io/wp-content/uploads/2026/12/Blog-Default-16.jpg"
       },
       {
         "title": "Is This the Ultimate Home Lab DNS HA Setup With Just Two LXCs?",
@@ -5360,7 +5369,52 @@
     ],
     "hardware": [
       {
-        "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage — new driver ships alongside improvements for SLC drives to Windows Insiders",
+        "title": "Nvidia AI chips hit glut in the wake of fresh US government restrictions — used market shocked with fewer customers to buy servers",
+        "link": "https://www.tomshardware.com/pc-components/gpus/nvidia-ai-chips-hit-glut-in-the-wake-of-fresh-us-government-restrictions-used-market-shocked-with-fewer-customers-to-buy-servers",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-24T21:30:00.000Z",
+        "contentSnippet": "New government restrictions on AI chip exports have created a sudden high-supply window for Nvidia chips, disrupting operations for resellers and brokers who'd export chips to Chinese companies.",
+        "image": "https://cdn.mos.cms.futurecdn.net/9s4UsdKsEMr8jgYi7ejnqS-1920-80.jpg",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "AI tech companies now seek up to 7-year long-term memory supply agreements, report says — customers from mobile, automotive industries also locking down multi-year contracts to secure memory chips",
+        "link": "https://www.tomshardware.com/tech-industry/semiconductors/ai-tech-companies-now-seek-up-to-7-year-long-term-memory-supply-agreements-report-says-customers-from-mobile-automotive-industries-also-locking-down-multi-year-contracts-to-secure-memory-chips",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-24T21:00:00.000Z",
+        "contentSnippet": "AI tech companies want to ensure that they have a continuous supply of memory chips to avoid costly delays for their data center projects because of a lack of supply.",
+        "image": "https://cdn.mos.cms.futurecdn.net/7kzT6AooiLQM6sBGz8YDKg-1920-80.jpg",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "Buyer opens used MSI GTX 1650 to find double-sided tape ‘cooling’ the VRAM chips — uneven strips sit atop leftover thermal pad material",
+        "link": "https://www.tomshardware.com/pc-components/gpus/used-msi-geforce-gtx-1650-teardown-uncovers-double-sided-tape-cooling-the-vram-uneven-strips-sit-atop-worn-thermal-pads",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-24T20:30:00.000Z",
+        "contentSnippet": "A Redditor repasting a second-hand MSI GeForce GTX 1650 Ventus found double-sided tape on the card’s VRAM.",
+        "image": "https://cdn.mos.cms.futurecdn.net/Jy2YSXbQ24V6QaV7hLx5Wn-1920-80.jpg",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "Brand-new Android handhelds ship with up to 60% storage wear, pointing to reused flash in new devices — FlashScope flags Samsung UFS chips from 2021 and 2022",
+        "link": "https://www.tomshardware.com/video-games/handheld-gaming/brand-new-android-handhelds-report-up-to-60-percent-flash-wear-pointing-to-used-flash-in-new-devices-flashscope-flags-samsung-ufs-chips-from-2021-and-2022-in-anbernic-and-mangmi-devices",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-24T20:00:00.000Z",
+        "contentSnippet": "It's not completely clear that this is a problem, so far, but it's also not certain that it isn't.",
+        "image": "https://cdn.mos.cms.futurecdn.net/axaDcaXvvCqeP54Tabc7TF-1920-80.jpg",
+        "added": "2026-12-24T21:47:49.968Z"
+      },
+      {
+        "title": "Running Qwen4-35B-A3B and Meta Glimmer 1.5 on the Apple iMac M6 24GB",
+        "link": "https://www.servethehome.com/running-qwen4-35b-a3b-and-meta-glimmer-1-5-on-the-apple-imac-m6-24gb/",
+        "source": "ServeTheHome",
+        "isoDate": "2026-12-24T18:00:12.000Z",
+        "contentSnippet": "We took Qwen4-35B-A3B and Meta Glimmer 1.5 for a spin on an Apple iMac M6 24GB model to see how they will run",
+        "added": "2026-12-24T21:47:49.968Z",
+        "image": "https://www.servethehome.com/wp-content/uploads/2026/12/Apple-M6-iMac-Screen-3.jpg"
+      },
+      {
+        "title": "Microsoft to bring native NVMe driver to Windows 11, dramatically improving SSD performance and reducing CPU usage — new driver ships alongside improvements for psuedo-SLC drives to Windows Insiders",
         "link": "https://www.tomshardware.com/pc-components/ssds/microsoft-to-bring-native-nvme-driver-to-windows-11-dramatically-improving-ssd-performance-and-reducing-cpu-usage-new-driver-ships-alongside-improvements-for-slc-drives-to-windows-insiders",
         "source": "Tom's Hardware",
         "isoDate": "2026-12-24T16:43:48.000Z",
@@ -5411,42 +5465,6 @@
         "isoDate": "2026-12-24T14:30:00.000Z",
         "contentSnippet": "China remains one of the key markets for wafer fabrication equipment despite tightening export controls.",
         "image": "https://cdn.mos.cms.futurecdn.net/sF5kjc768gySpL2e9YSSqA-1920-80.jpg",
-        "added": "2026-12-24T16:56:43.368Z"
-      },
-      {
-        "title": "Samsung and SK hynix show two routes beyond today’s DRAM limitations",
-        "link": "https://www.tomshardware.com/pc-components/dram/samsung-and-sk-hynix-show-two-routes-beyond-todays-dram-limitations-at-iedm-2026-16-stacked-cells-from-one-a-capacitor-less-cell-from-the-other",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-24T14:20:00.000Z",
-        "contentSnippet": "Samsung stacks DRAM cells 16 tiers high and SK hynix drops the capacitor in two approaches to what comes after today’s memory.",
-        "image": "https://cdn.mos.cms.futurecdn.net/7kzT6AooiLQM6sBGz8YDKg-1920-80.jpg",
-        "added": "2026-12-24T16:56:43.368Z"
-      },
-      {
-        "title": "Annoyed by Gigabyte's automatic OLED monitor dimming, modder fixes feature with a one-byte AI firmware mod",
-        "link": "https://www.tomshardware.com/monitors/gaming-monitors/annoyed-by-gigabytes-automatic-oled-monitor-dimming-modder-fixes-feature-with-a-one-byte-ai-firmware-mod-unlocks-static-control-though-bricking-and-burn-in-risks-remain",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-24T14:10:00.000Z",
-        "contentSnippet": "The custom firmware is based on an older release and has only been tested on one monitor, so owners should consider the potential risks before flashing it.",
-        "image": "https://cdn.mos.cms.futurecdn.net/kDddZ8tE3QwoEvewaoHyQ3-1920-80.jpg",
-        "added": "2026-12-24T16:56:43.368Z"
-      },
-      {
-        "title": "AMD’s decade+ old Piledriver and Excavator CPUs get up to 6.5X performance boosts after AI uncovers code compiler optimizations",
-        "link": "https://www.tomshardware.com/pc-components/cpus/amds-decade-old-piledriver-and-excavator-cpus-get-up-to-6-5x-performance-boosts-after-ai-uncovers-code-compiler-optimizations-pending-ai-assisted-gcc-patches-fix-four-missed-optimizations",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-24T13:50:00.000Z",
-        "contentSnippet": "Developer shares AI-assisted patches for the GCC compiler that can provide an impressive processing performance boost for AMD’s decade+ old Bulldozer family CPUs.",
-        "image": "https://cdn.mos.cms.futurecdn.net/F4CVwAAfSEVdnNoEJ9uqZK-1920-80.jpg",
-        "added": "2026-12-24T16:56:43.368Z"
-      },
-      {
-        "title": "Tiny 'tsundere' AI chatbot runs natively on Casio graphic calculator",
-        "link": "https://www.tomshardware.com/software/programming/tiny-tsundere-ai-chatbot-runs-natively-on-casio-graphic-calculator-chats-at-1-token-per-second-and-has-no-manners-155k-parameter-model-refuses-to-do-math",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-24T13:20:00.000Z",
-        "contentSnippet": "A developer trained a 155,472-parameter \"tsundere\" chatbot from scratch in native 4-bit and ported it to a Casio fx-9750GIII graphing calculator, where it spits out rude and condescending responses at roughly one token per second.",
-        "image": "https://cdn.mos.cms.futurecdn.net/cpXat9TxUH68FfW6Rp2pXH-1920-80.jpg",
         "added": "2026-12-24T16:56:43.368Z"
       },
       {
