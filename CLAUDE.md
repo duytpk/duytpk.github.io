@@ -4,12 +4,12 @@ Guidance for working in this repository.
 
 ## Project
 
-**DuyTPK's hub** — a light, newspaper-style static news page (green ink on cream) with tabs
+**DuyTPK's hub** — a newspaper-style static news page (green ink on cream, or cream on green-black in dark mode) with tabs
 **CVE**, **Security**, **AI**, **Virtualization**, **Hardware**. It fetches `news.json` at runtime and
 refreshes every 5 min. Deployed to **GitHub Pages** (Actions source) on **duytpk.me**.
 
-The browser side has no dependencies and no build step: plain HTML, one stylesheet, one script,
-Google Fonts. Serve it with `python3 -m http.server` (`file://` cannot fetch `news.json`).
+The browser side has no dependencies and no build step: plain HTML, one stylesheet, two scripts
+(`index.js`, `theme.js`), Google Fonts. Serve it with `python3 -m http.server` (`file://` cannot fetch `news.json`).
 
 ## File layout
 
@@ -19,6 +19,7 @@ index.html                # News page
 news.json                 # What the browser fetches; copy of src/data/news.json
 assets/theme.css          # All styles
 assets/index.js           # Fetch, tabs, search, filters, story rendering
+assets/theme.js           # Light/dark switch; loaded in <head> on both pages
 public/                   # favicon.svg, CNAME, .nojekyll
 src/data/news.json        # Authoritative feed; the workflow writes here first
 scripts/fetch-news.js     # Builds the feed from RSS, NVD and CISA KEV (Node 20+, only dependency: rss-parser)
@@ -35,12 +36,14 @@ would need a build step or JS injection.
 
 ## Design system — Newsprint
 
-Light theme only. Colours are CSS variables in `assets/theme.css :root`.
+Colours are CSS variables in `assets/theme.css :root`, each written as `light-dark(<light>, <dark>)`.
+Change both values together and keep text at WCAG AA contrast against `--page` in both themes.
 
 - **Structure comes from thin rules and whitespace.** No filled cards, rounded corners, pills or shadows.
-- **Colours**: `--page` `#fdfbf0`, `--ink` `#1f3a2c`, `--ink-soft` `#456050`, `--line` `#d8dcc6`, `--accent` `#2c6a41`.
+- **Colours** (light / dark): `--page` `#fdfbf0` / `#121c16`, `--ink` `#1f3a2c` / `#e6e9d8`,
+  `--ink-soft` `#456050` / `#a7b5a2`, `--line` `#d8dcc6` / `#2f3d34`, `--accent` `#2c6a41` / `#82c493`.
   Non-green colours carry meaning only: `--sev-*` for severity text, `--bar-*` for the severity bar
-  (one hue from dark to light, because severity is ordered).
+  (one hue, because severity is ordered; Critical has the most contrast with the page).
 - **Type**: Prata for headlines, logo and page titles. It has one weight, so it is thickened with
   `-webkit-text-stroke`, never bold. EB Garamond for everything else; it runs small, keep text at
   16px or larger. IBM Plex Mono only for CVE IDs (`.cve-id`). Sentence case, no all-caps labels.
@@ -53,6 +56,10 @@ Light theme only. Colours are CSS variables in `assets/theme.css :root`.
   sits on the left, the time top right and the source bottom right. Rows without a picture keep the empty column,
   so headlines line up; on phones the text takes that space.
 - **Tabs** are underlined, styled from `aria-selected` — JS only sets the attribute, never classes.
+- **Dark mode** follows the system through CSS alone. The ☀/☾ button in the masthead (`assets/theme.js`)
+  sets `data-theme` on `<html>` and saves it in `localStorage` key `duytpk-hub:theme`; picking the theme the
+  system already uses clears the key. In dark mode the severity bar runs bright to dark (Critical brightest)
+  and pictures are dimmed. The button is `hidden` until the script shows it, so it is absent without JS.
 
 ---
 

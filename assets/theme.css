@@ -4,28 +4,39 @@
    no rounded corners, no pills.
 ============================================================ */
 
+/* Each colour is light-dark(<light theme>, <dark theme>). The theme follows the
+   system unless assets/theme.js sets data-theme from the reader's choice. */
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
-  --page:     #fdfbf0;   /* white with a hint of yellow */
-  --ink:      #1f3a2c;
-  --ink-soft: #456050;
-  --line:     #d8dcc6;
+  --page:     light-dark(#fdfbf0, #121c16);   /* light: white with a hint of yellow; dark: green-black */
+  --ink:      light-dark(#1f3a2c, #e6e9d8);
+  --ink-soft: light-dark(#456050, #a7b5a2);
+  --line:     light-dark(#d8dcc6, #2f3d34);
 
-  --accent:      #2c6a41;
-  --accent-tint: #dff0dc;   /* text selection */
+  --accent:      light-dark(#2c6a41, #82c493);
+  --accent-tint: light-dark(#dff0dc, #2a4a35);   /* text selection */
 
   /* Severity — the only non-green colours on the site */
-  --sev-critical: #a3122f;
-  --sev-high:     #a8430f;
-  --sev-medium:   #755800;
+  --sev-critical: light-dark(#a3122f, #f25050);
+  --sev-high:     light-dark(#a8430f, #ffa36e);
+  --sev-medium:   light-dark(#755800, #e2c35c);
 
-  /* Severity bar: severity is ordered, so one hue from dark to light */
-  --bar-critical: #85102d;
-  --bar-high:     #c94a3a;
-  --bar-medium:   #e39070;
-  --bar-low:      #efc9b0;
+  /* Severity bar: severity is ordered, so one hue, and Critical stands out most
+     against the page: darkest on light, brightest on dark */
+  --bar-critical: light-dark(#85102d, #ef4444);
+  --bar-high:     light-dark(#c94a3a, #c4553f);
+  --bar-medium:   light-dark(#e39070, #8f4a38);
+  --bar-low:      light-dark(#efc9b0, #5e3b30);
 }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+/* Story pictures are tuned for white pages; take the glare off on dark */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) img { filter: brightness(.88); }
+}
+:root[data-theme="dark"] img { filter: brightness(.88); }
 
 /* ---- Base ---- */
 *, ::before, ::after { box-sizing: border-box; }
@@ -62,8 +73,17 @@ main.wrap { flex: 1; padding-block: 40px 64px; }
   position: sticky; top: 0; z-index: 50;
   background: var(--page); border-bottom: 1px solid var(--ink);
 }
-.masthead .wrap { height: 64px; display: flex; align-items: center; }
+.masthead .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; }
 .logo { font-size: 25px; }
+
+/* Theme switch: a bare glyph, like the tabs — no box */
+.theme-btn {
+  width: 40px; height: 40px; padding: 0; margin-right: -8px;
+  font-size: 22px; line-height: 1; color: var(--ink-soft);
+  background: none; border: 0;
+  transition: color .15s;
+}
+.theme-btn:hover { color: var(--ink); }
 
 .footer { border-top: 1px solid var(--ink); font-size: 16px; color: var(--ink-soft); }
 .footer .wrap { padding-block: 24px; }

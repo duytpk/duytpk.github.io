@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#fdfbf0" />
+  <meta name="theme-color" content="#fdfbf0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121c16" media="(prefers-color-scheme: dark)" />
   <meta name="description" content="DuyTPK's hub — notable CVEs plus security, AI, virtualization and hardware news." />
   <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
   <title>DuyTPK's hub</title>
@@ -12,11 +13,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..600&family=IBM+Plex+Mono&family=Prata&display=swap" />
   <link rel="stylesheet" href="assets/theme.css" />
+  <!-- Not deferred: applies the saved light/dark choice before the first paint -->
+  <script src="assets/theme.js"></script>
 </head>
 <body>
 
 <header class="masthead">
-  <div class="wrap"><a href="index.html" class="logo">DuyTPK's hub</a></div>
+  <div class="wrap">
+    <a href="index.html" class="logo">DuyTPK's hub</a>
+    <button id="theme-btn" type="button" class="theme-btn" aria-label="Switch theme" hidden></button>
+  </div>
 </header>
 
 <main class="wrap">
