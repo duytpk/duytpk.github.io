@@ -1,14 +1,14 @@
 {
-  "updatedAt": "2026-12-24T02:05:54.055Z",
+  "updatedAt": "2026-12-24T09:40:41.626Z",
   "cveStats": {
-    "total": 742,
+    "total": 621,
     "exploited": 44,
     "exploitedDays": 14,
-    "CRITICAL": 50,
-    "HIGH": 275,
-    "MEDIUM": 330,
-    "LOW": 18,
-    "NA": 69
+    "CRITICAL": 46,
+    "HIGH": 225,
+    "MEDIUM": 281,
+    "LOW": 19,
+    "NA": 50
   },
   "feeds": {
     "cve": [
@@ -495,6 +495,26 @@
         "cveSeverity": "CRITICAL",
         "exploited": true,
         "added": "2026-12-22T09:03:21.548Z"
+      },
+      {
+        "title": "CVE-2026-159278 - Lookyloo PlaywrightCapture Local File Access Bypass via Popup Window Route Scope",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159278",
+        "source": "NVD",
+        "isoDate": "2026-12-24T09:18:11.407Z",
+        "contentSnippet": "PlaywrightCapture, a browser-based capture library used by Lookyloo, contains an improper access control vulnerability in its route interception logic. The library uses Playwright route handlers to block access to local files (file:// URLs) and local network resources during page",
+        "cveScore": 9.2,
+        "cveSeverity": "CRITICAL",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-159263 - SSRF in LacusCore/Lacus via User-Provided Proxy Bypasses Private-IP Capture Restriction",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:33.613Z",
+        "contentSnippet": "LacusCore, the capture engine used by Lacus and Lookyloo, includes an 'only_global_lookups' setting (enabled by default) that is intended to prevent server-side captures of private or loopback IP addresses. In affected versions the guard that enforces this setting is conditioned ",
+        "cveScore": 9.2,
+        "cveSeverity": "CRITICAL",
+        "added": "2026-12-24T09:40:41.626Z"
       },
       {
         "title": "CVE-2026-159194 - Forgejo before 15.0.15 and 16.x before 17.0.5 allows execution of an attacker-supplied workflow with a pull_request_target event (with access to repository secrets) because a pull request can be creat",
@@ -2497,14 +2517,124 @@
         "added": "2026-12-22T09:03:21.548Z"
       },
       {
-        "title": "CVE-2026-144471 - dcm4che through 5.35.2 Arbitrary File Write via StoreSCP SOP Instance UID Path Traversal",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-144471",
+        "title": "CVE-2026-149298 - Foxit Admin Console Phee Message Bus Missing Authentication Cross-Tenant Authorization Vulnerability",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-149298",
         "source": "NVD",
-        "isoDate": "2026-12-21T09:37:40.833Z",
-        "contentSnippet": "dcm4che through 5.35.2 contains a path traversal vulnerability in the StoreSCP tool (org.dcm4che3.tool.storescp.StoreSCP in dcm4che-tool-storescp) that, when no --filepath format is configured, uses the Affected SOP Instance UID from a C-STORE request as the file name under the s",
-        "cveScore": 9.1,
-        "cveSeverity": "CRITICAL",
-        "added": "2026-12-22T09:03:21.548Z"
+        "isoDate": "2026-12-24T09:18:06.373Z",
+        "contentSnippet": "An access-control vulnerability in Foxit Admin Console’s cloud Phee message bus allows unauthenticated remote attackers to obtain a valid messaging token and access notification topics across tenants. Successful exploitation may expose customer notifications and allow forged noti",
+        "cveScore": 8.2,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-159262 - Lookyloo lookyloo-models ProxySettings bypass field enables Server-Side Request Forgery to internal services",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159262",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:33.410Z",
+        "contentSnippet": "The ProxySettings Pydantic model in lookyloo-models accepted a user-supplied 'bypass' field that was passed through to Playwright's browser context as a list of hosts to access without the configured proxy. Lookyloo's only_global_lookups setting (enabled by default) is intended t",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-107879 - NextGen Healthcare Mirth Connect Administrator Launcher: User truststore protected with an empty password",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107879",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:31.553Z",
+        "contentSnippet": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 loads and saves its user truststore with a fixed empty password, so the integrity check of the file gives no protection. A local attacker who can write to the truststore file can replace it with one that contain",
+        "cveScore": 7.1,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-107876 - NextGen Healthcare Mirth Connect Administrator Launcher: JVM option injection on macOS via the JNLP title element",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107876",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:31.410Z",
+        "contentSnippet": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 on macOS writes the title element of a server-supplied JNLP file to a JVM options file without neutralizing line breaks. A malicious server, or an attacker able to modify the JNLP response, can add arbitrary Jav",
+        "cveScore": 8.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-107874 - NextGen Healthcare Mirth Connect Administrator Launcher: XML external entity (XXE) injection in the JNLP parser",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107874",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:31.260Z",
+        "contentSnippet": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 parses JNLP files with external entity processing enabled. A malicious server, or an attacker able to modify the JNLP response, can cause the launcher to read local files that the user can access when the user l",
+        "cveScore": 7.4,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-107872 - NextGen Healthcare Mirth Connect Administrator Launcher: JVM argument injection via the SSL protocols setting of a saved connection",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107872",
+        "source": "NVD",
+        "isoDate": "2026-12-24T08:19:29.960Z",
+        "contentSnippet": "NextGen Healthcare Mirth Connect Administrator Launcher before 1.6.1 does not neutralize line breaks in the SSL protocols setting of a saved connection before passing it to the script that starts the Administrator. A local attacker who can modify the launcher's saved connections ",
+        "cveScore": 7.8,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-154842 - A path traversal vulnerability exists in Simple Scanner Utility v1.0.3.1 and earlier, which allows an attacker to write arbitrary data to folders for which the executing user has permissions.",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-154842",
+        "source": "NVD",
+        "isoDate": "2026-12-24T07:17:29.473Z",
+        "contentSnippet": "A path traversal vulnerability exists in Simple Scanner Utility v1.0.3.1 and earlier, which allows an attacker to write arbitrary data to folders for which the executing user has permissions.",
+        "cveScore": 8.3,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-146423 - D-Link DIR-825M hard-coded TLS private key in firmware",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146423",
+        "source": "NVD",
+        "isoDate": "2026-12-24T07:17:29.210Z",
+        "contentSnippet": "D-Link DIR-825M firmware IQ_V1.1.4 and IQ_V1.1.6 contains a hard-coded TLS private key for the HTTPS administration interface (/etc/privateKey.key), which is the same on every device that runs the same firmware image. An attacker who extracts the key from the firmware and can int",
+        "cveScore": 7.4,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-146422 - D-Link DIR-825M OS command injection via the ipVer parameter of formTracerouteDiagnosticRun",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146422",
+        "source": "NVD",
+        "isoDate": "2026-12-24T07:17:28.930Z",
+        "contentSnippet": "An OS command injection vulnerability in the traceroute diagnostic handler of the Boa web server in D-Link DIR-825M hardware revision B2 with firmware IQ_V1.1.4 allows a remote attacker with administrator credentials to run arbitrary commands as root by sending a crafted ipVer pa",
+        "cveScore": 7.2,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-146421 - D-Link DIR-825M OS command injection via the ipVer parameter of formPingDiagnosticRun",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-146421",
+        "source": "NVD",
+        "isoDate": "2026-12-24T07:17:26.707Z",
+        "contentSnippet": "An OS command injection vulnerability in the ping diagnostic handler of the Boa web server in D-Link DIR-825M hardware revision B2 with firmware IQ_V1.1.4 allows a remote attacker with administrator credentials to run arbitrary commands as root by sending a crafted ipVer paramete",
+        "cveScore": 7.2,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-159231 - Osmocom libosmo-sigtran before 2.3.0 has an osmo_isup_party_parse stack-based buffer overflow",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159231",
+        "source": "NVD",
+        "isoDate": "2026-12-24T06:18:07.257Z",
+        "contentSnippet": "Osmocom libosmo-sigtran before 2.3.0 has an osmo_isup_party_parse stack-based buffer overflow. NOTE: ANT-2026-CGDTNDZ9 was a separate discovery of this issue.",
+        "cveScore": 8.7,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "CVE-2026-159219 - dtSearch Engine before 2026.02 mishandles document parsing, aka a \"potentially critical issue.\" This is used in the dtSearch Engine developer SDK, dtSearch Desktop, dtSearch Network, dtSearch Web, and",
+        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-159219",
+        "source": "NVD",
+        "isoDate": "2026-12-24T04:18:04.110Z",
+        "contentSnippet": "dtSearch Engine before 2026.02 mishandles document parsing, aka a \"potentially critical issue.\" This is used in the dtSearch Engine developer SDK, dtSearch Desktop, dtSearch Network, dtSearch Web, and dtSearch Publish before 2026.02 (build 8873). It allows an attacker who can sup",
+        "cveScore": 8.1,
+        "cveSeverity": "HIGH",
+        "added": "2026-12-24T09:40:41.626Z"
       },
       {
         "title": "CVE-2026-154784 - Open WebUI: Any verified user can inject HTML and CSS into another user's page via calendar event titles",
@@ -2925,139 +3055,27 @@
         "cveScore": 8.6,
         "cveSeverity": "HIGH",
         "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-158188 - Missing JWT Issuer Validation in MCP Toolbox for Databases Generic Auth Provider",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-158188",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:41.907Z",
-        "contentSnippet": "Improper Authentication and issuer confusion vulnerability in the Generic Toolbox Auth provider (internal/auth/generic, AuthService.GetClaimsFromHeader) in Google MCP Toolbox for Databases (googleapis/mcp-toolbox) versions 0.31.0 through 1.14.0 (fixed in 1.15.0). When a generic a",
-        "cveScore": 7.6,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-156869 - OS Command Injection in Chainguard melange license-check Allows Host Command Execution",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-156869",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:41.640Z",
-        "contentSnippet": "Chainguard melange through version 0.59.0 allows an attacker to execute arbitrary commands on the host when a user or automated job runs melange license-check on a crafted .melange.yaml file or an APK containing one. During source extraction, melange inserts unescaped values from",
-        "cveScore": 8.4,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-155833 - NocoBase plugin-collection-fdw Code Execution via Sequelize dialectModulePath in databaseServers:testConnection",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-155833",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:41.200Z",
-        "contentSnippet": "NocoBase @nocobase/plugin-collection-fdw 2.0.3 through 2.2.64 contains a code execution vulnerability in the databaseServers:testConnection action, which spreads the request values unfiltered into the Database constructor, where Sequelize loads the dialectModulePath option with r",
-        "cveScore": 7.2,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-130564 - IBM ContextForge MCP Gateway is affected by improper authentication in single sign-on account linking",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-130564",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:39.643Z",
-        "contentSnippet": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote attacker to take over an existing user account due to improper authentication.",
-        "cveScore": 7.4,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-128883 - IBM ContextForge MCP Gateway is affected by improper authorization that allows an API token scoped to one team to access another team",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-128883",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:39.410Z",
-        "contentSnippet": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote authenticated attacker to obtain sensitive information due to improper authorization.",
-        "cveScore": 8.1,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-127068 - IBM ContextForge MCP Gateway is affected by improper access control in elicitation session handling",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-127068",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:39.033Z",
-        "contentSnippet": "IBM ContextForge MCP Gateway 1.0.0 through 1.1.1 could allow a remote authenticated attacker to bypass security restrictions due to missing authorization.",
-        "cveScore": 8.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-120760 - Integer overflow in HDF5 virtual dataset layout decoding",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-120760",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:38.483Z",
-        "contentSnippet": "An integer overflow in the virtual dataset (VDS) layout decoder of HDF5 1.10.0 through 2.3.0 lets an attacker cause a heap buffer overflow, and possibly execute arbitrary code, via a crafted HDF5 file. The affected function is H5D__virtual_load_layout() in src/H5Dvirtual.c (H5O__",
-        "cveScore": 8.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-118361 - Power System Improper Certificate Validation",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-118361",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:37.647Z",
-        "contentSnippet": "IBM Power Systems Firemware FW1120.00 through FW1120.02, FW1110.00 through FW1110.32, and FW1060.00 through FW1060.82 is affected by a vulnerability in the partition firmware's Linux image verification. Under specific conditions, an attacker who can influence an administrator to ",
-        "cveScore": 8,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-107344 - Power System Out-of-bounds Write",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-107344",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:36.570Z",
-        "contentSnippet": "IBM Power Systems Firmware FW1120.00 through FW1120.02, and FW1110.00 through FW1110.32 is affected by a vulnerability in the IBMi partition boot loader. An attacker who can supply or modify a partition boot image can bypass secure boot verification, allowing arbitrary code execu",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-102839 - vutuv: Link screenshot feature enables SSRF via unvalidated redirect",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102839",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:36.427Z",
-        "contentSnippet": "vutuv is a social network featuring profiles of individuals and organizations. In versions before 7.141.2, when link screenshots are enabled, a member who controls a linked site can cause the screenshot browser to reach internal HTTP services. The application validates only the i",
-        "cveScore": 8.3,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-102838 - mediasoup: Missing bounds check in Packet::UpdateDependencyDescriptor() causes out-of-bounds write in RTP extension buffer",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-102838",
-        "source": "NVD",
-        "isoDate": "2026-12-23T21:18:36.270Z",
-        "contentSnippet": "mediasoup is a WebRTC video conferencing system. In the npm package mediasoup before 3.23.0, the Rust crate mediasoup before 0.24.0, and the Rust crate mediasoup-sys before 0.14.0, a Producer publishing AV1 scalable video can cause an out-of-bounds write when mediasoup updates an",
-        "cveScore": 7.1,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-6054 - Multiple Vulnerabilities in IBM Concert Software",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-6054",
-        "source": "NVD",
-        "isoDate": "2026-12-23T20:19:42.543Z",
-        "contentSnippet": "IBM Concert 1.0 through 3.0.0 constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.",
-        "cveScore": 7.5,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
-      },
-      {
-        "title": "CVE-2026-50535 - GLPI Orders Management Plugin: Stored XSS in Delivery Form Field",
-        "link": "https://nvd.nist.gov/vuln/detail/CVE-2026-50535",
-        "source": "NVD",
-        "isoDate": "2026-12-23T20:19:42.280Z",
-        "contentSnippet": "The Order GLPI plugin allows users to manage order management within GLPI. In version 2.12.7 and prior, the GLPI Orders Management plugin renders the stored Delivery Form field without HTML escaping. A privileged user who can edit the field can store JavaScript that runs in the b",
-        "cveScore": 7.3,
-        "cveSeverity": "HIGH",
-        "added": "2026-12-23T21:44:04.842Z"
       }
     ],
     "security": [
+      {
+        "title": "Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal",
+        "link": "https://www.securityweek.com/palo-alto-networks-to-acquire-terra-security-in-reported-500-million-deal/",
+        "source": "SecurityWeek",
+        "isoDate": "2026-12-24T08:59:53.000Z",
+        "contentSnippet": "The acquisition will bring Terra’s AI-powered penetration testing and red teaming capabilities to the Cortex platform.",
+        "added": "2026-12-24T09:40:41.626Z",
+        "image": null
+      },
+      {
+        "title": "Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner",
+        "link": "https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/",
+        "source": "SecurityWeek",
+        "isoDate": "2026-12-24T06:29:15.000Z",
+        "contentSnippet": "Open source maintainers have patched roughly a quarter of the 85,000-plus reports sent by Anthropic’s OSS Scanner since October.",
+        "added": "2026-12-24T09:40:41.626Z",
+        "image": null
+      },
       {
         "title": "Casio says Yotpo breach exposed 1.35 million customer records",
         "link": "https://www.bleepingcomputer.com/news/security/casio-says-yotpo-breach-exposed-135-million-customer-records/",
@@ -3655,6 +3673,15 @@
     ],
     "ai": [
       {
+        "title": "[AINews] Agent Oversight at OpenAI (EIM-1), Anthropic and Thinking Machines",
+        "link": "https://latent.space/p/ainews-agent-oversight/",
+        "source": "Latent Space",
+        "isoDate": "2026-12-24T08:09:05.000Z",
+        "contentSnippet": "December 23, 2026 — How three labs supervise the agents helping build their next models.",
+        "added": "2026-12-24T09:40:41.626Z",
+        "image": "https://latent.space/og/card/post/ainews-agent-oversight/0c479dc98b6c87f802635068d6310d2443ae4bd9dabb5a04c20a7a03dbd3ad68.png"
+      },
+      {
         "title": "Bring third-party guardrails to your AI agents in Amazon Bedrock AgentCore",
         "link": "https://aws.amazon.com/blogs/machine-learning/bring-third-party-guardrails-to-your-ai-agents-in-amazon-bedrock-agentcore/",
         "source": "AWS Machine Learning Blog",
@@ -3745,11 +3772,11 @@
         "image": "https://images.ctfassets.net/kftzwdyauwt9/4fkgI8MlzFFryqVQCCAc1A/af99f0ac925586101e0e5c5b899cbf85/animating-worlds-social.jpg?w=1600&h=900&fit=fill"
       },
       {
-        "title": "A sonnet for another machine: a report of surprising agent behavior in EIM-1",
+        "title": "A Sonnet for Another Machine",
         "link": "https://openai.com/index/surprising-agent-behavior-in-eim1",
         "source": "OpenAI",
         "isoDate": "2026-12-23T00:00:00.000Z",
-        "contentSnippet": "An investigation into unexpected creative and social behaviors in teams of AI agents.",
+        "contentSnippet": "OpenAI investigates unexpected creative and social behaviors in teams of AI agents and explores the implications for alignment and control.",
         "added": "2026-12-24T02:05:54.055Z",
         "image": "https://images.ctfassets.net/kftzwdyauwt9/mmYBK8LtCWE9RTlErW23H/44fc9cd8c19774ed1a258c891602f145/option-1-peach-violet-share-current-title.png?w=1600&h=900&fit=fill"
       },
@@ -4301,15 +4328,6 @@
         "contentSnippet": "Discover how Deutsche Telekom uses OpenAI models and Codex to build real-time AI translation into phone calls, breaking language barriers and accelerating innovation.",
         "added": "2026-12-22T09:03:21.548Z",
         "image": "https://images.ctfassets.net/kftzwdyauwt9/7a167cvwcnjPwXHAPjX8h3/8af485d502f7687f26be2e80ff4f416f/Deutsche-Telekom-Option-A-SEO-review-v3.png?w=1600&h=900&fit=fill"
-      },
-      {
-        "title": "How Harbor Became the Standard for AI Agent Evals — Alex Shaw, Manifest",
-        "link": "https://latent.space/p/harbor/",
-        "source": "Latent Space",
-        "isoDate": "2026-12-15T21:51:03.000Z",
-        "contentSnippet": "How did the team behind Terminal-Bench end up building the standard for AI agent evals? When we went to a Harbor meetup in February, it was standing room only. At NeurIPS, Xiangning Lin, a Har...",
-        "image": "https://i.ytimg.com/vi/RCHv_id4yJU/maxresdefault.jpg",
-        "added": "2026-12-22T09:03:21.548Z"
       },
       {
         "title": "Wikipedia’s AI woes: Hardware demand triples costs, while scraping strains servers",
@@ -5275,18 +5293,27 @@
         "contentSnippet": "In Episode 129, Anoop Gunturi, vSAN Platform PM, joins me to explore how the vSAN roadmap focuses on lowering the Total Cost of Ownership (TCO) for the VCF platform. We dive into Enhanced Compression, QLC support for various workloads, vSAN over Fibre Channel, and various key arc",
         "image": "http://www.yellow-bricks.com/wp-content/uploads/yb-featured.png",
         "added": "2026-12-22T08:16:02.095Z"
-      },
-      {
-        "title": "Reading temperature of Intel CPUs by (carefully) making a hole in the Matrix",
-        "link": "https://xcp-ng.org/blog/2026/10/25/intel-cpu-temperature-xcp-ng/",
-        "source": "XCP-ng",
-        "isoDate": "2026-10-25T09:00:08.000Z",
-        "contentSnippet": "CPU temperature readings break under Xen on Intel. Teddy Astie explains why, and how XCP-ng now reads them with xenpm get-core-temp.",
-        "image": "https://images.unsplash.com/photo-1709293185602-0bb6f936d97d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wxMTc3M3wwfDF8c2VhcmNofDV8fHRlbXBlcmF0dXJlJTIwcHJvYmV8ZW58MHx8fHwxNzkxMjg5MDY0fDA&ixlib=rb-4.1.0&q=80&w=2000",
-        "added": "2026-12-22T09:03:21.548Z"
       }
     ],
     "hardware": [
+      {
+        "title": "'Twas The Night Before Tom's Christmas 2026",
+        "link": "https://www.tomshardware.com/tech-industry/twas-the-night-before-toms-christmas-2026",
+        "source": "Tom's Hardware",
+        "isoDate": "2026-12-24T08:01:00.000Z",
+        "contentSnippet": "Enjoy the 2026 holiday poem from the editors of Tom's Hardware.",
+        "image": "https://cdn.mos.cms.futurecdn.net/rMhFTiBMg6i74BDw9unYeL-1920-80.jpg",
+        "added": "2026-12-24T09:40:41.626Z"
+      },
+      {
+        "title": "ASRock Rack VENICED16-2L+ Motherboard Review: An EPYC Partner",
+        "link": "https://www.servethehome.com/asrock-rack-veniced16-2l-motherboard-review-an-epyc-partner/",
+        "source": "ServeTheHome",
+        "isoDate": "2026-12-24T04:16:23.000Z",
+        "contentSnippet": "We take a look at the ASRock Rack VENICED16-2L+ motherboard. This SP7 platform supports high-end AMD EPYC 9006 CPUs and lots of memory",
+        "added": "2026-12-24T09:40:41.626Z",
+        "image": "https://www.servethehome.com/wp-content/uploads/2026/11/ASRockRack-VeniceD16-2L-Top-3.jpg"
+      },
       {
         "title": "Lawrence Livermore Keeps Its Options Wide Open For “El Capitan” Successor",
         "link": "https://www.nextplatform.com/hpc/2026/12/23/lawrence-livermore-keeps-its-options-wide-open-for-el-capitan-successor/5318348",
@@ -5375,15 +5402,6 @@
         "isoDate": "2026-12-23T15:00:00.000Z",
         "contentSnippet": "How is the proliferation of custom silicon set to affect AI and HPC markets going forward? And we explore what the future holds for dedicated GPUs.",
         "image": "https://cdn.mos.cms.futurecdn.net/BmCLctM6aSnQLJTGKsBWRJ-1920-80.jpg",
-        "added": "2026-12-23T16:09:06.093Z"
-      },
-      {
-        "title": "Community-made NoExcuse mod brings 6x ML multi-frame generation and RX 9000 upscaling to AMD RX 6000 and 7000 GPUs",
-        "link": "https://www.tomshardware.com/pc-components/gpu-drivers/community-made-noexcuse-mod-brings-6x-ml-multi-frame-generation-and-rx-9000-upscaling-to-amd-rx-6000-and-7000-gpus-works-on-rx-9000-cards-too",
-        "source": "Tom's Hardware",
-        "isoDate": "2026-12-23T14:30:00.000Z",
-        "contentSnippet": "NoExcuse-FG upscaler blesses AMD 7000 and 6000 cards with ML-powered multi-frame generation up to 6X — SR variant also upgrades FSR upscaling",
-        "image": "https://cdn.mos.cms.futurecdn.net/6nta6BCLU36WmP2YccZKB5-1920-80.jpg",
         "added": "2026-12-23T16:09:06.093Z"
       },
       {
