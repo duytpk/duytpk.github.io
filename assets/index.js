@@ -21,7 +21,7 @@ var SEVERITY = {
 };
 
 var CVE_SORTS = [['notable', 'Most notable'], ['date', 'Newest first'], ['score', 'Highest CVSS']];
-var CVE_SHOWS = [['', 'All'], ['exploited', 'Exploited'], ['CRITICAL', 'Critical'], ['HIGH', 'High']];
+var CVE_SHOWS = [['', 'All'], ['exploited', 'Exploited'], ['CRITICAL', 'Critical'], ['HIGH', 'High'], ['NA', 'Not scored']];
 
 /* ── State ──────────────────────────────────────────────────────────────────── */
 var news         = null;     // parsed news.json
@@ -151,7 +151,7 @@ function visibleItems() {
     return words.every(function(w) { return text.indexOf(w) !== -1; });
   });
 
-  /* fetch-news.js already sorts: CVEs by notability, everything else newest first */
+  /* fetch-news.js already sorts: CVEs by day and notability, everything else newest first */
   if (isCVE && cveSort === 'date')  items.sort(newestFirst);
   if (isCVE && cveSort === 'score') items.sort(function(a, b) { return (b.cveScore || 0) - (a.cveScore || 0); });
   return items;

@@ -4,8 +4,8 @@
  *
  *  - RSS categories: items from SOURCES merged with the stored history, newest
  *    first, capped per source so one busy site cannot crowd out the others.
- *  - CVE category: NVD (new CVEs) + CISA KEV (exploited in the wild), most
- *    notable first. Titles come from the CVE records at cve.org.
+ *  - CVE category: NVD (new CVEs) + CISA KEV (exploited in the wild), latest 24
+ *    hours first, most notable first within them. Titles come from the CVE records at cve.org.
  *
  * Runs locally (`npm run fetch-news`) and in CI (.github/workflows/update-news.yml).
  *
@@ -66,14 +66,16 @@ const SKIP_LINK = /^https:\/\/intelligence\.theregister\.com\//
 const MAX_AGE_DAYS      = 60    // RSS stories older than this are dropped
 const CVE_WINDOW_DAYS   = 3     // how far back NVD is queried; survives long gaps between runs
 const KEV_WINDOW_DAYS   = 14    // how long an exploited CVE stays on the page
-const CVE_MAX           = 300
+const CVE_MAX           = 800   // a safety limit: three days are about 600
 const SNIPPET_MAX_CHARS = 280
 const TITLE_MAX_CHARS   = 200
 const CONCURRENCY       = 8
 const MS_DAY            = 86_400_000
 
 const NVD_API  = 'https://services.nvd.nist.gov/rest/json/cves/2.0'
+// cisa.gov answers 403 to some networks, so CISA's own GitHub copy is the fallback
 const KEV_URL  = 'https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json'
+const KEV_COPY = 'https://raw.githubusercontent.com/cisagov/kev-data/develop/known_exploited_vulnerabilities.json'
 const CVE_API  = 'https://cveawg.mitre.org/api/cve/'
 
 // A browser-like UA reduces 403s from sites that block unknown bots.
@@ -241,7 +243,7 @@ async function fetchNVD() {
 }
 
 async function fetchKEV() {
-  const { vulnerabilities } = await getJSON(KEV_URL)
+  const { vulnerabilities } = await getJSON(KEV_URL, { tries: 1 }).catch(() => getJSON(KEV_COPY))
   return vulnerabilities
     .filter((v) => new Date(v.dateAdded) > daysAgo(KEV_WINDOW_DAYS))
     .map((v) => ({
@@ -265,6 +267,25 @@ async function cveRecord(id) {
   }
 }
 
+/**
+ * Latest 24 hours first, then the 24 hours before, and so on. Within each: exploited,
+ * Critical, High, not scored; newest first. Without the 24-hour steps, exploited CVEs
+ * up to KEV_WINDOW_DAYS old would push every new CVE down the page.
+ */
+const CVE_LEVELS = ['CRITICAL', 'HIGH', 'NA']
+function sortCVEs(items) {
+  const now = Date.now()
+  const key = (item) => {
+    const time = new Date(item.isoDate).getTime()
+    // CISA gives a date without a time: count from the end of that day
+    const age = now - (item.exploited ? Math.min(now, time + MS_DAY) : time)
+    return { day: Math.floor(age / MS_DAY), rank: item.exploited ? -1 : CVE_LEVELS.indexOf(item.cveSeverity), time }
+  }
+  return items.map((item) => ({ item, ...key(item) }))
+    .sort((a, b) => a.day - b.day || a.rank - b.rank || b.time - a.time)
+    .map(({ item }) => item)
+}
+
 const cveIdOf = (item) => item.title.match(/^CVE-\d+-\d+/)?.[0]
 
 async function fetchCVEs(stored) {
@@ -276,12 +297,12 @@ async function fetchCVEs(stored) {
     stats[level] = lastDay.filter((cve) => severityOf(cve.score) === level).length
   }
 
-  // Most notable first: exploited, then Critical, then High; newest first within each.
+  // Which CVEs to keep. Those without a score yet are listed too: some turn out to be serious.
   const nvdById   = new Map(nvd.map((cve) => [cve.id, cve]))
   const exploited = new Set(kev.map((cve) => cve.id))
   const newest    = (a, b) => new Date(b.isoDate) - new Date(a.isoDate)
   const level     = (name) => nvd.filter((c) => !exploited.has(c.id) && severityOf(c.score) === name).sort(newest)
-  const picked    = [...kev.sort(newest), ...level('CRITICAL'), ...level('HIGH')].slice(0, CVE_MAX)
+  const picked    = [...kev.sort(newest), ...CVE_LEVELS.flatMap(level)].slice(0, CVE_MAX)
 
   const known = new Map(stored.map((item) => [cveIdOf(item), item]))
   const items = await mapPool(picked, async (cve) => {
@@ -306,7 +327,9 @@ async function fetchCVEs(stored) {
       ...(cve.exploited && { exploited: true }),
     }
   })
-  return { items, stats }
+  // cve.org may have scored a CVE that NVD had not, as Medium or Low
+  const listed = items.filter((item) => item.exploited || CVE_LEVELS.includes(item.cveSeverity))
+  return { items: sortCVEs(listed), stats }
 }
 
 /* ── Main ─────────────────────────────────────────────────────────────────── */

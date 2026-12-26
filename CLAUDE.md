@@ -89,8 +89,11 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
 - New CVEs come from the **NVD API**, queried over the last `CVE_WINDOW_DAYS`, so late workflow runs miss nothing.
   Exploited ones come from **CISA KEV** (last `KEV_WINDOW_DAYS`); their date is the day CISA listed them.
 - NVD has no titles: they come from KEV or the cve.org record, and are reused from the stored feed on later runs.
-- Stored order is by notability: exploited, Critical, High, capped at `CVE_MAX`. Medium and Low CVEs are
-  only counted, in `cveStats`.
+- Stored order (`sortCVEs`): latest 24 hours first, then the 24 hours before, and so on; within each: exploited,
+  Critical, High, not scored. Exploited CVEs stay 14 days, so listing them all first would hide the new ones.
+  Capped at `CVE_MAX`. Medium and Low CVEs are only counted, in `cveStats`.
+- cisa.gov answers 403 to some networks; CISA's own GitHub copy of the KEV list is the fallback.
+- NVD was compared with cve.org in December 2026: nothing missing over 72 hours, about 40 minutes behind.
 - Extra fields: `cveScore` (float or `null`), `cveSeverity` (`CRITICAL`…`LOW`, `NA`), `exploited`.
 - EPSS was tried and left out: new CVEs all score about the same.
 
@@ -114,7 +117,7 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
 
 ## Automation / deploy
 
-- `update-news.yml` is scheduled hourly, but GitHub delays or skips many runs (gaps of several hours are normal).
+- `update-news.yml` is scheduled twice an hour, but GitHub delays or skips many runs (gaps of several hours are normal).
 - `deploy.yml` copies `*.html`, `assets/`, `public/`, `CNAME` and the feed into `_site/`. New HTML pages
   at the repo root need no workflow change.
 - Pictures: `deploy.yml` runs `build-images.js` on `_site/`. It writes `_site/images/` and changes `image` and `thumb`

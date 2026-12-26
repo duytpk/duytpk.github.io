@@ -2,9 +2,9 @@ name: Update News Feed
 
 on:
   schedule:
-    # Every hour, on the hour (UTC). Cron on GitHub Actions can be delayed
-    # by a few minutes under load.
-    - cron: '0 * * * *'
+    # GitHub delays or drops many scheduled runs, most of all on the hour,
+    # so ask twice an hour at quieter minutes.
+    - cron: '23,53 * * * *'
   # Allow running it manually from the Actions tab.
   workflow_dispatch:
 
