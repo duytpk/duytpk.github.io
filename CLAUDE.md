@@ -6,20 +6,23 @@ Guidance for working in this repository.
 
 **DuyTPK's hub** — a newspaper-style static news page (green ink on cream, or cream on green-black in dark mode) with tabs
 **CVE**, **Security**, **AI**, **Virtualization**, **Hardware**. It fetches `news.json` at runtime and
-refreshes every 5 min. Deployed to **GitHub Pages** (Actions source) on **duytpk.me**.
+refreshes every 5 min. A second page, `lunar.html`, is a Vietnamese lunar calendar (Vietnamese text only). Deployed to **GitHub Pages** (Actions source) on **duytpk.me**.
 
-The browser side has no dependencies and no build step: plain HTML, one stylesheet, two scripts
-(`index.js`, `theme.js`), Google Fonts. Serve it with `python3 -m http.server` (`file://` cannot fetch `news.json`).
+The browser side has no dependencies and no build step: plain HTML, one stylesheet, a few
+plain scripts, Google Fonts. Serve it with `python3 -m http.server` (`file://` cannot fetch `news.json`).
 
 ## File layout
 
 ```
 index.html                # News page
+lunar.html                # Lunar calendar
 404.html                  # Uses <base href="/">, because Pages serves it at any path depth
 news.json                 # What the browser fetches; copy of src/data/news.json
 assets/theme.css          # All styles
 assets/index.js           # Fetch, tabs, search, filters, story rendering
-assets/theme.js           # Light/dark switch; loaded in <head> on both pages
+assets/lunar.js           # Lunar calendar: maths, month view, day details, converters
+assets/masthead.js        # Header + menu bar shared by every page; add new pages to PAGES
+assets/theme.js           # Light/dark switch; loaded in <head> on every page
 public/                   # favicon.svg, CNAME, .nojekyll
 src/data/news.json        # Authoritative feed; the workflow writes here first
 scripts/fetch-news.js     # Builds the feed from RSS, NVD and CISA KEV (Node 20+, only dependency: rss-parser)
@@ -29,8 +32,8 @@ scripts/build-images.js   # Deploy only: WebP copies of story pictures (uses sha
   deploy.yml              # Assembles _site/ from static files, resizes pictures → Pages
 ```
 
-The masthead, footer and `<head>` are duplicated in the two HTML pages on purpose: sharing them
-would need a build step or JS injection.
+`masthead.js` must be a plain `<script>` first in `<body>`: it inserts the markup while the page is parsed,
+so nothing jumps. The footer and `<head>` are duplicated in the HTML pages on purpose.
 
 ---
 
@@ -45,8 +48,9 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
   Non-green colours carry meaning only: `--sev-*` for severity text, `--bar-*` for the severity bar
   (one hue, because severity is ordered; Critical has the most contrast with the page).
 - **Type**: Prata for headlines, logo and page titles. It has one weight, so it is thickened with
-  `-webkit-text-stroke`, never bold. EB Garamond for everything else; it runs small, keep text at
-  16px or larger. IBM Plex Mono only for CVE IDs (`.cve-id`). Sentence case, no all-caps labels.
+  `-webkit-text-stroke`, never bold. It draws 1 like an l, so the lunar page's date headings use Literata.
+  Literata for everything else: 16px for body text and form fields (iOS zooms in on smaller fields), 14px at the
+  smallest. The fallback is Times New Roman, not Georgia, which breaks Vietnamese accents apart (ấ, ằ). IBM Plex Mono only for CVE IDs (`.cve-id`). Sentence case, no all-caps labels.
 - **News layout**: `.front` (lead + secondary stories), then `.feed` with one `.row` per story.
   Headlines are always links; lead and feed stories also get a "Read more…" link (`.read-on`).
   Secondary stories stay headline-only so that column roughly matches the lead's height
@@ -55,8 +59,10 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
   use `thumb`, the small copy made at deploy time, never the original (some are over 4 MB). In a row the picture
   sits on the left, the time top right and the source bottom right. Rows without a picture keep the empty column,
   so headlines line up; on phones the text takes that space.
+- **Header and menu bar**: the header (logo, theme button) scrolls away, only the menu bar is sticky. They must
+  stay siblings, or the menu scrolls away too. The current page is styled from `aria-current`.
 - **Tabs** are underlined, styled from `aria-selected` — JS only sets the attribute, never classes.
-- **Dark mode** follows the system through CSS alone. The ☀/☾ button in the masthead (`assets/theme.js`)
+- **Dark mode** follows the system through CSS alone. The ☀/☾ button in the header (`assets/theme.js`)
   sets `data-theme` on `<html>` and saves it in `localStorage` key `duytpk-hub:theme`; picking the theme the
   system already uses clears the key. In dark mode the severity bar runs bright to dark (Critical brightest)
   and pictures are dimmed. The button is `hidden` until the script shows it, so it is absent without JS.
@@ -92,6 +98,17 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
 
 `SEVERITY` in `assets/index.js` maps the level to a `.sev-*` text colour and label. `NA` shows
 "Not scored".
+
+---
+
+## Lunar calendar
+
+- Ho Ngoc Duc's algorithm in time zone +7, for 1900–2100. Do not "fix" it against Chinese calendars: they use
+  +8, so some months, leap months and even Tết (2007, 2030) differ.
+- Checked against a fuller new moon formula: 4 months are a day off, because the new moon falls within two
+  minutes of midnight (lunar 5/1944, 6/1967, 11/2072, 10/2077).
+- Holidays are the `SOLAR_DAYS` and `LUNAR_DAYS` tables; lunar ones are not repeated in a leap month.
+- The lunar to solar converter has no leap month box: when that month is repeated it lists both dates.
 
 ---
 

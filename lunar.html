@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fdfbf0" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121c16" media="(prefers-color-scheme: dark)" />
+  <meta name="description" content="Lịch âm Việt Nam: lịch tháng, Can Chi, tiết khí, giờ hoàng đạo, ngày lễ và đổi ngày âm dương." />
+  <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+  <title>Lịch âm | DuyTPK's hub</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:wght@400..600&family=Prata&display=swap" />
+  <link rel="stylesheet" href="assets/theme.css" />
+  <!-- Not deferred: applies the saved light/dark choice before the first paint -->
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+
+<script src="assets/masthead.js"></script>
+
+<main class="wrap">
+
+  <header class="page-head">
+    <div>
+      <h1>Lịch âm</h1>
+      <p id="today-line"></p>
+    </div>
+    <button id="cal-today" type="button" class="btn">Hôm nay</button>
+  </header>
+
+  <!-- Month, day details, holidays: all filled in by lunar.js -->
+  <div class="lunar">
+    <section aria-label="Lịch tháng">
+      <div class="cal-nav">
+        <button id="cal-prev" type="button" class="btn" aria-label="Tháng trước">←</button>
+        <select id="cal-month" class="field" aria-label="Tháng"></select>
+        <input id="cal-year" type="number" class="field" min="1900" max="2100" aria-label="Năm" />
+        <button id="cal-next" type="button" class="btn" aria-label="Tháng sau">→</button>
+      </div>
+      <table class="cal">
+        <thead>
+          <tr>
+            <th scope="col" abbr="Thứ Hai">T2</th>
+            <th scope="col" abbr="Thứ Ba">T3</th>
+            <th scope="col" abbr="Thứ Tư">T4</th>
+            <th scope="col" abbr="Thứ Năm">T5</th>
+            <th scope="col" abbr="Thứ Sáu">T6</th>
+            <th scope="col" abbr="Thứ Bảy">T7</th>
+            <th scope="col" abbr="Chủ Nhật">CN</th>
+          </tr>
+        </thead>
+        <tbody id="cal-grid"></tbody>
+      </table>
+    </section>
+
+    <div class="lunar-side">
+      <section id="day" class="day" aria-label="Chi tiết ngày" aria-live="polite"></section>
+      <section>
+        <h2 id="events-title"></h2>
+        <ul id="events" class="events"></ul>
+      </section>
+    </div>
+  </div>
+
+  <div class="converters">
+    <form id="solar-form">
+      <h2>Đổi dương sang âm</h2>
+      <div class="fields">
+        <label>Ngày dương <input id="solar-date" type="date" class="field" min="1900-01-01" max="2100-12-31" required /></label>
+        <button type="submit" class="btn">Đổi</button>
+      </div>
+      <p id="solar-result" role="status"></p>
+    </form>
+    <form id="lunar-form">
+      <h2>Đổi âm sang dương</h2>
+      <div class="fields">
+        <label>Ngày <select id="lunar-day" class="field"></select></label>
+        <label>Tháng <select id="lunar-month" class="field"></select></label>
+        <label>Năm <input id="lunar-year" type="number" class="field" min="1900" max="2100" required /></label>
+        <button type="submit" class="btn">Đổi</button>
+      </div>
+      <p id="lunar-result" role="status"></p>
+    </form>
+  </div>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap">&#169; <script>document.write(new Date().getFullYear())</script> DuyTPK's hub</div>
+</footer>
+
+<script src="assets/lunar.js"></script>
+</body>
+</html>

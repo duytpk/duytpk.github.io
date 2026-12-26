@@ -9,6 +9,9 @@
 
 var THEME_KEY = 'duytpk-hub:theme';
 var root      = document.documentElement;
+var LABELS    = root.lang === 'vi'
+  ? { light: 'Chuyển sang nền sáng', dark: 'Chuyển sang nền tối' }
+  : { light: 'Switch to light theme', dark: 'Switch to dark theme' };
 var systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 
 function saved() {
@@ -33,7 +36,7 @@ function sync() {
   var btn  = document.getElementById('theme-btn');
   if (btn) {
     btn.textContent = dark ? '\u2600\uFE0E' : '\u263E';   // ☀ (text, not emoji) / ☾
-    btn.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
+    btn.setAttribute('aria-label', dark ? LABELS.light : LABELS.dark);
     btn.title = btn.getAttribute('aria-label');
   }
   if (document.body) {
