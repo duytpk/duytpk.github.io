@@ -128,11 +128,12 @@ Change both values together and keep text at WCAG AA contrast against `--page` i
 
 ## Git workflow
 
-The bot commits to `origin/main`, so the local branch often diverges. Do not use `git pull`
-(it creates a merge commit):
+The bot commits to `origin/main`, so the local branch often diverges. Set this once per clone,
+then `git pull` rebases instead of creating a merge commit:
 
 ```bash
-git fetch origin && git rebase origin/main
+git config pull.rebase true
+git config rebase.autoStash true
 ```
 
 ---
